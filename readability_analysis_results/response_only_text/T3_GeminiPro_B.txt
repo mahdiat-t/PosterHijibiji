@@ -1,0 +1,174 @@
+To understand pipeline hazards, picture a CPU as a 5-station assembly line (called a
+pipeline). Instead of finishing one instruction completely before starting the next, the CPU
+overlaps five instructions at once, advancing each one step per clock cycle:
+1. What Are Hazards?
+A hazard is any snag that stops the next instruction from starting in the next clock cycle.
+There are three kinds:
+Stage Full Name What Happens
+IF Instruction Fetch Grab the next instruction from memory
+ID Instruction Decode Read the instruction and fetch values from registers
+EX Execute Perform the math or logic operation (ALU)
+MEM Memory Access Read from or write to data memory (for loads/stores)
+WB Write Back Save the final result back into a register
+Structural hazard: Two instructions need the exact same piece of hardware at the
+same time (like two workers fighting over one wrench).
+Data hazard: An instruction needs a value that an earlier instruction has not
+finished producing or saving yet.
+
+2. Data Hazards (The Core Problem)
+Consider these two back-to-back MIPS instructions:
+Here is the timing conflict:
+Without a fix, sub grabs the stale, old value of $s0, and the program produces the wrong
+answer.
+3. Forwarding (Bypassing)
+Forwarding (also called bypassing) solves most data hazards with a simple shortcut: don't
+wait for the result to be filed away in the register file.
+As soon as add finishes calculating $s0 at the end of EX, extra wires pass that value
+directly to the ALU input of sub just in time for sub's EX stage.
+Control hazard: The CPU reaches a decision point (like an if branch) and does
+not yet know which instruction to fetch next until an earlier comparison finishes.
+add $s0, $t0, $t1   # Computes a new value for $s0
+sub $t2, $s0, $t3   # Needs that new value of $s0
+add calculates the new $s0 in its EX stage (Cycle 3), but it does not actually save
+$s0 into the register file until its WB stage (Cycle 5).
+1.
+sub enters ID in Cycle 3 and tries to read $s0 from the register file—two cycles
+too early.
+2.
+The register file half-cycle trick: What if a later instruction reads $s0 in
+the exact same clock cycle that add writes it back in WB? Hardware
+handles this automatically: register writes happen in the first half of the
+clock cycle, and register reads happen in the second half. That means an
+instruction reading in the same cycle automatically gets the fresh value
+with no forwarding needed.
+Assembly  
+Assembly  
+
+4. How the Hardware Detects When to Forward
+Between each pipeline stage sits a pipeline register (IF/ID, ID/EX, EX/MEM, MEM/WB)
+—think of them as trays holding data and register numbers (Rs, Rt for inputs; Rd for
+destination) as instructions move down the line.
+A Forwarding Unit constantly compares the destination register of instructions further
+ahead against the source registers (ID/EX.RegisterRs and ID/EX.RegisterRt) of the
+instruction about to enter EX:
+Two Essential Safety Checks
+Before forwarding, the hardware checks two guardrails so it never sends garbage:
+5. Double Data Hazards (Most Recent Value Wins)
+Look at this chain of instructions, all updating $1:
+EX Hazard (1 cycle ahead — forward from EX/MEM): The previous instruction just
+finished EX and its destination matches one of the current instruction's inputs (
+EX/MEM.RegisterRd == ID/EX.RegisterRs or Rt). The hardware sets
+ForwardA = 10 (or ForwardB = 10 for Rt) to grab the value directly from
+EX/MEM.
+MEM Hazard (2 cycles ahead — forward from MEM/WB): The instruction two steps
+ahead has its result sitting in MEM/WB, and its destination matches an input (
+MEM/WB.RegisterRd == ID/EX.RegisterRs or Rt). The hardware sets
+ForwardA = 01 (or ForwardB = 01 for Rt).
+RegWrite must be active (EX/MEM.RegWrite or MEM/WB.RegWrite): Only
+forward if that earlier instruction actually writes to a register (instructions like sw
+or branches do not).
+1.
+Destination is not $zero (RegisterRd != 0): In MIPS, register $zero (register
+0) is permanently hardwired to 0. Even if an instruction targets it, you must never
+forward a non-zero value as $zero.
+2.
+Assembly  
+Assembly  
+
+When Instruction 3 enters EX, both Instruction 2 (in EX/MEM) and Instruction 1 (in MEM/WB)
+write to $1. Both the EX hazard rule and the MEM hazard rule fire at the same time!
+Instruction 3 obviously needs the newest value from Instruction 2, not the outdated one
+from Instruction 1. To enforce this, the hardware updates the MEM hazard rule with one
+extra clause: only forward from MEM/WB if the EX hazard condition is NOT true.
+6. Load-Use Data Hazards (When Forwarding Cannot Save You)
+Forwarding works for add because add knows its answer at the end of EX. A load
+instruction (lw), however, has to read from data memory, so its value is not ready until the
+end of MEM—one cycle too late for the very next instruction's EX stage. You cannot forward
+data backward in time.
+How the CPU Detects and Stalls It
+The Hazard Detection Unit catches this one stage earlier, while the dependent instruction (
+add) is still in ID and lw is in EX:
+When triggered, the CPU inserts a 1-cycle stall (a "bubble") in two steps:
+add$1, $1, $2   # Instruction 1 (oldest)
+add$1, $1, $3   # Instruction 2 (newer)
+add$1, $1, $4   # Instruction 3 (current)
+lw  $s0, 20($t1)    # Value of $s0 is only ready AFTER MEM
+add $t2, $s0, $t3   # Needs $s0 at the START of EX (1 cycle too soon!)
+Condition:ID/EX.MemRead is true (it is a load) AND its destination (
+ID/EX.RegisterRt) matches either input (IF/ID.RegisterRs or
+IF/ID.RegisterRt) of the instruction in ID.
+Insert a nop (no-operation): Force all control signals going into ID/EX to 0.
+This creates an empty "bubble" that floats harmlessly through EX, MEM, and WB
+without changing any registers or memory.
+1.
+Assembly  
+Assembly  
+
+After that 1-cycle pause, lw finishes MEM right as add enters EX, allowing normal
+forwarding from MEM/WB to complete the handoff.
+7. Code Scheduling to Avoid Stalls
+Stalls waste clock cycles. Instead of letting the hardware insert empty bubbles, the compiler
+(or programmer) can reorder independent instructions to fill the gap after a lw.
+Take the C code A = B + E; C = B + F; translated to assembly:
+Simply moving the third lw (loading F) earlier—before the first add—gives both loads an
+extra cycle to finish reading memory while useful work runs in between, eliminating both
+stalls completely.
+Freeze the front of the pipeline: Prevent the PC (Program Counter) and the IF/ID
+register from updating for one cycle. That forces the stalled instruction (add) to
+be decoded again and the instruction behind it to be fetched again.
+2.
+Unscheduled (2 Stalls) Reordered / Scheduled (0 Stalls)
+lw  $t1, 0($t0)(load B) lw  $t1, 0($t0)(load B)
+lw  $t2, 4($t0)(load E) lw  $t2, 4($t0)(load E)
+STALL (bubble) lw  $t4, 8($t0)(moved load F up!)
+add $t3, $t1, $t2(B + E) add $t3, $t1, $t2(E is ready—no stall!)
+sw  $t3, 12($t0)(store A) sw  $t3, 12($t0)(store A)
+lw  $t4, 8($t0)(load F) add $t5, $t1, $t4(F is ready—no stall!)
+STALL (bubble) sw  $t5, 16($t0)(store C)
+add $t5, $t1, $t4(B + F)
+sw  $t5, 16($t0)(store C)
+
+Interactive Pipeline Visualizer
+Step through each clock cycle below to watch instructions flow through
+IF →  ID →  EX →  MEM →  WB. Switch between the four scenarios from your notes and
+toggle Forwarding on or off to see exactly when shortcuts work and when a bubble is
+unavoidable.
+EX Data Hazard (add →  sub) 6 cycles (vs 8 without forwarding)
+EX Hazard Double Hazard Load-Use Stall Code Scheduling
+Forwarding ON Forwarding
+OFF
+Prev Cycle 4 / 6 Next Reset
+IF ID EX MEM WB
+STALL / NOP
+Cycle 4 — EX/MEM Forwarding Active ForwardA = 10
+EX/MEM.RegWrite && EX/MEM.RegisterRd != 0 && EX/MEM.RegisterRd ==
+ID/EX.RegisterRs
+The ALU result for $s0 from add is forwarded directly from EX/MEM to sub's EX input, avoiding
+any pipeline stall.
+ID/EX Register
+sub: Rs= t3,
+Rd=$t2
+EX/MEM Register
+add: Rd=$s0
+(RegWrite=1)
+MEM/WB Register
+idle
+C1 C2 C3 C4 C5 C6
+add $s0, $t0, $t1
+IF
+ID
+EX MEM
+WB
+sub $t2, $s0, $t3
+IF
+ID EX
+MEM
+WB
+s0, Rt=
+󿽖 
+
+Ready to lock this in?
+Walk through a practice MIPS snippet to
+spot hazards
+Explain Control Hazards and branch
+prediction simply

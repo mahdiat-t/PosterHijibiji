@@ -1,0 +1,510 @@
+You said:
+ere is material from a university course.
+ 
+"""
+Hazards
+Hazards are situations that prevent starting the next instruction in the 
+next cycle. Structure hazards: a required resource is busy. Data 
+hazards: need to wait for a previous instruction to complete its data 
+read/write. Control hazards: deciding on a control action depends on 
+a previous instruction.
+ 
+Data Hazards
+An instruction depends on completion of data access by a previous 
+instruction. Example:
+  add $s0, $t0, $t1
+  sub $t2, $s0, $t3
+The sub needs $s0 before the add has written it back to the register 
+file.
+ 
+Forwarding (aka Bypassing)
+Use the result when it is computed; don't wait for it to be stored in a 
+register. This requires extra connections in the datapath. Note on the 
+register file: a read of a register during a clock cycle returns the value 
+written at the end of the first half of the cycle, when such a write 
+occurs.
+ 
+Detecting the Need to Forward
+Pass register numbers along the pipeline (e.g., ID/EX.RegisterRs is the 
+register number for Rs in the ID/EX pipeline register). Data hazards 
+occur when:
+1a. EX/MEM.RegisterRd = ID/EX.RegisterRs
+1b. EX/MEM.RegisterRd = ID/EX.RegisterRt   (forward from the 
+EX/MEM pipeline register)
+2a. MEM/WB.RegisterRd = ID/EX.RegisterRs
+2b. MEM/WB.RegisterRd = ID/EX.RegisterRt   (forward from the 
+MEM/WB pipeline register)
+But only if the forwarding instruction will write to a register 
+(EX/MEM.RegWrite, MEM/WB.RegWrite), and only if Rd for that 
+instruction is not $zero (EX/MEM.RegisterRd != 0, 
+MEM/WB.RegisterRd != 0).
+EX hazard: if (EX/MEM.RegWrite and (EX/MEM.RegisterRd != 0) and 
+11/27/26, 5:33 PM Explain Pipeline Hazards
+https://chatgpt.com/c/6b096a2b-91f8-83e8-bde7-fe675fea98ff 1/18
+
+--- PAGE BREAK ---
+
+ChatGPT said:
+(EX/MEM.RegisterRd = ID/EX.RegisterRs)) then ForwardA = 10 
+(similarly ForwardB for Rt).
+MEM hazard: if (MEM/WB.RegWrite and (MEM/WB.RegisterRd != 0) 
+and (MEM/WB.RegisterRd = ID/EX.RegisterRs)) then ForwardA = 01 
+(similarly ForwardB for Rt).
+ 
+Double Data Hazard
+Consider: add $1,$1,$2 ; add $1,$1,$3 ; add $1,$1,$4. Both hazards 
+occur, and we want to use the most recent result. Revise the MEM 
+hazard condition: only forward from MEM/WB if the EX hazard 
+condition isn't true.
+ 
+Load-Use Data Hazard
+We can't always avoid stalls by forwarding: if the value is not 
+computed when it is needed, we can't forward backward in time. For a 
+load, the data is ready only after the MEM stage, but the next 
+instruction needs it in its EX stage, so we need to stall for one cycle.
+Load-use hazard detection: check when the using instruction is 
+decoded in the ID stage. A load-use hazard exists when 
+ID/EX.MemRead and ((ID/EX.RegisterRt = IF/ID.RegisterRs) or 
+(ID/EX.RegisterRt = IF/ID.RegisterRt)). If detected, stall and insert a 
+bubble.
+How to stall the pipeline: force the control values in the ID/EX register 
+to 0, so EX, MEM and WB do a nop (no-operation). Prevent update of 
+the PC and IF/ID register, so the using instruction is decoded again 
+and the following instruction is fetched again. The 1-cycle stall allows 
+MEM to read the data for lw, which can subsequently be forwarded to 
+the EX stage.
+ 
+Code Scheduling to Avoid Stalls
+Reorder code to avoid use of a load result in the next instruction. For 
+C code A = B + E; C = B + F; moving the third lw earlier, before the 
+first add, removes both stalls.
+"""
+ 
+Explain this material as if teaching a 10-year-old.
+Understanding Pipeline Hazards – Like You're 10 Years Old! 🚀
+Imagine you have a factory with 5 workers, and each worker does one step to make a toy.
+11/27/26, 5:33 PM Explain Pipeline Hazards
+https://chatgpt.com/c/6b096a2b-91f8-83e8-bde7-fe675fea98ff 2/18
+
+--- PAGE BREAK ---
+
+Instead of one worker making the entire toy, five workers work together:
+1. Worker 1: Fetches the instructions.
+2. Worker 2: Understands the instructions.
+3. Worker 3: Does the actual work.
+4. Worker 4: Gets or accesses the required data.
+5. Worker 5: Saves the final result.
+This is how a computer processor works using something called a 5-stage pipeline.
+Let's understand your university material step by step.
+1. What is a pipeline?
+Imagine you're making sandwiches.
+First, you take the bread.
+Second, you add cheese.
+Third, you add vegetables.
+Fourth, you close the sandwich.
+Fifth, you pack it.
+You don't wait until one sandwich is completely packed before starting another one.
+Instead, you work on multiple sandwiches at the same time!
+A processor does something similar. It works on multiple instructions simultaneously.
+The five stages are:
+The 5 stages of a CPU pipeline
+IF – Instruction Fetch
+Get the instruction from memory.
+ID – Instruction Decode
+Understand what the instruction wants to do.
+EX – Execute
+Perform the calculation.
+MEM – Memory Access
+1
+2
+3
+4
+11/27/26, 5:33 PM Explain Pipeline Hazards
+https://chatgpt.com/c/6b096a2b-91f8-83e8-bde7-fe675fea98ff 3/18
+
+--- PAGE BREAK ---
+
+Think of registers as small boxes inside the CPU where it stores numbers temporarily.
+Now let's see what happens when something goes wrong!
+2. What are hazards?
+A hazard is simply a problem that stops the next instruction from moving forward normally.
+Imagine you're making a sandwich, but:
+The bread hasn't arrived.
+Your friend hasn't finished cutting the cheese.
+You don't know which sandwich to make next.
+You must wait!
+Computers have three main types of hazards.
+A. Structural hazard
+Imagine two workers want to use the same knife at the same time.
+But there's only ONE knife!
+One worker must wait until the other finishes.
+That's a structural hazard.
+Computer meaning: Two instructions need the same hardware resource at the same time, but that
+resource is busy.
+Read from or write to memory if needed.
+WB – Write Back
+Save the final answer into a register.
+5
+11/27/26, 5:33 PM Explain Pipeline Hazards
+https://chatgpt.com/c/6b096a2b-91f8-83e8-bde7-fe675fea98ff 4/18
+
+--- PAGE BREAK ---
+
+B. Data hazard
+Imagine:
+You ask your friend to calculate 5 + 3.
+Then you ask another friend to use that answer and add 2.
+But your first friend hasn't finished calculating!
+The second friend must wait for the answer.
+That's a data hazard.
+Computer meaning: One instruction needs data that a previous instruction hasn't finished
+producing.
+Example:
+Let's translate:
+First instruction: Add $t0  and $t1 , then save the answer in $s0 .
+Second instruction: Subtract $t3  from $s0 .
+The problem?
+The second instruction needs $s0 , but the first instruction hasn't saved its answer yet.
+Data hazard!
+C. Control hazard
+Imagine your teacher says:
+add $s0, $t0, $t1
+sub $t2, $s0, $t3
+11/27/26, 5:33 PM Explain Pipeline Hazards
+https://chatgpt.com/c/6b096a2b-91f8-83e8-bde7-fe675fea98ff 5/18
+
+--- PAGE BREAK ---
+
+"If it's raining, take an umbrella. Otherwise, take sunglasses."
+But you don't yet know whether it's raining!
+You cannot decide what to do next.
+That's a control hazard.
+Computer meaning: The processor doesn't yet know which instruction to execute next because it
+depends on an earlier decision, such as a branch.
+Remember these three:
+3. What is forwarding (bypassing)?
+This is a very important concept!
+Let's return to our example:
+The add  instruction calculates an answer.
+Normally, the answer must travel all the way to the WB stage before being saved in the register.
+Hazard Simple meaning
+Structural Resource is busy
+Data Waiting for an answer
+Control Waiting for a decision
+add $s0, $t0, $t1
+sub $t2, $s0, $t3
+11/27/26, 5:33 PM Explain Pipeline Hazards
+https://chatgpt.com/c/6b096a2b-91f8-83e8-bde7-fe675fea98ff 6/18
+
+--- PAGE BREAK ---
+
+But the sub  instruction needs that answer earlier.
+What if we could give the answer directly to the second instruction without waiting for it to be
+saved?
+That's forwarding!
+Imagine:
+Your friend calculates 5 + 3 = 8.
+Instead of putting 8 in a box and waiting for someone to collect it, your friend directly hands you
+the number 8.
+That's exactly what forwarding does.
+Definition: Forwarding means taking a result directly from a later pipeline stage and sending it to
+the instruction that needs it, without waiting for it to be written into the register file.
+It makes the processor faster!
+Where does forwarding happen?
+There are two important places:
+EX/MEM: The result comes from the previous instruction's pipeline register.
+MEM/WB: The result comes from an instruction further ahead in the pipeline.
+Think of these as two places where the answer might be waiting.
+4. How does the computer detect when forwarding is needed?
+Now comes the technical part.
+11/27/26, 5:33 PM Explain Pipeline Hazards
+https://chatgpt.com/c/6b096a2b-91f8-83e8-bde7-fe675fea98ff 7/18
+
+--- PAGE BREAK ---
+
+Don't worry! We'll make it simple.
+The computer checks whether the register needed by the current instruction matches the
+destination register of an earlier instruction.
+For example:
+The add  instruction writes its answer into $s0 .
+The sub  instruction needs $s0 .
+So the computer checks:
+Question: Is the destination register of the earlier instruction the same as the source register of
+the current instruction?
+If yes, forwarding might be needed.
+Understanding the register names
+The forwarding unit checks four conditions:
+EX hazard checks
+1. EX/MEM.RegisterRd = ID/EX.RegisterRs
+2. EX/MEM.RegisterRd = ID/EX.RegisterRt
+Forward from EX/MEM
+MEM hazard checks
+add $s0, $t0, $t1
+sub $t2, $s0, $t3
+Name Meaning
+RegisterRs First source register
+RegisterRt Second source register (or destination for some instructions)
+RegisterRd Destination register for an R-type instruction
+11/27/26, 5:33 PM Explain Pipeline Hazards
+https://chatgpt.com/c/6b096a2b-91f8-83e8-bde7-fe675fea98ff 8/18
+
+--- PAGE BREAK ---
+
+3. MEM/WB.RegisterRd = ID/EX.RegisterRs
+4. MEM/WB.RegisterRd = ID/EX.RegisterRt
+Forward from MEM/WB
+But there are two additional rules!
+Rule 1: The earlier instruction must actually write to a register.
+That's why we check:
+Rule 2: The destination register cannot be $zero .
+Why?
+Because $zero  always contains 0. Writing to it doesn't change anything.
+So we check:
+What are ForwardA and ForwardB?
+The CPU has two inputs going into its ALU (the calculator).
+ForwardA controls the first input (Rs).
+ForwardB controls the second input (Rt).
+The forwarding control values are:
+For example:
+RegWrite = 1
+RegisterRd != 0
+Value Meaning
+00 Use the normal register value
+10 Forward from EX/MEM
+01 Forward from MEM/WB
+11/27/26, 5:33 PM Explain Pipeline Hazards
+https://chatgpt.com/c/6b096a2b-91f8-83e8-bde7-fe675fea98ff 9/18
+
+--- PAGE BREAK ---
+
+means: "Don't use the normal first input. Take the value from EX/MEM instead!"
+5. What is a double data hazard?
+Imagine three instructions:
+All three instructions use and update register $1 .
+Let's imagine the starting value of $1  is 10.
+First instruction calculates a new value for $1 .
+Second instruction uses the new value and calculates another one.
+Third instruction needs the newest value again.
+Now, here's the problem:
+When the third instruction needs $1 , there may be TWO earlier instructions that can provide a
+value for $1 .
+Which one should the computer choose?
+Answer: The newest one!
+Why?
+Because the newest instruction has the most up-to-date answer.
+ForwardA = 10
+add $1, $1, $2
+add $1, $1, $3
+add $1, $1, $4
+11/27/26, 5:33 PM Explain Pipeline Hazards
+https://chatgpt.com/c/6b096a2b-91f8-83e8-bde7-fe675fea98ff 10/18
+
+--- PAGE BREAK ---
+
+This is called a double data hazard.
+The important rule
+Give priority to EX/MEM over MEM/WB.
+That means:
+1. First check whether EX/MEM has the required answer.
+2. If it does, use EX/MEM.
+3. Only use MEM/WB if EX/MEM does not have the answer.
+The revised MEM hazard condition is:
+The same idea applies to RegisterRt .
+Easy way to remember: If two people give you different answers, use the answer from the person
+who finished the most recent calculation.
+6. What is a Load-Use Data Hazard?
+This is probably the most important part of your material.
+Let's understand it carefully.
+Consider:
+MEM hazard is true only if:
+MEM/WB.RegWrite
+AND MEM/WB.RegisterRd != 0
+AND MEM/WB.RegisterRd = ID/EX.RegisterRs
+AND NOT (EX hazard is true)
+11/27/26, 5:33 PM Explain Pipeline Hazards
+https://chatgpt.com/c/6b096a2b-91f8-83e8-bde7-fe675fea98ff 11/18
+
+--- PAGE BREAK ---
+
+What does lw  mean?
+It means load word.
+It fetches a value from memory and puts it into a register.
+The first instruction loads a value into $t0 .
+The second instruction immediately wants to use $t0 .
+Here's the problem:
+The lw  instruction doesn't get its data until the end of the MEM stage.
+But the add  instruction needs that data at the beginning of its EX stage.
+The answer isn't ready yet!
+Why can't forwarding solve this?
+Remember:
+Forwarding lets us pass an answer directly.
+But what if the answer hasn't been calculated or retrieved yet?
+You cannot give someone an answer that doesn't exist!
+It's like asking your friend for a book while they're still looking for it in the library.
+So the processor must wait.
+One-cycle stall required
+What is a stall?
+A stall means temporarily stopping an instruction from moving forward.
+In this case, the processor waits for one clock cycle.
+lw  $t0, 0($t1)
+add $t2, $t0, $t3
+11/27/26, 5:33 PM Explain Pipeline Hazards
+https://chatgpt.com/c/6b096a2b-91f8-83e8-bde7-fe675fea98ff 12/18
+
+--- PAGE BREAK ---
+
+What is a bubble?
+A bubble is an empty space inserted into the pipeline.
+It behaves like a NOP (No Operation), meaning it does nothing.
+Imagine a train:
+The first train is carrying the book.
+The second train needs the book.
+The second train waits at the station for one moment.
+An empty train slot appears in the schedule.
+That empty slot is the bubble!
+How does the computer detect this problem?
+Your material gives this condition:
+Let's translate it:
+1. ID/EX.MemRead : Is the instruction in ID/EX a load instruction?
+2. ID/EX.RegisterRt : Which register will receive the loaded data?
+3. IF/ID.RegisterRs : Does the next instruction need that register as its first input?
+4. IF/ID.RegisterRt : Does the next instruction need that register as its second input?
+ID/EX.MemRead
+AND
+(
+  ID/EX.RegisterRt = IF/ID.RegisterRs
+  OR
+  ID/EX.RegisterRt = IF/ID.RegisterRt
+)
+11/27/26, 5:33 PM Explain Pipeline Hazards
+https://chatgpt.com/c/6b096a2b-91f8-83e8-bde7-fe675fea98ff 13/18
+
+--- PAGE BREAK ---
+
+If the answer to these checks indicates a dependency, the computer detects a load-use hazard.
+Example:
+The load will write to $t0 .
+The add needs $t0 .
+Therefore, a load-use hazard exists.
+How does the processor stall?
+It performs three important actions:
+1. Insert a bubble
+Set all control signals in the ID/EX pipeline register to zero.
+This makes the next stages perform no useful operation for that cycle.
+2. Freeze the PC
+The PC (Program Counter) remembers which instruction should be fetched next.
+The processor prevents it from changing.
+3. Freeze IF/ID
+The instruction in the IF/ID register stays there.
+So the dependent instruction gets decoded again instead of moving forward.
+The result?
+The lw  gets enough time to retrieve its data, and then forwarding can deliver that data to the
+add  instruction.
+lw  $t0, 0($t1)
+add $t2, $t0, $t3
+11/27/26, 5:33 PM Explain Pipeline Hazards
+https://chatgpt.com/c/6b096a2b-91f8-83e8-bde7-fe675fea98ff 14/18
+
+--- PAGE BREAK ---
+
+7. What is Code Scheduling to Avoid Stalls?
+This is a clever way to make the processor faster!
+Instead of waiting for a load instruction, we can sometimes rearrange the instructions.
+Imagine you're cooking:
+1. Put water on the stove.
+2. While waiting for it to boil, cut vegetables.
+3. When the water boils, continue cooking.
+You don't just stand there doing nothing!
+A computer can do something similar.
+Original example
+Suppose we want to perform:
+A possible assembly sequence is:
+The important idea is that a load should not be immediately followed by an instruction that needs
+its result.
+Rearranged code
+We can move the third load earlier:
+A = B + E;
+C = B + F;
+lw  $t0, B
+lw  $t1, E
+add $s0, $t0, $t1
+lw  $t2, B
+lw  $t3, F
+add $s1, $t2, $t3
+11/27/26, 5:33 PM Explain Pipeline Hazards
+https://chatgpt.com/c/6b096a2b-91f8-83e8-bde7-fe675fea98ff 15/18
+
+--- PAGE BREAK ---
+
+Now, while the processor is waiting for one value, it can perform another useful instruction.
+Fewer stalls mean faster execution!
+Remember: Code scheduling means rearranging instructions without changing the final result, so
+the processor wastes less time waiting.
+8. Let's test what you've learned! 🧠
+Try these five questions. You can select an answer to check your understanding.
+Mini quiz 0/5 answered
+1. Two instructions need the same hardware resource at the same time. What hazard is this?
+Data hazard
+Structural hazard
+Control hazard
+2. One instruction needs a value that an earlier instruction has not produced yet. What
+hazard is this?
+Control hazard
+Structural hazard
+Data hazard
+3. What is forwarding?
+lw  $t0, B
+lw  $t1, E
+lw  $t2, B
+add $s0, $t0, $t1
+lw  $t3, F
+add $s1, $t2, $t3
+11/27/26, 5:33 PM Explain Pipeline Hazards
+https://chatgpt.com/c/6b096a2b-91f8-83e8-bde7-fe675fea98ff 16/18
+
+--- PAGE BREAK ---
+
+Sending a result directly to another instruction
+Deleting an instruction
+Restarting the processor
+4. Why can't forwarding always solve a load-use hazard?
+The register is too small
+The loaded data is not ready yet
+The PC is broken
+5. What does a bubble do?
+Performs multiplication
+Stores a number permanently
+Does nothing for one pipeline cycle
+9. Final Revision Sheet – What to Remember for Your Exam
+Check my answers
+Topic Remember this
+Pipeline Multiple instructions work simultaneously
+Structural hazard Hardware resource is busy
+Data hazard Instruction needs data that isn't ready
+Control hazard Processor is waiting for a decision
+Forwarding Send the result directly
+EX hazard Forward from EX/MEM
+MEM hazard Forward from MEM/WB
+11/27/26, 5:33 PM Explain Pipeline Hazards
+https://chatgpt.com/c/6b096a2b-91f8-83e8-bde7-fe675fea98ff 17/18
+
+--- PAGE BREAK ---
+
+The most important difference to understand
+Forwarding
+The answer is ready, but hasn't been saved yet.
+Solution: Send it directly.
+Stalling
+The answer isn't ready yet.
+Solution: Wait for one cycle.
+If you remember just one thing from this entire chapter, remember this:
+Forwarding saves time when the answer already exists. Stalling is necessary when the answer
+doesn't exist yet.
+That's the heart of pipeline data hazards! 🎯
+Double data hazard Choose the newest result
+Load-use hazard Data isn't ready in time
+Stall Wait for one cycle
+Bubble Insert a NOP
+Code scheduling Rearrange instructions to avoid waiting
+11/27/26, 5:33 PM Explain Pipeline Hazards
+https://chatgpt.com/c/6b096a2b-91f8-83e8-bde7-fe675fea98ff 18/18

@@ -1,0 +1,142 @@
+Here is material from a university course.
+"""
+Binomial Distribution
+When an experiment has two possible outcomes, success
+The binomial distribution models how many "successes" happen when you repeat a yes/no
+experiment a set number of times.
+1. What Makes a Binomial Experiment?
+Think of flipping a biased coin or testing a batch of items. A situation fits the binomial
+distribution when all four conditions hold:
+If  is the count of successes out of  trials, we write .
+Special Case: One Trial ( )
+When you do just one trial, it is called a Bernoulli trial, written . Here,
+ can only be  (failure) or  (success).
+2. The Core Formulas in Plain English
+Two outcomes only: Every single attempt ends in either success (what you are
+counting) or failure (everything else).
+1.
+Fixed number of trials ( ): You decide ahead of time to repeat the experiment a
+set number of times, such as 7 patients or 5 trucks.
+2. n
+Independent trials: One attempt does not affect the outcome of another attempt.3.
+Constant probability ( ): The chance of success stays the same on every trial.4. p
+X n X ∼ Binomial(n, p)
+n = 1
+X ∼ Bernoulli(p)
+X 0 1
+Probability of getting  successes:
+x
+
+Here is material from a university course.
+"""
+Binomial Distribution
+When an experiment has two possible outcomes, success
+The binomial distribution models how many "successes" happen when you repeat a yes/no
+experiment a set number of times.
+1. What Makes a Binomial Experiment?
+Think of flipping a biased coin or testing a batch of items. A situation fits the binomial
+distribution when all four conditions hold:
+If  is the count of successes out of  trials, we write .
+Special Case: One Trial ( )
+When you do just one trial, it is called a Bernoulli trial, written . Here,
+ can only be  (failure) or  (success).
+2. The Core Formulas in Plain English
+Two outcomes only: Every single attempt ends in either success (what you are
+counting) or failure (everything else).
+1.
+Fixed number of trials ( ): You decide ahead of time to repeat the experiment a
+set number of times, such as 7 patients or 5 trucks.
+2. n
+Independent trials: One attempt does not affect the outcome of another attempt.3.
+Constant probability ( ): The chance of success stays the same on every trial.4. p
+X n X ∼ Binomial(n, p)
+n = 1
+X ∼ Bernoulli(p)
+X 0 1
+Probability of getting  successes:
+x
+
+11/27/26, 6:16 PM Understanding the Binomial Distribution - Google Gemini
+https://gemini.google.com/app/b1e312a7881c5822 1/3
+
+--- PAGE BREAK ---
+
+3. Walking Through the Examples
+Example 1: Patient Recovery
+P (X = x) =  p (1 −(x
+n) x p)n−x
+ (also written ) counts how many different orders can give 
+successes out of  trials.
+ (x
+n) C(n, x) x
+n
+ is the chance of  successes happening.
+px x
+ is the chance of the remaining  trials failing.
+(1 − p)n−x n − x
+All possible probabilities from  up to  add up to .
+x = 0 x = n 1
+Average (Expected Value):
+If you repeated the entire -trial experiment many times, this is the average
+number of successes per batch.
+E(X) = np
+n
+Spread (Variance):
+This measures how much the number of successes typically varies from trial to trial.
+(For a single Bernoulli trial where , the mean is  and the variance is 
+.)
+V (X) = np(1 − p)
+n = 1 p p(1 −
+p)
+Setup: Each patient has a  chance of recovering ( ), and we look at 
+independent patients ( ). Define success as recovery.
+0.9 p = 0.9 7
+n = 7
+Exact count ( ): Plugging , , and  into the formula gives
+ (about a 12.4% chance that exact 5 out of 7 recover).
+X = 5 n = 7 p = 0.9 x = 5
+P (X = 5) ≈ 0.1240
+Average:  patients per group of 7 (or  out of  across
+a larger group).
+E(X) = 7 × 0.9 = 6.3 63 70
+11/27/26, 6:16 PM Understanding the Binomial Distribution - Google Gemini
+https://gemini.google.com/app/b1e312a7881c5822 2/3
+
+--- PAGE BREAK ---
+
+Example 2: Trucks Outside Dhaka
+Wordings to Watch Carefully
+To keep building your intuition:
+Setup:  of trucks are from inside Dhaka, so  are from outside Dhaka.
+Because the question asks about trucks from out of the city, define success as
+being outside Dhaka: , with  trucks.
+75% 25%
+p = 1 − 0.75 = 0.25 n = 5
+At least 3: "At least 3" means , , or :
+You can also subtract the opposite cases from :
+.
+3 4 5
+P (X is at least 3) = P (X = 3) + P (X = 4) + P (X = 5) ≈ 0.1035
+1 1 − [P (X = 0) + P (X =
+1) + P (X = 2)]
+More than 3: "More than 3" strictly excludes , so only  and  count:
+.
+3 4 5
+P (X is greater than 3) = P (X = 4) + P (X = 5) ≈ 0.0156
+Average:  trucks out of 5 on average (equivalent to 
+ out of ).
+E(X) = 5 × 0.25 = 1.25
+125 500
+Phrase Which  values are included?x
+At most 2  and 0, 1, 2
+Less than 2 Only  and  (not )0 1 2
+At least 3 3, 4, … , n
+More than 3  (not )4, 5, … , n 3
+Walk through the combinations formula
+C(n, x) step by step
+
+Give me practice problems with step-by-
+step solutions
+
+11/27/26, 6:16 PM Understanding the Binomial Distribution - Google Gemini
+https://gemini.google.com/app/b1e312a7881c5822 3/3

@@ -1,0 +1,993 @@
+You said:
+Here is material from a university course.
+"""
+Definition of the Laplace Transform
+We define the Laplace transform of a signal x(t) as X(s) = 
+integral from -inf to +inf of x(t) e^(-st) dt. The complex 
+variable s can be written as s = sigma + j*omega, with sigma 
+and omega the real and imaginary parts. When the real part 
+of s is zero (s = j*omega), the Laplace transform becomes 
+the Fourier transform. For general s, X(sigma + j*omega) = 
+integral of [x(t) e^(-sigma t)] e^(-j omega t) dt. Key 
+insight: the Laplace transform of x(t) can be interpreted as 
+the Fourier transform of x(t)e^(-sigma t). The real 
+exponential weighting e^(-sigma t) can force the signal into 
+convergence, even if the Fourier transform of x(t) alone 
+does not converge.
+Two Examples
+Right-sided: x(t) = e^(-at) u(t) gives X(s) = 1/(s + a), 
+Re{s} > -a (the integral converges only if sigma + a > 0).
+Left-sided: x(t) = -e^(-at) u(-t) gives the exact same 
+algebraic expression X(s) = 1/(s + a), but with Re{s} < -a.
+The Region of Convergence (ROC)
+The ROC is the specific set of values in the s-plane for 
+which the integral X(s) converges to a finite value. Unlike 
+the Fourier transform, the ROC is an important part of the 
+Laplace transform: as the two examples show, even though the 
+algebraic expression for X(s) was the same, the ROC was 
+different. Relation to Fourier: the j*omega-axis (sigma = 0) 
+corresponds to the Fourier transform. If the ROC includes 
+this vertical axis, the Fourier transform of the signal 
+converges. For a rational X(s) = N(s)/D(s), zeros are roots 
+of N(s) and poles are roots of D(s).
+11/27/26, 4:47 PM Laplace Transform ROC
+https://chatgpt.com/c/6b095dd4-0c08-83ec-9458-1ab7cfed618c 1/33
+
+--- PAGE BREAK ---
+
+Properties of the ROC
+Property 1: The ROC consists of strips parallel to the 
+j*omega-axis. Justification: |x(t) e^(-(sigma + j omega)t)| 
+= |x(t)| e^(-sigma t), so convergence depends only on sigma 
+= Re{s}.
+Property 2: For rational Laplace transforms, the ROC does 
+not contain any poles (X(s) is infinite at a pole).
+Property 3: If x(t) is of finite duration and is absolutely 
+integrable, then the ROC is the entire s-plane.
+Property 4: If x(t) is right-sided, and the line Re{s} = 
+sigma0 is in the ROC, then all s with Re{s} > sigma0 are 
+also in the ROC.
+Property 5: If x(t) is left-sided, and the line Re{s} = 
+sigma0 is in the ROC, then all s with Re{s} < sigma0 are 
+also in the ROC.
+Property 6: If x(t) is two-sided, and the line Re{s} = 
+sigma0 is in the ROC, then the ROC is a strip in the s-plane 
+that includes the line Re{s} = sigma0.
+Property 7: If X(s) is rational, its ROC is bounded by poles 
+or extends to infinity, and no poles are contained in the 
+ROC.
+Property 8: If X(s) is rational, then if x(t) is right-sided 
+the ROC is the region to the right of the rightmost pole; if 
+x(t) is left-sided the ROC is the region to the left of the 
+leftmost pole.
+Causality and Stability from the ROC
+If a system is causal, then h(t) = 0 for t < 0, so the ROC 
+of H(s) is a right-half plane. If H(s) is rational, 
+causality is equivalent to the ROC being to the right of the 
+rightmost pole.
+An LTI system is stable if and only if the ROC of H(s) 
+includes the entire j*omega-axis. Example: H(s) = (s - 
+1)/((s + 1)(s - 2)) has three possible ROCs: Re{s} > 2 
+(causal but unstable), -1 < Re{s} < 2 (noncausal but 
+11/27/26, 4:47 PM Laplace Transform ROC
+https://chatgpt.com/c/6b095dd4-0c08-83ec-9458-1ab7cfed618c 2/33
+
+--- PAGE BREAK ---
+
+ChatGPT said:
+stable), Re{s} < -1 (anticausal and unstable).
+A causal system with rational H(s) is stable if and only if 
+all poles of H(s) lie in the left half-plane.
+"""
+Explain this material clearly without simplifying it 
+substantially.
+The Laplace Transform and Region of Convergence (ROC)
+The central idea behind this material is that the Laplace transform extends the Fourier transform
+by introducing an exponential weighting factor that can make otherwise divergent integrals
+converge.
+To understand the material properly, we need to connect four ideas:
+1. The definition and interpretation of the Laplace transform.
+2. How the same algebraic expression can represent different signals.
+3. The Region of Convergence (ROC) and its properties.
+4. How the ROC helps determine causality and stability of LTI systems.
+Let's go through each concept carefully.
+1. Definition of the Laplace Transform
+The bilateral Laplace transform of a continuous-time signal  is defined as
+Here:
+ is the original time-domain signal.
+ is its Laplace transform.
+ is a complex variable.
+x(t)
+X(s) =
+ x(t)e dt∫
+−∞
++∞
+−st
+x(t)
+X(s)
+s
+11/27/26, 4:47 PM Laplace Transform ROC
+https://chatgpt.com/c/6b095dd4-0c08-83ec-9458-1ab7cfed618c 3/33
+
+--- PAGE BREAK ---
+
+The complex variable  is written as
+where:
+ is the real part of .
+ is the imaginary part of .
+.
+Substituting this expression into the Laplace transform gives
+Using the exponential identity
+we obtain
+This equation is particularly important because it reveals the relationship between the Laplace
+transform and Fourier transform.
+1.1 Relationship between Laplace and Fourier transforms
+Recall that the Fourier transform is defined as
+Compare this with the Laplace transform:
+s
+s = σ + jω
+σ s
+ω s
+j =  −1
+X(s) =
+ x(t)e dt∫
+−∞
++∞
+−(σ+jω)t
+e =−(σ+jω)t e e−σt −jωt
+ X(σ + jω) =  [x(t)e ]e dt∫
+−∞
++∞
+−σt −jωt
+X
+ 
+(ω) =F
+ x(t)e dt∫
+−∞
++∞
+−jωt
+11/27/26, 4:47 PM Laplace Transform ROC
+https://chatgpt.com/c/6b095dd4-0c08-83ec-9458-1ab7cfed618c 4/33
+
+--- PAGE BREAK ---
+
+The only additional factor is
+This factor is called an exponential weighting factor.
+Therefore, we can interpret the Laplace transform as the Fourier transform of a modified signal:
+In other words, the Laplace transform examines the Fourier transform of the original signal after
+multiplying it by an exponential function.
+What is the purpose of this exponential weighting?
+The exponential factor can change the convergence behavior of a signal.
+Consider a signal that does not decay sufficiently quickly as  increases. Its Fourier transform might
+not converge because the integral
+does not produce a finite result.
+However, introducing the factor  can make the modified signal decay sufficiently quickly for
+the integral to converge.
+For example, if , then for positive time,
+X(s) =  x(t)e e dt∫
+−∞
++∞
+−σt −jωt
+e−σt
+ X(σ + jω) = F{x(t)e }−σt
+t
+ x(t)e dt∫
+−∞
++∞
+−jωt
+e−σt
+σ > 0
+e →−σt 0 as t → +∞
+11/27/26, 4:47 PM Laplace Transform ROC
+https://chatgpt.com/c/6b095dd4-0c08-83ec-9458-1ab7cfed618c 5/33
+
+--- PAGE BREAK ---
+
+Thus, the exponential weighting can suppress the positive-time behavior of a signal.
+The opposite happens for negative time: if , then  grows as .
+This distinction is important when dealing with right-sided and left-sided signals.
+Important special case: 
+When the real part of  is zero,
+Therefore,
+and
+Consequently,
+This is exactly the Fourier transform.
+Therefore, the Fourier transform is a special case of the bilateral Laplace transform, obtained by
+evaluating the Laplace transform along the imaginary axis of the complex -plane.
+There is one important qualification: this relationship holds when the Laplace transform's ROC
+includes the imaginary axis. Otherwise, evaluating the algebraic expression at  does not
+establish that the Fourier integral converges.
+σ > 0 e−σt t → −∞
+s = jω
+s
+σ = 0
+s = jω
+e =−st e−jωt
+ X(jω) =  x(t)e dt∫
+−∞
++∞
+−jωt
+s
+s = jω
+11/27/26, 4:47 PM Laplace Transform ROC
+https://chatgpt.com/c/6b095dd4-0c08-83ec-9458-1ab7cfed618c 6/33
+
+--- PAGE BREAK ---
+
+2. Two Examples: Same Algebraic Expression, Different Signals
+This is one of the most important concepts in understanding the ROC.
+Consider two signals:
+A right-sided exponential signal.
+A left-sided exponential signal.
+Surprisingly, both produce the same algebraic Laplace transform:
+However, their ROCs are different.
+Let's derive both results.
+2.1 Right-sided exponential signal
+Consider
+where , and  is the unit step function:
+Because  for negative time, the signal exists only for .
+X(s) =
+ 
+s + a
+1
+x(t) = e u(t)−at
+a > 0 u(t)
+u(t) =   {1,
+0,
+t ≥ 0
+t < 0
+u(t) = 0 t ≥ 0
+11/27/26, 4:47 PM Laplace Transform ROC
+https://chatgpt.com/c/6b095dd4-0c08-83ec-9458-1ab7cfed618c 7/33
+
+--- PAGE BREAK ---
+
+The bilateral Laplace transform is
+Since the signal is zero for , the integral becomes
+Combining the exponentials,
+Integrating,
+For this integral to converge, the exponential term must approach zero as .
+That requires
+Since  is real,
+Therefore,
+X(s) =
+ 
+e u(t)e dt∫
+−∞
++∞
+−at −st
+t < 0
+X(s) = e e dt∫
+0
++∞
+−at −st
+X(s) =  e dt∫
+0
++∞
+−(s+a)t
+X(s) =   [ s + a
+−e−(s+a)t
+]
+0
++∞
+t → +∞
+Re(s + a) > 0
+a
+σ + a > 0
+ 
+Re(s) > −a
+11/27/26, 4:47 PM Laplace Transform ROC
+https://chatgpt.com/c/6b095dd4-0c08-83ec-9458-1ab7cfed618c 8/33
+
+--- PAGE BREAK ---
+
+Under this condition, the upper limit becomes zero, giving
+Hence,
+The ROC is the half-plane to the right of the vertical line .
+2.2 Left-sided exponential signal
+Now consider
+This signal exists only for , because
+Its Laplace transform is
+X(s) = 0 − −  ( s + a
+1 )
+ 
+X(s) =
+ 
+, Re(s) > −as + a
+1
+σ = −a
+x(t) = −e u(−t)−at
+t ≤ 0
+u(−t) =
+  
+{1,
+0,
+t ≤ 0
+t > 0
+11/27/26, 4:47 PM Laplace Transform ROC
+https://chatgpt.com/c/6b095dd4-0c08-83ec-9458-1ab7cfed618c 9/33
+
+--- PAGE BREAK ---
+
+Because the signal is zero for , we obtain
+Integrating,
+For convergence, the exponential must approach zero as .
+This requires
+Therefore,
+or
+Under this condition,
+Thus,
+X(s) =  −e u(−t)e dt∫
+−∞
++∞
+−at −st
+t > 0
+X(s) = −  e dt∫
+−∞
+0
+−(s+a)t
+X(s) = −   [ s + a
+−e−(s+a)t
+]
+−∞
+0
+t → −∞
+Re(s + a) < 0
+σ + a < 0
+ Re(s) < −a
+X(s) = − −  − 0[ s + a
+1 ]
+11/27/26, 4:47 PM Laplace Transform ROC
+https://chatgpt.com/c/6b095dd4-0c08-83ec-9458-1ab7cfed618c 10/33
+
+--- PAGE BREAK ---
+
+Notice the result.
+The two signals have the same algebraic Laplace transform:
+But their ROCs are different.
+Why is this important?
+The algebraic expression alone does not completely specify a bilateral Laplace transform.
+We also need the ROC.
+The reason is that the Laplace transform depends not only on the mathematical expression
+obtained after integration but also on the conditions under which the original integral converges.
+Therefore,
+This distinction is essential when reconstructing a time-domain signal from its Laplace transform.
+ X(s) =  , Re(s) < −as + a
+1
+X(s) =  
+s + a
+1
+Signal Laplace transform ROC
+e u(t)−at
+ 
+s+a
+1 σ > −a
+−e u(−t)−at
+ 
+s+a
+1 σ < −a
+ 
+Laplace transform = algebraic expression + ROC
+11/27/26, 4:47 PM Laplace Transform ROC
+https://chatgpt.com/c/6b095dd4-0c08-83ec-9458-1ab7cfed618c 11/33
+
+--- PAGE BREAK ---
+
+3. Region of Convergence (ROC)
+The Region of Convergence is defined as the set of all complex values  for which the Laplace
+transform integral converges to a finite value.
+Mathematically,
+The ROC is the set of  values for which this integral exists.
+Since
+the ROC describes a region in the complex -plane.
+The horizontal coordinate represents , and the vertical coordinate represents .
+For the previous examples, the boundary is
+The right-sided signal has an ROC to the right of this boundary, whereas the left-sided signal has
+an ROC to its left.
+Importantly, the boundary itself is not included because the integral does not converge there.
+s
+X(s) =
+ x(t)e dt∫
+−∞
++∞
+−st
+s
+s = σ + jω
+s
+σ ω
+σ = −a
+11/27/26, 4:47 PM Laplace Transform ROC
+https://chatgpt.com/c/6b095dd4-0c08-83ec-9458-1ab7cfed618c 12/33
+
+--- PAGE BREAK ---
+
+3.1 Relationship between the ROC and Fourier transform
+Recall that the Fourier transform corresponds to
+which means
+In the complex -plane, this is the vertical imaginary axis.
+Therefore:
+If the ROC includes the imaginary axis, the Fourier transform converges.
+If the ROC does not include the imaginary axis, the ordinary Fourier transform does not
+converge.
+For example, consider
+with the right-sided ROC:
+If , then
+Therefore, the imaginary axis lies inside the ROC.
+The Fourier transform exists and is
+s = jω
+σ = 0
+s
+X(s) =  
+s + a
+1
+σ > −a
+a > 0
+0 > −a
+11/27/26, 4:47 PM Laplace Transform ROC
+https://chatgpt.com/c/6b095dd4-0c08-83ec-9458-1ab7cfed618c 13/33
+
+--- PAGE BREAK ---
+
+However, for the left-sided version, the ROC is
+If , the imaginary axis is not inside this region. Therefore, the ordinary Fourier transform
+does not converge.
+This demonstrates why the ROC is important when determining whether a signal has a Fourier
+transform.
+3.2 Poles and zeros
+For a rational Laplace transform,
+where  and  are polynomials:
+Zeros: The values of  that make the numerator zero:
+Poles: The values of  that make the denominator zero:
+For example,
+X(jω) =
+ 
+a + jω
+1
+σ < −a
+a > 0
+X(s) =  
+D(s)
+N(s)
+N(s) D(s)
+s
+N(s) = 0
+s
+D(s) = 0
+X(s) =  
+(s + 1)(s + 3)
+s − 2
+11/27/26, 4:47 PM Laplace Transform ROC
+https://chatgpt.com/c/6b095dd4-0c08-83ec-9458-1ab7cfed618c 14/33
+
+--- PAGE BREAK ---
+
+The zero is found by solving
+Therefore,
+The poles are found by solving
+Therefore,
+Poles and zeros are important because they help determine the possible ROCs and the behavior of
+a system.
+Remember:
+A zero makes the numerator zero.
+A pole makes the denominator zero.
+The ROC cannot contain any pole.
+s − 2 = 0
+s = 2
+(s + 1)(s + 3) = 0
+s = −1, s = −3
+11/27/26, 4:47 PM Laplace Transform ROC
+https://chatgpt.com/c/6b095dd4-0c08-83ec-9458-1ab7cfed618c 15/33
+
+--- PAGE BREAK ---
+
+4. Properties of the Region of Convergence
+Now let's examine the eight ROC properties and understand the reasoning behind each one.
+Property 1: The ROC consists of strips parallel to the imaginary axis
+The Laplace transform is
+Consider the magnitude of the integrand:
+Using the magnitude properties of complex exponentials,
+Therefore,
+Notice that  has disappeared.
+This means that the absolute convergence of the Laplace integral depends on , the real part of ,
+and not on .
+Consequently, if the transform converges for one value of , it converges for every value of  at
+that same , provided we are considering absolute convergence.
+That is why the ROC extends vertically in the complex plane.
+It can take the form of:
+A right half-plane.
+A left half-plane.
+X(s) =  x(t)e dt∫
+−∞
++∞
+−(σ+jω)t
+∣x(t)e ∣−(σ+jω)t
+∣e ∣ =−(σ+jω)t e−σt
+ ∣x(t)e ∣ = ∣x(t)∣e−(σ+jω)t −σt
+ω
+σ s
+ω
+σ ω
+σ
+11/27/26, 4:47 PM Laplace Transform ROC
+https://chatgpt.com/c/6b095dd4-0c08-83ec-9458-1ab7cfed618c 16/33
+
+--- PAGE BREAK ---
+
+A vertical strip between two vertical lines.
+The entire complex plane.
+Key idea: The ROC boundaries are vertical lines because convergence is determined by the real
+part of .
+Property 2: The ROC does not contain any poles
+For a rational Laplace transform,
+a pole occurs when
+At a pole, the denominator becomes zero, so the rational expression becomes unbounded
+(assuming no pole-zero cancellation).
+Therefore, the Laplace transform cannot have a finite value at that point.
+Hence,
+For example,
+has poles at
+Neither of these points can belong to the ROC.
+s
+X(s) =  
+D(s)
+N(s)
+D(s) = 0
+ The ROC cannot contain poles.
+X(s) =  
+(s + 1)(s + 3)
+1
+s = −1, s = −3
+11/27/26, 4:47 PM Laplace Transform ROC
+https://chatgpt.com/c/6b095dd4-0c08-83ec-9458-1ab7cfed618c 17/33
+
+--- PAGE BREAK ---
+
+Property 3: A finite-duration, absolutely integrable signal has an ROC covering the
+entire s-plane
+A finite-duration signal is zero outside some finite time interval.
+Suppose
+Then the Laplace transform becomes
+The integration occurs over a finite interval.
+For any finite complex value of , the exponential  is bounded over this finite interval.
+If  is absolutely integrable, then the product remains integrable.
+Therefore, the Laplace transform converges for every finite complex value of .
+Thus,
+An important consequence is that a finite-duration signal does not have finite poles in its bilateral
+Laplace transform.
+Property 4: ROC of a right-sided signal
+A right-sided signal satisfies
+Its Laplace transform is
+x(t) = 0 outside [t  , t  ]1 2
+X(s) =
+ 
+x(t)e dt∫
+t  
+1
+t  
+2
+−st
+s e−st
+x(t)
+s
+ ROC = entire s-plane
+x(t) = 0, t < 0
+11/27/26, 4:47 PM Laplace Transform ROC
+https://chatgpt.com/c/6b095dd4-0c08-83ec-9458-1ab7cfed618c 18/33
+
+--- PAGE BREAK ---
+
+Suppose the transform converges for
+Now consider a larger real part:
+For ,
+Therefore, increasing  introduces stronger exponential decay.
+If the integral converges at , it will also converge at every larger value of , under the usual
+absolute-convergence interpretation.
+Hence,
+The ROC extends to the right.
+Property 5: ROC of a left-sided signal
+A left-sided signal satisfies
+Its Laplace transform is
+X(s) =  x(t)e dt∫
+0
++∞
+−st
+Re(s) = σ  
+0
+σ > σ  
+0
+t ≥ 0
+e <−σt e−σ  t0
+σ
+σ
+ 
+0 σ
+ ROC:  Re(s) > σ  
+0
+x(t) = 0, t > 0
+11/27/26, 4:47 PM Laplace Transform ROC
+https://chatgpt.com/c/6b095dd4-0c08-83ec-9458-1ab7cfed618c 19/33
+
+--- PAGE BREAK ---
+
+Suppose the transform converges for
+Now consider a smaller real part:
+For negative time, decreasing  causes the exponential weighting to decay more strongly as 
+.
+Consequently, convergence is maintained for all smaller values of .
+Thus,
+The ROC extends to the left.
+Property 6: ROC of a two-sided signal
+A two-sided signal has nonzero values for both positive and negative time.
+Its Laplace transform is
+For convergence, both integrals must converge.
+The positive-time portion generally requires sufficiently large , while the negative-time portion
+generally requires sufficiently small .
+X(s) =  x(t)e dt∫
+−∞
+0
+−st
+Re(s) = σ  
+0
+σ < σ  
+0
+σ t →
+−∞
+σ
+ ROC:  Re(s) < σ  
+0
+X(s) =  x(t)e dt +∫
+−∞
+0
+−st
+ x(t)e dt∫
+0
++∞
+−st
+σ
+σ
+11/27/26, 4:47 PM Laplace Transform ROC
+https://chatgpt.com/c/6b095dd4-0c08-83ec-9458-1ab7cfed618c 20/33
+
+--- PAGE BREAK ---
+
+Therefore, the two requirements can produce an interval:
+This is a vertical strip in the complex plane.
+The ROC is bounded by two vertical lines and includes neither boundary when convergence fails
+there.
+Property 7: For rational transforms, the ROC is bounded by poles or extends to
+infinity
+For rational Laplace transforms, the ROC boundaries are determined by pole locations.
+The ROC cannot contain any poles.
+Depending on the time-domain signal, the ROC can be:
+To the right of the rightmost pole.
+To the left of the leftmost pole.
+Between two poles.
+In the entire plane in special cases without finite poles.
+For a proper rational transform with ordinary finite poles, the ROC boundaries occur at the real
+parts of poles.
+The ROC never crosses a pole.
+Property 8: ROC of rational transforms for right-sided and left-sided signals
+This property is especially useful when determining the ROC directly from a pole-zero diagram.
+ σ  < Re(s) < σ  
+1 2
+11/27/26, 4:47 PM Laplace Transform ROC
+https://chatgpt.com/c/6b095dd4-0c08-83ec-9458-1ab7cfed618c 21/33
+
+--- PAGE BREAK ---
+
+For a right-sided signal:
+The ROC lies to the right of the rightmost pole.
+For a left-sided signal:
+The ROC lies to the left of the leftmost pole.
+For example, consider
+Its poles are
+If the signal is right-sided, the ROC is
+If the signal is left-sided, the ROC is
+If the signal is two-sided, the ROC can be
+ 
+Re(s) > real part of rightmost pole
+ Re(s) < real part of leftmost pole
+X(s) =  
+(s + 1)(s + 3)
+1
+s = −1, s = −3
+ 
+Re(s) > −1
+ Re(s) < −3
+ 
+−3 < Re(s) < −1
+11/27/26, 4:47 PM Laplace Transform ROC
+https://chatgpt.com/c/6b095dd4-0c08-83ec-9458-1ab7cfed618c 22/33
+
+--- PAGE BREAK ---
+
+This illustrates how the same rational expression can correspond to three different time-domain
+signals, depending on the ROC.
+5. Causality and Stability from the ROC
+The ROC is not only useful for identifying signals. It also allows us to determine important system
+properties.
+In particular, it helps us determine:
+1. Whether an LTI system is causal.
+2. Whether an LTI system is stable.
+First, let's understand the relationship between the system's impulse response and its transfer
+function.
+For an LTI system,
+where:
+ is the input.
+ is the impulse response.
+ is the output.
+ represents convolution.
+The transfer function is the Laplace transform of the impulse response:
+Therefore, the ROC of  describes the convergence behavior of the impulse response.
+5.1 Causality
+An LTI system is causal if its output at any time depends only on present and past input values, not
+future input values.
+y(t) = x(t) ∗ h(t)
+x(t)
+h(t)
+y(t)
+∗
+ H(s) = L{h(t)}
+H(s)
+11/27/26, 4:47 PM Laplace Transform ROC
+https://chatgpt.com/c/6b095dd4-0c08-83ec-9458-1ab7cfed618c 23/33
+
+--- PAGE BREAK ---
+
+For a continuous-time LTI system, causality is equivalent to
+This means that the impulse response is right-sided.
+From Property 4, the ROC of a right-sided signal extends to the right.
+Therefore,
+More precisely, if  is rational, then
+For example, consider
+If its ROC is
+then its impulse response is
+This impulse response is zero for negative time.
+Therefore, the system is causal.
+However, if the ROC were
+ h(t) = 0, t < 0
+ A causal system has a right-half-plane ROC.
+H(s)
+ Causal ⟺ ROC is to the right of the rightmost pole
+H(s) =
+ 
+s + 2
+1
+Re(s) > −2
+h(t) = e u(t)−2t
+11/27/26, 4:47 PM Laplace Transform ROC
+https://chatgpt.com/c/6b095dd4-0c08-83ec-9458-1ab7cfed618c 24/33
+
+--- PAGE BREAK ---
+
+the corresponding impulse response would be
+This impulse response exists for negative time, so the system is noncausal (more specifically,
+anticausal).
+5.2 Stability
+An LTI system is BIBO stable if every bounded input produces a bounded output.
+For a continuous-time LTI system, the necessary and sufficient condition for BIBO stability is
+This is the absolute integrability condition on the impulse response.
+Now recall that the Laplace transform of the impulse response is
+If we set
+then
+Re(s) < −2
+h(t) = −e u(−t)−2t
+  ∣h(t)∣ dt < ∞∫
+−∞
++∞
+H(s) =  h(t)e dt∫
+−∞
++∞
+−st
+s = jω
+H(jω) =  h(t)e dt∫
+−∞
++∞
+−jωt
+11/27/26, 4:47 PM Laplace Transform ROC
+https://chatgpt.com/c/6b095dd4-0c08-83ec-9458-1ab7cfed618c 25/33
+
+--- PAGE BREAK ---
+
+Since
+the Fourier transform integral is absolutely convergent precisely when
+Therefore, an LTI system is BIBO stable if and only if the ROC of its transfer function includes the
+entire imaginary axis.
+This is one of the most important relationships in Laplace-transform analysis.
+5.3 Causal and stable systems with rational transfer functions
+Combining the causality and stability conditions gives another important result.
+For a causal system with a rational transfer function:
+The ROC must be to the right of the rightmost pole.
+The ROC must include the imaginary axis for stability.
+These two requirements can both be satisfied only if all poles lie strictly in the left half-plane.
+The left half-plane means
+Therefore,
+∣e ∣ =−jωt 1
+ ∣h(t)∣ dt <∫
+−∞
++∞
+∞
+ 
+Stable ⟺ the ROC of H(s) includes the jω-axis
+Re(s) < 0
+ A causal rational LTI system is stable ⟺ all its poles lie in the left half-plane.
+11/27/26, 4:47 PM Laplace Transform ROC
+https://chatgpt.com/c/6b095dd4-0c08-83ec-9458-1ab7cfed618c 26/33
+
+--- PAGE BREAK ---
+
+Notice that this statement is specifically for causal rational systems. For noncausal systems, stable
+ROCs can exist even when some poles are in the right half-plane.
+6. Complete Example: Causality and Stability from the ROC
+Consider the transfer function
+First, identify the poles.
+The denominator is
+Setting it equal to zero gives
+Therefore, the poles are located at:
+, in the left half-plane.
+, in the right half-plane.
+The zero is obtained from
+giving
+H(s) =
+ 
+(s + 1)(s − 2)
+s − 1
+(s + 1)(s − 2)
+s = −1, s = 2
+s = −1
+s = 2
+s − 1 = 0
+s = 1
+11/27/26, 4:47 PM Laplace Transform ROC
+https://chatgpt.com/c/6b095dd4-0c08-83ec-9458-1ab7cfed618c 27/33
+
+--- PAGE BREAK ---
+
+Since there are two poles, three possible ROCs exist for this rational expression.
+Let's examine each one.
+Case 1: ROC is 
+This ROC is to the right of the rightmost pole.
+Therefore, the corresponding impulse response is right-sided.
+Hence, the system is causal.
+However, the imaginary axis is located at
+Since the ROC requires
+the imaginary axis is not included.
+Therefore, the Fourier transform does not converge, and the system is unstable.
+Causal but unstable
+Re(s) > 2
+σ = 0
+σ > 2
+ 
+Re(s) > 2
+11/27/26, 4:47 PM Laplace Transform ROC
+https://chatgpt.com/c/6b095dd4-0c08-83ec-9458-1ab7cfed618c 28/33
+
+--- PAGE BREAK ---
+
+Case 2: ROC is 
+This ROC is the vertical strip between the two poles.
+It contains the imaginary axis because
+Therefore, the system is stable.
+However, the ROC is neither a right half-plane extending beyond the rightmost pole nor a left
+half-plane extending before the leftmost pole.
+It corresponds to a two-sided impulse response.
+Therefore, the system is noncausal.
+Noncausal but stable
+This example is particularly important because it demonstrates that a system can be stable even
+though one of its poles is in the right half-plane.
+That is possible because the system is noncausal.
+Case 3: ROC is 
+This ROC is to the left of the leftmost pole.
+Therefore, the corresponding impulse response is left-sided.
+The system is anticausal, which is a special type of noncausal system.
+The imaginary axis is not included because
+is false.
+−1 < Re(s) < 2
+−1 < 0 < 2
+ −1 < Re(s) < 2
+Re(s) < −1
+0 < −1
+11/27/26, 4:47 PM Laplace Transform ROC
+https://chatgpt.com/c/6b095dd4-0c08-83ec-9458-1ab7cfed618c 29/33
+
+--- PAGE BREAK ---
+
+Therefore, the system is unstable.
+Anticausal and unstable
+Comparison of all three cases
+The most important observation is that the transfer function is identical in all three cases.
+Yet, the system's impulse response, causality, and stability depend on the ROC.
+This reinforces the fundamental principle:
+A rational Laplace transform without its ROC does not completely specify an LTI system.
+7. Summary: How All the Concepts Connect
+Let's put the entire discussion together.
+1. Laplace transform
+The exponential weighting  can change convergence.
+ Re(s) < −1
+ROC Impulse response Causality Stability
+Right-sided Causal Unstable
+Two-sided Noncausal Stable
+Left-sided Anticausal Unstable
+σ > 2
+−1 < σ < 2
+σ < −1
+H(s) =  
+(s + 1)(s − 2)
+s − 1
+X(s) =  x(t)e dt∫
+−∞
++∞
+−st
+e−σt
+11/27/26, 4:47 PM Laplace Transform ROC
+https://chatgpt.com/c/6b095dd4-0c08-83ec-9458-1ab7cfed618c 30/33
+
+--- PAGE BREAK ---
+
+2. Fourier transform relationship
+The Fourier transform is the Laplace transform evaluated on the imaginary axis, provided that
+axis belongs to the ROC.
+3. Region of convergence
+The ROC specifies where the Laplace integral converges. It is essential for uniquely interpreting
+a bilateral Laplace transform.
+4. Pole locations
+Poles cannot lie inside the ROC. For rational transforms, they determine the possible ROC
+boundaries.
+5. Signal sidedness
+Right-sided: ROC extends right.
+Left-sided: ROC extends left.
+Two-sided: ROC is a vertical strip.
+6. System causality
+A rational LTI system is causal when its ROC lies to the right of its rightmost pole.
+7. System stability
+An LTI system is stable when its ROC includes the entire imaginary axis.
+8. Causal and stable systems
+For a causal rational LTI system, stability requires all poles to lie strictly in the left half-plane.
+s = jω
+11/27/26, 4:47 PM Laplace Transform ROC
+https://chatgpt.com/c/6b095dd4-0c08-83ec-9458-1ab7cfed618c 31/33
+
+--- PAGE BREAK ---
+
+8. Important rules to remember
+These relationships are particularly useful when solving examination problems.
+One final distinction worth remembering: The locations of poles alone do not always determine
+stability. You must know the ROC as well. Pole locations determine the possible boundaries, while
+the ROC determines which time-domain realization is being represented.
+9. Check your understanding
+Try these three questions to see whether the ideas are clear.
+Knowledge check 0/3 answered
+Question 1. For X(s) = 1/(s+3), the ROC is Re{s} > -3. What type of signal does this represent?
+Right-sided
+Left-sided
+Two-sided
+Question 2. An LTI system has an ROC of -4 < Re{s} < 2. Is the system stable?
+Given condition Conclusion
+ROC includes -axis Fourier transform exists (in the absolute-convergence sense)
+ROC is right of rightmost pole Right-sided signal
+ROC is left of leftmost pole Left-sided signal
+ROC is between poles Two-sided signal
+ROC contains a pole Impossible for a rational Laplace transform
+ROC includes -axis for BIBO stable LTI system
+ROC right of rightmost pole for Causal rational LTI system
+All poles in left half-plane, with causal ROC Stable causal rational LTI system
+jω
+jω H(s)
+H(s)
+11/27/26, 4:47 PM Laplace Transform ROC
+https://chatgpt.com/c/6b095dd4-0c08-83ec-9458-1ab7cfed618c 32/33
+
+--- PAGE BREAK ---
+
+Yes
+No
+Cannot determine
+Question 3. A causal rational LTI system has a pole at s = 1. Can it be stable?
+Yes, always
+No
+Only if the zero is in the left half-plane
+A particularly useful next step is to practise drawing pole-zero diagrams and identifying all
+possible ROCs, since that brings together nearly every concept covered here.
+Check answers
+11/27/26, 4:47 PM Laplace Transform ROC
+https://chatgpt.com/c/6b095dd4-0c08-83ec-9458-1ab7cfed618c 33/33

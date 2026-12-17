@@ -1,0 +1,262 @@
+In a classic 5-stage MIPS pipeline—Instruction Fetch (IF), Instruction Decode (ID), Execute
+(EX), Memory Access (MEM), and Write Back (WB)—an ideal processor starts one new
+instruction every clock cycle. A hazard is any condition that prevents the next instruction in
+the stream from executing in its designated clock cycle.
+1. The Three Classes of Pipeline Hazards
+2. Data Hazards and Register-File Timing
+Consider the following dependent pair of instructions:
+Structural hazards: Two instructions in different pipeline stages attempt to use the
+same physical hardware resource during the same cycle (for example, fetching an
+instruction from memory while an earlier load or store accesses data in that same
+single memory).
+Data hazards: An instruction requires a data value produced by an earlier
+instruction that is still in the pipeline and has not yet completed its write-back.
+Control hazards: The pipeline must fetch the next instruction before a preceding
+branch or jump has resolved whether control flow changes and what the target
+address is.
+add $s0, $t0, $t1 # Produces $s0 in EX (Cycle 3); writes $s0 in WB (Cycle 5)
+
+In a naive pipeline without forwarding, add does not write the updated $s0 into the
+register file until Cycle 5 (WB), whereas sub reads $s0 during Cycle 3 (ID) and feeds it
+into the ALU during Cycle 4 (EX). Consequently, sub reads the stale value of $s0.
+Half-cycle register file timing: MIPS hardware splits register-file access across the clock
+cycle: writes occur during the first half of a cycle, and reads occur during the second
+half.
+3. Forwarding (Bypassing) and Detection Logic
+Forwarding (bypassing) eliminates stalls on ALU-to-ALU dependencies by routing the
+computed result directly from internal pipeline registers back to the ALU inputs, instead of
+waiting for WB. Because add produces $s0 at the end of EX (latched into the EX/MEM
+pipeline register), that value is already physically available at the start of the next cycle when
+sub enters EX.
+The datapath below shows how the Forwarding unit monitors the destination register
+numbers in EX/MEM and MEM/WB and drives two multiplexers (Mux) feeding the ALU
+inputs. (Note: this schematic labels the two source register fields on ID/EX as Rs1 and
+Rs2, which correspond directly to MIPS ID/EX.RegisterRs and ID/EX.RegisterRt.)
+sub $t2, $s0, $t3 # Reads $s0 in ID (Cycle 3); uses $s0 in EX (Cycle 4)
+If instruction  is in WB during Cycle 5 and instruction  (three instructions later)
+is in ID during Cycle 5,  writes the new value in the first half of Cycle 5 and
+reads that updated value in the second half.
+I
+1 I
+4
+I
+
+1 I
+
+4
+As a result, a distance-3 dependency resolves automatically through the register
+file with no extra hardware. Only distance-1 (producer in EX/MEM) and distance-2
+(producer in MEM/WB) dependencies require forwarding paths.
+
+Tracking Register Numbers Across Stages
+To detect dependencies dynamically in hardware, the source and destination register
+numbers must be propagated down the pipeline registers alongside the data and control
+signals (e.g., ID/EX.RegisterRs, ID/EX.RegisterRt, EX/MEM.RegisterRd,
+MEM/WB.RegisterRd).
+When the consumer instruction is in EX (its operands are in ID/EX), four raw register-
+matching cases can indicate a data hazard:
+Forwarding datapath and ALU multiplexers.
+Source: CSSE232 : Computer Architecture I
+Case Pipeline Register Match Forwarding Source Distance
+1a EX/MEM.RegisterRd ==
+ID/EX.RegisterRs EX/MEM →  ALU Input A (
+ForwardA)
+1 instruction
+apart
+1b EX/MEM.RegisterRd ==
+ID/EX.RegisterRt EX/MEM →  ALU Input B (
+ForwardB)
+1 instruction
+apart
+2a MEM/WB.RegisterRd ==
+ID/EX.RegisterRs MEM/WB →  ALU Input A (
+ForwardA)
+2 instructions
+apart
+
+Two Mandatory Guard Conditions
+Matching register numbers alone is not sufficient to trigger forwarding. Two additional
+conditions must hold:
+ALU Input Multiplexer Control (ForwardA and ForwardB)
+Baseline Hazard Detection Equations
+Case Pipeline Register Match Forwarding Source Distance
+2b MEM/WB.RegisterRd ==
+ID/EX.RegisterRt MEM/WB →  ALU Input B (
+ForwardB)
+2 instructions
+apart
+The producer must actually write a register (EX/MEM.RegWrite or
+MEM/WB.RegWrite is asserted): Instructions such as sw or beq do not write to
+the register file, even though their bit patterns still occupy the register-number
+fields in the pipeline registers. Forwarding from them would inject garbage data.
+1.
+The destination register must not be $zero (RegisterRd != 0): In MIPS,
+register $0 is hardwired to 0. If an earlier instruction targets $0 (for instance,
+sll $0, $0, 0 or an arithmetic instruction with destination $0) and produces a
+non-zero ALU intermediate value, forwarding that value would violate the
+architectural guarantee that $0 always reads as 0.
+2.
+Mux Control (
+ForwardA /
+ForwardB)
+Source Selected for ALU
+Input
+Meaning
+00 ID/EX (Register File) No hazard; use normal operand
+read in ID
+10 EX/MEM (Prior ALU result) Forward from immediately
+preceding instruction (EX hazard)
+01 MEM/WB (Data Memory or
+earlier ALU result)
+Forward from two instructions prior
+(MEM hazard)
+
+4. Double Data Hazards (Forwarding Priority)
+Consider a chain of instructions that repeatedly updates the same register:
+When Instruction 3 enters EX:
+Instruction 3 must receive the most recent value—the one produced by Instruction 2 in
+EX/MEM (ForwardA = 10). If both conditions fire simultaneously without priority, the
+control logic becomes ambiguous or forwards the stale value from MEM/WB.
+Revised MEM Hazard Equations
+EX Hazard (for Rs):
+if (EX/MEM.RegWrite and (EX/MEM.RegisterRd != 0) and
+(EX/MEM.RegisterRd == ID/EX.RegisterRs))
+→  ForwardA = 10
+EX Hazard (for Rt):
+if (EX/MEM.RegWrite and (EX/MEM.RegisterRd != 0) and
+(EX/MEM.RegisterRd == ID/EX.RegisterRt))
+→  ForwardB = 10
+Initial MEM Hazard (for Rs):
+if (MEM/WB.RegWrite and (MEM/WB.RegisterRd != 0) and
+(MEM/WB.RegisterRd == ID/EX.RegisterRs))
+→  ForwardA = 01
+Initial MEM Hazard (for Rt):
+if (MEM/WB.RegWrite and (MEM/WB.RegisterRd != 0) and
+(MEM/WB.RegisterRd == ID/EX.RegisterRt))
+→  ForwardB = 01
+add $1, $1, $2 # Instruction 1 (in WB when Instruction 3 is in EX)
+add $1, $1, $3 # Instruction 2 (in MEM when Instruction 3 is in EX)
+add $1, $1, $4 # Instruction 3 (in EX)
+Instruction 2's result for $1 sits in EX/MEM (EX hazard triggers).
+Instruction 1's older result for $1 sits in MEM/WB (MEM hazard also triggers).
+
+To enforce priority, the MEM hazard condition is refined so it fires only if the EX hazard
+condition is false for that same source operand:
+5. Load-Use Data Hazards and Pipeline Stalling
+Forwarding cannot resolve every data hazard because signals cannot travel backward in
+time. Consider a load immediately followed by an instruction that uses the loaded register:
+Revised MEM Hazard (for Rs):
+if (MEM/WB.RegWrite
+and (MEM/WB.RegisterRd != 0)
+and not(EX/MEM.RegWrite and (EX/MEM.RegisterRd != 0)
+and (EX/MEM.RegisterRd == ID/EX.RegisterRs))
+and (MEM/WB.RegisterRd == ID/EX.RegisterRs))
+then ForwardA = 01
+Revised MEM Hazard (for Rt):
+if (MEM/WB.RegWrite
+and (MEM/WB.RegisterRd != 0)
+and not(EX/MEM.RegWrite and (EX/MEM.RegisterRd != 0)
+and (EX/MEM.RegisterRd == ID/EX.RegisterRt))
+and (MEM/WB.RegisterRd == ID/EX.RegisterRt))
+then ForwardB = 01
+lw  $t2, 4($t0)     # Data read from memory completes at the END of MEM (Cycle 4)
+
+Because lw only obtains its data from Data Memory at the end of Cycle 4 (MEM), the value
+does not yet exist at the start of Cycle 4 when add enters EX. The pipeline must stall for 1
+clock cycle.
+Load-Use Detection Condition (Checked in ID)
+The Hazard Detection Unit runs in the ID stage—one cycle before the dependent
+instruction reaches EX—while the lw is in EX (ID/EX) and the consumer is in ID (IF/ID):
+Two architectural details explain this exact formula:
+How the Hardware Executes a 1-Cycle Stall (Bubble)
+When the Hazard Detection Unit asserts a stall, it coordinates three simultaneous actions on
+the next clock edge:
+add $t3, $t1, $t2 # Needs $t2 at the START of EX (Cycle 4)
+if (ID/EX.MemRead
+and ((ID/EX.RegisterRt == IF/ID.RegisterRs)
+or (ID/EX.RegisterRt == IF/ID.RegisterRt)))
+then stall the pipeline
+Why ID/EX.MemRead? Only a load instruction reads from data memory and
+produces its register result after MEM.
+Why ID/EX.RegisterRt (not RegisterRd)? In MIPS, lw uses the I-type
+instruction format, where the destination register sits in the Rt field rather than
+the R-type Rd field.
+Force ID/EX control signals to 0: A multiplexer clears the EX, MEM, and WB
+control lines entering ID/EX (crucially setting RegWrite = 0 and
+MemWrite = 0). This injects a nop (bubble) that travels harmlessly through EX,
+MEM, and WB without altering registers or memory.
+1.
+
+After this single stall cycle, the lw finishes MEM and latches the loaded word into MEM/WB.
+On the very next cycle, the consumer enters EX and receives the data via standard MEM-to-
+EX forwarding (ForwardA = 01 or ForwardB = 01).
+6. Code Scheduling to Avoid Stalls
+Because a 1-cycle stall wastes execution throughput, compilers reorder independent
+instructions—a technique called instruction scheduling—to place useful work in the cycle
+immediately following a lw.
+Take the C code A = B + E; C = B + F; where variables reside in memory at offsets
+from $t0 (B at 0($t0), E at 4($t0), A at 8($t0), F at 12($t0), C at
+16($t0)):
+Prevent update of IF/ID (IF/IDWrite = 0): Freezes the IF/ID pipeline
+register so the dependent consumer instruction stays in ID and is decoded a
+second time in the next cycle.
+2.
+Prevent update of PC (PCWrite = 0): Freezes the Program Counter so the
+instruction immediately following the consumer is fetched again in the next cycle
+instead of being lost.
+3.
+Unscheduled Code (13 Cycles, 2
+Stalls)
+Scheduled Code (11 Cycles, 0 Stalls)
+lw  $t1, 0($t0)(load B) lw  $t1, 0($t0)(load B)
+lw  $t2, 4($t0)(load E) lw  $t2, 4($t0)(load E)
+(1-cycle stall: load-use on $t2) lw  $t4, 12($t0)(load F hoisted early)
+add $t3, $t1, $t2(A = B + E) add $t3, $t1, $t2(no stall: $t2 is now 2 cycles
+after load)
+sw  $t3, 8($t0)(store A) sw  $t3, 8($t0)(store A)
+lw  $t4, 12($t0)(load F) add $t5, $t1, $t4(no stall: $t4 was loaded 3
+cycles ago)
+
+Moving the third load (lw $t4, 12($t0)) ahead of add $t3, $t1, $t2 removes both
+stalls at once:
+Interactive Pipeline Explorer
+Step cycle-by-cycle through the three core scenarios from your course notes—Double Data
+Hazard, Load-Use Stall + Forwarding, and Scheduled Code—to inspect live pipeline
+register fields, forwarding paths, mux controls (ForwardA/ForwardB), and stall signals (
+PCWrite, IF/IDWrite).
+Unscheduled Code (13 Cycles, 2
+Stalls)
+Scheduled Code (11 Cycles, 0 Stalls)
+(1-cycle stall: load-use on $t4) sw  $t5, 16($t0)(store C)
+add $t5, $t1, $t4(C = B + F)
+sw  $t5, 16($t0)(store C)
+lw $t4 fills the delay slot after lw $t2, so $t2 is ready in MEM/WB when
+add $t3 enters EX (resolved via forwarding).
+1.
+add $t3 and sw $t3 now separate lw $t4 from add $t5, so $t4 has
+already completed WB before add $t5 enters EX.
+2.
+Program correctness is preserved because lw $t4 reads F independently of
+add $t3 and sw $t3 (assuming A and F do not point to the same memory
+address, i.e., no memory aliasing?).
+3.
+
+Double Data Hazard Load-Use Stall & Bubble Scheduled Code (0 Stalls)
+Cycle 3 / 8 Prev Cycle Next Cycle
+PCWrite = 0
+HOLD FLUSH
+IF
+I3: sw $t3
+8($t0)
+IF/ID ID
+I2: add
+$t3,$t1,$t2
+ID/EX EX
+I1: lw $t2
+4($t0)
+EX/MEM MEM
+--
+idle
+MEM/WB WB
+--
+idle

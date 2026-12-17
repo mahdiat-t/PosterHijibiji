@@ -1,0 +1,130 @@
+The binomial distribution is a tool for counting how many times a "yes/no" event happens
+when you repeat the same test a fixed number of times. For example, if you flip a coin 10
+times, roll a die 5 times to check for sixes, or track how many of 7 patients recover, you are
+looking at a binomial experiment.
+When Can You Use It?
+Your notes list four strict rules. An experiment is binomial only if all four hold true:
+The random variable  simply counts your total number of successes, written as
+.
+Breaking Down the Formula
+To find the exact probability of getting  successes in  trials, the formula is:
+Two outcomes only: Every trial ends in either success or failure. "Success" does
+not mean something good—it simply means the specific outcome you are
+counting.
+Fixed number of trials ( ): You decide in advance how many times to run the test.
+n
+Independent trials: One trial's outcome does not change the odds of the next trial.
+Constant probability ( ): The chance of success stays identical on every single
+trial.
+p
+X X ∼
+Binomial(n, p)
+x n
+P (X = x) = C(n, x) ⋅ p ⋅x (1 − p)n−x
+
+Rather than memorizing this blindly, read it as three simple pieces multiplied together:
+If you add up the probabilities for every possible count from  to , the total is always 1
+(100%), because one of those counts is guaranteed to happen.
+Bernoulli Distribution, Mean, and Variance
+Walkthrough of Your Course Examples
+Example 1: Patient Recovery
+— The number of possible orders: Counts how many ways you can pick
+which  trials are successes out of  total trials. It is calculated as .
+1. C(n, x)
+x n
+x!(n−x)!
+n!
+— The successes: The probability of getting  successes in a row.2. px x
+— The failures: Since success has probability , failure has probability
+. If  trials succeed, the remaining  trials must fail.
+3. (1 − p)n−x p
+1 − p x n − x
+0 n
+Bernoulli distribution ( ): This is just a single trial—one coin flip, or one
+patient. A binomial distribution is simply  independent Bernoulli trials added
+together.
+n = 1
+n
+Mean, : The long-run average number of successes. If a test has a
+50% success rate ( ) and you run it 10 times ( ), you expect
+successes on average.
+E(X) = np
+p = 0.5 n = 10 10 ×
+0.5 = 5
+Variance, : Measures how spread out the results tend to be
+around the average. When  is close to 0 or 1, outcomes are very predictable and
+variance is small; when , outcomes are hardest to predict and variance is at
+its peak.
+V (X) = np(1 − p)
+p
+p = 0.5
+Setup: Each patient either recovers (success, ) or does not (failure,
+). With  independent patients, we want the chance that exactly
+recover.
+p = 0.9 1 −
+p = 0.1 n = 7 x =
+5
+Step-by-step calculation:
+Ways to pick which 5 of the 7 patients recover: .
+C(7, 5) =  =2×1
+7×6 21
+Probability of 5 recoveries: .
+(0.9) =5 0.59049
+Probability of 2 non-recoveries: .
+(0.1) =2 0.01
+
+Example 2: Dhaka Traffic Check Post
+Exam Trap: Inequality Phrasing
+Word problems frequently test whether you include the boundary number:
+Multiply them together:
+(about 12.4%).
+P (X = 5) = 21 × 0.59049 × 0.01 ≈ 0.1240
+Average: . Obviously, 0.3 of a person cannot survive—
+this decimal just means that across many groups of 7 patients (say, 70 patients
+total), you expect about 63 recoveries on average.
+E(X) = 7 × 0.9 = 6.3
+Watch the wording flip: The report states that 75% of trucks are from within
+Dhaka, but the question asks about trucks from out of the city. Because we are
+counting out-of-city trucks, that becomes our "success," so
+and .
+p = 1 − 0.75 = 0.25
+n = 5
+"At least 3" ( ): Means 3, 4, or 5 trucks. Add their individual probabilities:
+X ≥ 3
+P (X = 3) = C(5, 3)(0.25) (0.75) ≈3 2 0.0879
+P (X = 4) = C(5, 4)(0.25) (0.75) ≈4 1 0.0146
+P (X = 5) = C(5, 5)(0.25) (0.75) ≈5 0 0.0010
+Total:  (10.35%).
+P (X ≥ 3) = 0.0879 + 0.0146 + 0.0010 = 0.1035
+The complement shortcut: Because all probabilities add to 1, you can also subtract
+what you don't want from 1:
+. This shortcut saves time whenever the unwanted side has fewer
+terms.
+P (X ≥ 3) = 1 − [P (X = 0) + P (X = 1) +
+P (X = 2)]
+Average:  out-of-city trucks per 5 trucks (or 125 out of
+500 on average).
+E(X) = 5 × 0.25 = 1.25
+Phrase Math Symbol Outcomes Included (for )n = 5
+At least 3 X ≥ 3 3, 4, 5
+More than 3 X > 3 4, 5
+
+Explore How  and  Shape the Distribution
+Use the sliders or course-example presets below to see how changing the number of trials (
+) and probability of success ( ) shifts the probabilities, the peak, and the spread:
+Phrase Math Symbol Outcomes Included (for )n = 5
+At most 2 X ≤ 2 0, 1, 2
+Less than 2 X < 2 0, 1
+n p
+n p
+
+Binomial Distribution Explorer
+P(X = x) = C(n, x) · px(1 − p)n−x
+Mean E(X)
+6.30
+Variance V(X)
+0.63
+P(X = 5)
+0.1240
+x = 5 · C(7, 5) = 21 · P(X = 5) = 0.1240 · P(X ≤  5) = 0.1497
+Probability Mass Function Click any bar to inspect

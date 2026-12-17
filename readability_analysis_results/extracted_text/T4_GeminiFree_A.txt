@@ -1,0 +1,451 @@
+Here is material from a university course.
+"""
+Binomial Distribution
+When an experiment has two possible outcomes, success
+and failure, and the experiment is repeated n times
+independently, and the probability p of success on any given
+trial remains constant from trial to trial, the experiment is
+known as a binomial experiment.
+If X is a binomial random variable (the number of successes),
+then X ~ Binomial(n, p) and
+P(X = x) = C(n, x) p^x (1 - p)^(n - x), x = 0, 1, 2, ..., n,
+where n is the number of trials and p is the probability of
+success.
+Note: when n = 1 (one trial), X follows the Bernoulli
+distribution: X ~ Bernoulli(p), or X ~ Binomial(1, p), with P(X =
+x) = p^x (1 - p)^(1 - x), x = 0, 1.
+Results: the mean of a Bernoulli random variable is E(X) = p
+and its variance is V(X) = p(1 - p). The mean of a binomial
+random variable is E(X) = np and its variance is V(X) = np(1 -
+p). The total probability of a binomial random variable is 1.
+Example 1: The probability that a patient recovers from a
+disease is 0.9. What is the probability that exactly 5 of the
+next 7 patients will survive?
+We assume the operations are made independently and p =
+0.9 for each of the seven patients. Success = recover, failure
+= not recover. So X ~ Binomial(n = 7, p = 0.9), and
+P(X = 5) = C(7, 5) (0.9)^5 (1 - 0.9)^(7 - 5) = 0.1240.
+How many patients will survive on average? E(X) = np = 7 x 0.9
+= 6.3. So 6.3 patients out of 7 will survive on average; that is,
+63 patients out of 70 will survive on average.
+Example 2: A traffic control officer reports that 75% of the
+trucks passing through a check post are from within Dhaka
+city. What is the probability that at least 3 of the next 5 trucks
+are from out of the city?
+Let X be the number of trucks that are from out of Dhaka
+city. The probability of such an event is p = 1 - 0.75 = 0.25, so
+Here is material from a university course.
+"""
+Binomial Distribution
+When an experiment has two possible outcomes, success
+and failure, and the experiment is repeated n times
+independently, and the probability p of success on any given
+trial remains constant from trial to trial, the experiment is
+known as a binomial experiment.
+If X is a binomial random variable (the number of successes),
+then X ~ Binomial(n, p) and
+P(X = x) = C(n, x) p^x (1 - p)^(n - x), x = 0, 1, 2, ..., n,
+where n is the number of trials and p is the probability of
+success.
+Note: when n = 1 (one trial), X follows the Bernoulli
+distribution: X ~ Bernoulli(p), or X ~ Binomial(1, p), with P(X =
+x) = p^x (1 - p)^(1 - x), x = 0, 1.
+Results: the mean of a Bernoulli random variable is E(X) = p
+and its variance is V(X) = p(1 - p). The mean of a binomial
+random variable is E(X) = np and its variance is V(X) = np(1 -
+p). The total probability of a binomial random variable is 1.
+Example 1: The probability that a patient recovers from a
+disease is 0.9. What is the probability that exactly 5 of the
+next 7 patients will survive?
+We assume the operations are made independently and p =
+0.9 for each of the seven patients. Success = recover, failure
+= not recover. So X ~ Binomial(n = 7, p = 0.9), and
+P(X = 5) = C(7, 5) (0.9)^5 (1 - 0.9)^(7 - 5) = 0.1240.
+How many patients will survive on average? E(X) = np = 7 x 0.9
+= 6.3. So 6.3 patients out of 7 will survive on average; that is,
+63 patients out of 70 will survive on average.
+Example 2: A traffic control officer reports that 75% of the
+trucks passing through a check post are from within Dhaka
+city. What is the probability that at least 3 of the next 5 trucks
+are from out of the city?
+Let X be the number of trucks that are from out of Dhaka
+city. The probability of such an event is p = 1 - 0.75 = 0.25, so
+11/27/26, 6:15 PM Understanding Binomial Distributions and Applications - Google Gemini
+https://gemini.google.com/app/4ae6ff54e55de8d8 1/6
+
+--- PAGE BREAK ---
+
+X ~ Binomial(n = 5, p = 0.25).
+P(X >= 3) = P(X = 3) + P(X = 4) + P(X = 5) = 0.1035.
+Or, equivalently, P(X >= 3) = 1 - P(X = 0) - P(X = 1) - P(X = 2).
+Probability that more than 3 trucks are out of the city: P(X >
+3) = P(X = 4) + P(X = 5) = 0.0156.
+Note the difference between the wordings: P(X <= 2) "at
+most 2" includes 2; P(X < 2) "less than 2" = P(X = 0) + P(X = 1).
+Mean number of trucks from out of the city: E(X) = np = 5 x
+0.25 = 1.25, i.e., 125 trucks out of 500 on average.
+"""
+Explain this material clearly without simplifying it
+substantially.
+1. Definition and Conditions of a Binomial Experiment
+A binomial experiment models a specific type of discrete random process. To qualify as a
+binomial experiment, four strict conditions (often remembered by the acronym BINS) must
+be met:
+2. The Binomial Random Variable and PMF
+If we define a random variable  as the total number of successes observed in  trials,
+follows a binomial distribution, written in shorthand as:
+Binary outcomes: Every individual trial results in one of two mutually exclusive
+outcomes, arbitrarily labeled success and failure (note that "success" simply refers
+to the outcome you are counting, even if it is an undesirable event in real life).
+1.
+Independent trials: The outcome of one trial has no effect on the probability of the
+outcome of any other trial.
+2.
+Fixed number of trials ( ): The experiment is repeated a predetermined, fixed
+number of times, .
+3. n
+n
+Same probability of success ( ): The probability of success, denoted , remains
+constant across every single trial (consequently, the probability of failure is always 
+, often denoted ).
+4. p p
+1 − p q
+X n X
+X ∼ Binomial(n, p)
+
+X ~ Binomial(n = 5, p = 0.25).
+P(X >= 3) = P(X = 3) + P(X = 4) + P(X = 5) = 0.1035.
+Or, equivalently, P(X >= 3) = 1 - P(X = 0) - P(X = 1) - P(X = 2).
+Probability that more than 3 trucks are out of the city: P(X >
+3) = P(X = 4) + P(X = 5) = 0.0156.
+Note the difference between the wordings: P(X <= 2) "at
+most 2" includes 2; P(X < 2) "less than 2" = P(X = 0) + P(X = 1).
+Mean number of trucks from out of the city: E(X) = np = 5 x
+0.25 = 1.25, i.e., 125 trucks out of 500 on average.
+"""
+Explain this material clearly without simplifying it
+substantially.
+1. Definition and Conditions of a Binomial Experiment
+A binomial experiment models a specific type of discrete random process. To qualify as a
+binomial experiment, four strict conditions (often remembered by the acronym BINS) must
+be met:
+2. The Binomial Random Variable and PMF
+If we define a random variable  as the total number of successes observed in  trials,
+follows a binomial distribution, written in shorthand as:
+Binary outcomes: Every individual trial results in one of two mutually exclusive
+outcomes, arbitrarily labeled success and failure (note that "success" simply refers
+to the outcome you are counting, even if it is an undesirable event in real life).
+1.
+Independent trials: The outcome of one trial has no effect on the probability of the
+outcome of any other trial.
+2.
+Fixed number of trials ( ): The experiment is repeated a predetermined, fixed
+number of times, .
+3. n
+n
+Same probability of success ( ): The probability of success, denoted , remains
+constant across every single trial (consequently, the probability of failure is always 
+, often denoted ).
+4. p p
+1 − p q
+X n X
+X ∼ Binomial(n, p)
+
+11/27/26, 6:15 PM Understanding Binomial Distributions and Applications - Google Gemini
+https://gemini.google.com/app/4ae6ff54e55de8d8 2/6
+
+--- PAGE BREAK ---
+
+The Probability Mass Function (PMF) gives the exact probability of observing  successes
+in  trials:
+Each component of this formula serves a distinct mathematical purpose:
+Because  covers every possible count of successes from  to , the sum of probabilities
+over the entire sample space equals :
+(This follows directly from the Binomial Theorem: .)
+3. Connection to the Bernoulli Distribution
+A Bernoulli trial is the fundamental building block of the binomial distribution—it is simply a
+binomial experiment with a single trial ( ).
+If , then  can only take the value  (success, with probability ) or 
+(failure, with probability ). Its PMF reduces to:
+x
+n
+P (X = x) =  p (1 −(x
+n) x p) , for x =n−x 0, 1, 2, … , n
+: The probability of getting  successes in a specific sequence.
+px x
+: The probability of getting  failures in the remaining trials.
+(1 − p)n−x n − x
+ (also written ): The binomial coefficient, equal to . Because
+the  successes can occur in any order among the  trials, this term counts the
+number of distinct arrangements (combinations) of  successes and 
+failures.
+ (x
+n) C(n, x)  
+x!(n−x)!
+n!
+x n
+x n − x
+x 0 n
+1
+  
+p (1 −
+x=0
+∑
+n
+(x
+n) x p) =n−x 1
+(p + (1 − p)) =n 1 =n 1
+n = 1
+X ∼ Bernoulli(p) X 1 p 0
+1 − p
+P (X = x) = p (1 −x p) , for x ∈1−x {0, 1}
+The Probability Mass Function (PMF) gives the exact probability of observing  successes
+in  trials:
+Each component of this formula serves a distinct mathematical purpose:
+Because  covers every possible count of successes from  to , the sum of probabilities
+over the entire sample space equals :
+(This follows directly from the Binomial Theorem: .)
+3. Connection to the Bernoulli Distribution
+A Bernoulli trial is the fundamental building block of the binomial distribution—it is simply a
+binomial experiment with a single trial ( ).
+If , then  can only take the value  (success, with probability ) or 
+(failure, with probability ). Its PMF reduces to:
+x
+n
+P (X = x) =  p (1 −(x
+n) x p) , for x =n−x 0, 1, 2, … , n
+: The probability of getting  successes in a specific sequence.
+px x
+: The probability of getting  failures in the remaining trials.
+(1 − p)n−x n − x
+ (also written ): The binomial coefficient, equal to . Because
+the  successes can occur in any order among the  trials, this term counts the
+number of distinct arrangements (combinations) of  successes and 
+failures.
+ (x
+n) C(n, x)  
+x!(n−x)!
+n!
+x n
+x n − x
+x 0 n
+1
+  
+p (1 −
+x=0
+∑
+n
+(x
+n) x p) =n−x 1
+(p + (1 − p)) =n 1 =n 1
+n = 1
+X ∼ Bernoulli(p) X 1 p 0
+1 − p
+P (X = x) = p (1 −x p) , for x ∈1−x {0, 1}
+11/27/26, 6:15 PM Understanding Binomial Distributions and Applications - Google Gemini
+https://gemini.google.com/app/4ae6ff54e55de8d8 3/6
+
+--- PAGE BREAK ---
+
+Mathematically, a  random variable is the sum of  independent, identically
+distributed (i.i.d.)  random variables: .
+4. Mean (Expected Value) and Variance
+Because a binomial random variable is the sum of  independent Bernoulli variables, its
+mean and variance scale linearly with :
+5. Walkthrough of the Examples
+Example 1: Exact Probability and Expected Value
+Binomial(n, p) n
+Bernoulli(p) X = X
+ 
++1 X
+ 
++2 ⋯ + X
+ 
+n
+n
+n
+Distribution Mean / Expected Value E(X) Variance V (X)
+Bernoulli(p) p p(1 − p)
+Binomial(n, p) np np(1 − p)
+Expected Value ( ): Represents the long-run average number of
+successes if the entire -trial experiment were repeated infinitely many times. It
+does not need to be a whole number.
+E(X) = np
+n
+Variance ( ): Measures the spread or dispersion of the
+number of successes around the mean.
+V (X) = np(1 − p)
+Setup: Each patient is an independent trial ( ). Define "success" as recovery
+( ), so failure is non-recovery ( ). Thus,
+.
+n = 7
+p = 0.9 1 − p = 0.1 X ∼
+Binomial(7, 0.9)
+Calculating :
+P (X = 5)
+P (X = 5) =  (0.9) (0.1)(5
+7) 5 7−5
+ =(5
+7)  =5!2!
+7!
+ =2 × 1
+7 × 6 21
+Mathematically, a  random variable is the sum of  independent, identically
+distributed (i.i.d.)  random variables: .
+4. Mean (Expected Value) and Variance
+Because a binomial random variable is the sum of  independent Bernoulli variables, its
+mean and variance scale linearly with :
+5. Walkthrough of the Examples
+Example 1: Exact Probability and Expected Value
+Binomial(n, p) n
+Bernoulli(p) X = X
+ 
++1 X
+ 
++2 ⋯ + X
+ 
+n
+n
+n
+Distribution Mean / Expected Value E(X) Variance V (X)
+Bernoulli(p) p p(1 − p)
+Binomial(n, p) np np(1 − p)
+Expected Value ( ): Represents the long-run average number of
+successes if the entire -trial experiment were repeated infinitely many times. It
+does not need to be a whole number.
+E(X) = np
+n
+Variance ( ): Measures the spread or dispersion of the
+number of successes around the mean.
+V (X) = np(1 − p)
+Setup: Each patient is an independent trial ( ). Define "success" as recovery
+( ), so failure is non-recovery ( ). Thus,
+.
+n = 7
+p = 0.9 1 − p = 0.1 X ∼
+Binomial(7, 0.9)
+Calculating :
+P (X = 5)
+P (X = 5) =  (0.9) (0.1)(5
+7) 5 7−5
+ =(5
+7)  =5!2!
+7!
+ =2 × 1
+7 × 6 21
+11/27/26, 6:15 PM Understanding Binomial Distributions and Applications - Google Gemini
+https://gemini.google.com/app/4ae6ff54e55de8d8 4/6
+
+--- PAGE BREAK ---
+
+Example 2: Redefining Success and Inequality Wordings
+P (X = 5) = 21 × 0.59049 × 0.01 = 0.1240029 ≈ 0.1240
+Interpreting the Mean: . While you cannot observe 
+patients in a single group of , across many groups of  (for instance,  groups
+totaling  patients), you expect an average of  recoveries.
+E(X) = 7 × 0.9 = 6.3 6.3
+7 7 10
+70 63
+Setup: Notice how "success" is defined by what the question asks you to count, not
+by the percentage given first in the problem. Since  of trucks are from within
+Dhaka, the probability that a truck is from out of the city is the complement:
+With  trucks, .
+75%
+p = 1 − 0.75 = 0.25
+n = 5 X ∼ Binomial(5, 0.25)
+Cumulative Probabilities and Strict vs. Non-Strict Inequalities: Because  is
+discrete (taking only integer values ), whether an endpoint is
+included changes the calculation:
+X
+0, 1, 2, 3, 4, 5
+Phrase Mathematical Notation Included
+Values of X
+Calculation
+"at least
+3"
+P (X ≥ 3) 3, 4, 5 P (X = 3) + P (X = 4) +
+P (X = 5) ≈ 0.0879 +
+0.0146 + 0.0010 = 0.1035
+"more
+than 3"
+P (X is greater than 3) 4, 5 P (X = 4) + P (X = 5) ≈
+0.0146 + 0.0010 = 0.0156
+"at most
+2"
+P (X ≤ 2) 0, 1, 2 P (X = 0) + P (X = 1) +
+P (X = 2) = 1 − P (X ≥ 3) =
+0.8965
+Example 2: Redefining Success and Inequality Wordings
+P (X = 5) = 21 × 0.59049 × 0.01 = 0.1240029 ≈ 0.1240
+Interpreting the Mean: . While you cannot observe 
+patients in a single group of , across many groups of  (for instance,  groups
+totaling  patients), you expect an average of  recoveries.
+E(X) = 7 × 0.9 = 6.3 6.3
+7 7 10
+70 63
+Setup: Notice how "success" is defined by what the question asks you to count, not
+by the percentage given first in the problem. Since  of trucks are from within
+Dhaka, the probability that a truck is from out of the city is the complement:
+With  trucks, .
+75%
+p = 1 − 0.75 = 0.25
+n = 5 X ∼ Binomial(5, 0.25)
+Cumulative Probabilities and Strict vs. Non-Strict Inequalities: Because  is
+discrete (taking only integer values ), whether an endpoint is
+included changes the calculation:
+X
+0, 1, 2, 3, 4, 5
+Phrase Mathematical Notation Included
+Values of X
+Calculation
+"at least
+3"
+P (X ≥ 3) 3, 4, 5 P (X = 3) + P (X = 4) +
+P (X = 5) ≈ 0.0879 +
+0.0146 + 0.0010 = 0.1035
+"more
+than 3"
+P (X is greater than 3) 4, 5 P (X = 4) + P (X = 5) ≈
+0.0146 + 0.0010 = 0.0156
+"at most
+2"
+P (X ≤ 2) 0, 1, 2 P (X = 0) + P (X = 1) +
+P (X = 2) = 1 − P (X ≥ 3) =
+0.8965
+11/27/26, 6:15 PM Understanding Binomial Distributions and Applications - Google Gemini
+https://gemini.google.com/app/4ae6ff54e55de8d8 5/6
+
+--- PAGE BREAK ---
+
+To solidify this material for your course:
+Phrase Mathematical Notation Included
+Values of X
+Calculation
+"less
+than 2"
+P (X is less than 2) 0, 1 P (X = 0) + P (X = 1)
+Complement Rule Application: Because total probability equals , the sample
+space  splits cleanly into  and . Therefore,
+. Using the complement is useful whenever one
+side of the inequality requires summing fewer terms than the other.
+1
+{0, 1, 2, 3, 4, 5} {0, 1, 2} {3, 4, 5}
+P (X ≥ 3) = 1 − P (X ≤ 2)
+Derive the mean and variance of the Binomial distribution 
+To solidify this material for your course:
+Phrase Mathematical Notation Included
+Values of X
+Calculation
+"less
+than 2"
+P (X is less than 2) 0, 1 P (X = 0) + P (X = 1)
+Complement Rule Application: Because total probability equals , the sample
+space  splits cleanly into  and . Therefore,
+. Using the complement is useful whenever one
+side of the inequality requires summing fewer terms than the other.
+1
+{0, 1, 2, 3, 4, 5} {0, 1, 2} {3, 4, 5}
+P (X ≥ 3) = 1 − P (X ≤ 2)
+Derive the mean and variance of the Binomial distribution 
+11/27/26, 6:15 PM Understanding Binomial Distributions and Applications - Google Gemini
+https://gemini.google.com/app/4ae6ff54e55de8d8 6/6

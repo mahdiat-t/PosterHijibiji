@@ -1,0 +1,151 @@
+Imagine you are shooting basketball free throws. Every time you shoot, only two things can
+happen: you make it (a success) or you miss it (a failure).
+The Binomial Distribution is just a math tool that helps you answer questions like: "If I take
+10 shots, what are the chances I make exactly 7 of them?"
+The 4 Rules of a Binomial Game
+Before you can use this math tool, your situation has to follow four simple rules:
+If all four rules are true, we let  stand for the total number of successes you get, and
+mathematicians write a shorthand note: . That just means "  counts
+the successes in  tries, where each try has a chance  of succeeding."
+The Mini Version: Bernoulli (Just 1 Try)
+What if you only take one shot ( )? That mini version gets its own special name: the
+Bernoulli Distribution, written as .
+Only two outcomes: Every try ends in either success (what you are counting) or
+failure (everything else).
+1.
+A fixed number of tries ( ): You decide ahead of time how many times you will try,
+like 5 flips or 7 patients.
+2. n
+Every try is independent: What happens on try #1 does not change try #2. If you
+flip a coin and get Heads, the coin does not "remember" that on the next flip.
+3.
+The chance of success ( ) never changes: Every single try has the exact same
+probability of success.
+4. p
+X
+X∼Binomial(n, p) X
+n p
+n=1
+X∼Bernoulli(p)
+
+With just 1 try, you can only end up with 0 successes (failure, with chance ) or 1
+success (with chance ). That is what the formula  says—it is
+just a compact way of plugging in  or .
+How the Secret Formula Works
+When you have  tries, the formula for getting exact number of successes  looks scary at
+first, but it is really just three simple pieces multiplied together:
+Here is what each piece does:
+Three Handy Shortcuts
+Instead of calculating everything from scratch, you get three super useful facts for free:
+1− p
+p P(X= x)= p (1−x p)1−x
+x=0 x=1
+n x
+P(X= x)= C(n, x)⋅ p ⋅x (1− p)n−x
+(The ways to arrange them): Suppose you shoot 5 times and make 3
+shots. You could make the first 3 and miss the last 2, or miss the first 2 and make
+the last 3, or mix them up!  counts all the different orders those
+successes can happen in.
+C(n, x)
+C(n, x) x
+(The successes): You multiply the chance of winning ( ) once for each of your
+successes.
+px p x
+(The failures): If you won  times out of , you must have failed
+times. You multiply the chance of failing ( ) once for each failure.
+(1− p)n−x x n n− x
+1− p
+Total Probability = 1: If you add up the chances of getting 0 successes, 1 success, 2
+successes, all the way up to  successes, they always add up to  (or )—
+because one of those outcomes has to happen!
+n 1 100%
+Mean (Average), : To guess how many successes you will get on
+average, just multiply the number of tries by the chance of success. (For a single
+Bernoulli try where , the average is just .)
+E(X)= np
+n=1 p
+Variance (Spread), : Variance measures how bouncy or
+unpredictable your results are—whether you usually land right near the average or
+jump around a lot. (For a single Bernoulli try, it is .)
+V(X)= np(1− p)
+p(1− p)
+
+Example 1: Helping Patients Recover
+Suppose a medicine helps 9 out of 10 patients recover from a disease ( ), and
+doctors treat 7 patients ( ). Each patient recovers independently, so
+.
+What is the chance that exactly 5 of the 7 patients recover?
+Plug , , and  into our three-piece formula:
+There is about a 12.4% chance that exactly 5 patients recover. (It is relatively small because
+with a 90% recovery rate, 6 or 7 patients recovering is much more likely!)
+How many patients survive on average?
+Wait—how can  people survive? You obviously cannot have  of a person! An average
+just tells you what happens over the long run: if doctors treated 10 groups of 7 patients (70
+patients total), about 63 of them would survive on average.
+Example 2: Spotting Trucks in Dhaka
+A traffic officer notices that 75% of trucks passing a check post are from inside Dhaka city.
+Now we want to count trucks from outside the city among the next 5 trucks ( ).
+First, watch out for the sneaky twist! Since 75% are from inside the city, the chance a truck is
+from outside the city is:
+p=0.9
+n=7 X∼
+Binomial(7,0.9)
+n=7 x=5 p=0.9
+Ways to choose which 5 of the 7 recover:
+C(7,5)=21
+Chance 5 recover:
+(0.9)5
+Chance the other 2 do not recover:
+(1−0.9) =7−5 (0.1)2
+P(X=5)=21×(0.9) ×5 (0.1) =2 0.1240
+E(X)= n× p=7×0.9=6.3
+6.3 0.3
+n=5
+p=1−0.75=0.25
+
+So .
+Watch Out for Tricky Words
+In probability questions, one tiny word can change which numbers you add up:
+Now we can solve the truck questions easily:
+X∼Binomial(5,0.25)
+Phrase Math Symbol What It Means (Out of 5 Trucks)
+At least 3 P(X≥3) 3 or higher: 3, 4, or 5
+More than 3 P(X>3) Strictly bigger than 3 (do NOT count 3): 4 or 5
+At most 2 P(X≤2) 2 or lower (includes 2): 0, 1, or 2
+Less than 2 P(X<2) Strictly smaller than 2 (do NOT count 2): 0 or 1
+Chance that at least 3 trucks are from outside Dhaka: Add the chances for 3, 4,
+and 5 trucks:
+Cool shortcut: Because all probabilities add up to 1, you can also subtract the ones
+you do not want: .
+P(X≥3)= P(X=3)+ P(X=4)+ P(X=5)=0.1035 (about 10.35%
+1− P(X=0)− P(X=1)− P(X=2)=0.1035
+Chance that more than 3 trucks are from outside Dhaka: Skip 3 and only add 4
+and 5:
+P(X>3)= P(X=4)+ P(X=5)=0.0156 (about 1.56%)
+Average number of out-of-city trucks:
+Just like the patients, you cannot see  trucks—it means if you watched 500
+trucks pass by, about 125 of them would be from outside the city on average.
+E(X)=5×0.25=1.25
+1.25
+
+Try It Yourself!
+Play with the simulator below to see how the probabilities shift as you change the number of
+tries ( ) and the chance of success ( ). Try clicking the presets for the Hospital Patients
+and Dhaka Trucks examples, or slide  all the way down to 1 to see the Bernoulli
+distribution in action.
+n p
+n
+
+Binomial Distribution Explorer
+Adjust tries (n), success chance (p), and probability rules to see how outcomes shift.
+Patients (Ex. 1) Dhaka Trucks (Ex. 2) Bernoulli (n = 1)
+Selected: P(X = 5)
+12.40%
+0.1240
+Mean E(X) = np
+6.30
+Expected successes
+Variance V(X) = np(1−p)
+0.63
+SD: 0.79 · Total P = 1.00
+Probability Distribution n = 7, p = 0.90

@@ -1,0 +1,386 @@
+Let's say the results are:
+You got 3 heads and 2 tails.
+Here:
+Number of trials (n) = 5
+Probability of success (p) = 0.5
+Number of successes (X) = 3
+This is a binomial experiment!
+Remember: Binomial means two possible outcomes.
+2. Understanding the Binomial Formula
+Here is the big formula:
+Don't worry! It looks scary, but we'll break it into small pieces.
+Toss Result
+1 Heads 🎉
+2 Tails
+3 Heads 🎉
+4 Heads 🎉
+5 Tails
+P (X = x) =
+
+p (1 −(x
+n) x p)n−x
+
+Let's understand with an example.
+You toss a coin 3 times.
+What is the probability of getting exactly 2 heads?
+We know:
+n = 3
+x = 2
+p = 0.5
+1-p = 0.5
+Put these into the formula:
+First, calculate the combination:
+Now:
+Symbol Meaning Easy explanation
+P(X = x) Probability Chance of something happening
+n Number of trials How many times we try
+x Number of successes How many times we win
+p Probability of success Chance of winning each time
+1-p Probability of failure Chance of losing each time
+C(n,x) Combination Number of different ways to arrange the successes
+P (X = 2) =  (0.5) (0.5)(2
+3) 2 3−2
+=(2
+3)  =2!1!
+3! 3
+P (X = 2) = 3 × (0.5) ×2 (0.5)1
+
+So, the probability of getting exactly 2 heads is 0.375 or 37.5%.
+Easy, right?
+3. What is a Bernoulli Distribution?
+Remember our coin-tossing example?
+Suppose you toss a coin only ONE time.
+There are two possible outcomes:
+Heads
+Tails
+When a binomial experiment has only ONE trial, it is called a Bernoulli experiment.
+In simple words:
+Binomial distribution = Repeated attempts.
+Bernoulli distribution = Just one attempt.
+Mathematically:
+Or:
+Both mean the same thing when there is only one trial.
+Bernoulli formula
+= 3 × 0.25 × 0.5
+=  0.375
+X ∼ Bernoulli(p)
+X ∼ Binomial(1, p)
+P (X = x) = p (1 −x p)1−x
+
+For example, suppose the probability of getting heads is 0.5.
+Then:
+Here:
+X = 1 means success (Heads).
+X = 0 means failure (Tails).
+4. What are Mean and Variance?
+These two words are very important.
+Let's understand them with a simple example.
+Imagine you play a game 10 times.
+You have a 50% chance of winning each time.
+A. Mean (Average)
+Mean tells us how many successes we can expect on average.
+The formula is:
+Where:
+n = Number of attempts.
+p = Probability of success.
+Example:
+You play 10 times, and your chance of winning is 0.5.
+P (X = 1) = 0.5
+P (X = 0) = 0.5
+E(X) = np
+E(X) = 10 × 0.5
+
+This means you can expect to win approximately 5 times out of 10 on average.
+Remember: Mean = Expected average number of successes.
+B. Variance
+Variance tells us how much the results can spread out or differ from the average.
+The formula is:
+Example:
+You play 10 times, and your probability of winning is 0.5.
+Don't worry too much about variance for now.
+Just remember:
+Mean tells us the expected average.
+Variance tells us how spread out the results are.
+Important formulas to memorize
+E(X) = 5
+V (X) = np(1 − p)
+V (X) = 10 × 0.5 × (1 − 0.5)
+= 10 × 0.5 × 0.5
+V (X) = 2.5
+Distribution Mean Variance
+Bernoulli
+Binomial
+p p(1 − p)
+np np(1 − p)
+
+5. Let's Understand Example 1
+Question:
+The probability that a patient recovers from a disease is 0.9.
+What is the probability that exactly 5 out of the next 7 patients will survive?
+Step 1: Understand the question.
+Imagine 7 patients come to a hospital.
+Each patient has:
+90% chance of recovering.
+10% chance of not recovering.
+We want exactly 5 patients to recover.
+Step 2: Identify the values.
+From the question:
+n = 7 (7 patients)
+p = 0.9 (90% chance of recovery)
+x = 5 (exactly 5 recover)
+Step 3: Write the formula.
+Step 4: Put the values into the formula.
+Calculate the combination:
+P (X = x) =  p (1 −(x
+n) x p)n−x
+P (X = 5) =  (0.9) (1 −(5
+7) 5 0.9)7−5
+=(5
+7) 21
+
+Now:
+Final Answer:
+The probability that exactly 5 patients recover is:
+That means there is a 12.4% chance that exactly 5 patients will recover.
+Second Question: How many patients will survive on average?
+We use the mean formula:
+Put the values:
+Answer: On average, 6.3 out of 7 patients are expected to survive.
+Remember, 6.3 doesn't mean 0.3 of a person will survive!
+It means that if we repeat this situation many times, the average number of survivors will approach 6.3 per
+group of 7.
+= 21 × (0.9) ×5 (0.1)2
+= 21 × 0.59049 × 0.01
+=  0.1240
+0.1240 = 12.40%
+E(X) = np
+= 7 × 0.9
+6.3
+
+6. Let's Understand Example 2
+Question:
+A traffic officer says that 75% of trucks passing through a checkpoint come from inside Dhaka city.
+What is the probability that at least 3 of the next 5 trucks come from outside Dhaka?
+This question is a little tricky. Let's break it down.
+Step 1: Understand the information.
+Imagine 100 trucks pass through a checkpoint.
+75 trucks come from inside Dhaka.
+25 trucks come from outside Dhaka.
+Therefore:
+Probability of a truck coming from inside Dhaka:
+Probability of a truck coming from outside Dhaka:
+Why do we subtract from 1?
+Because the total probability is always 1 (or 100%).
+Step 2: Identify the values.
+We are interested in trucks coming from OUTSIDE Dhaka.
+Therefore:
+n = 5 (five trucks)
+p = 0.25 (25% chance of coming from outside)
+X = Number of trucks from outside Dhaka.
+Step 3: Understand the words "at least 3".
+This is VERY IMPORTANT for examinations!
+Look at the following:
+0.75
+1 − 0.75 = 0.25
+
+So, at least 3 means:
+3 OR MORE.
+Therefore:
+This includes:
+Exactly 3 trucks.
+Exactly 4 trucks.
+Exactly 5 trucks.
+Step 4: Calculate the probability.
+We need:
+We can write:
+Using the binomial formula:
+Question wording Mathematical meaning
+Exactly 3
+At least 3
+More than 3
+At most 3
+Less than 3
+X = 3
+X ≥ 3
+X > 3
+X ≤ 3
+X < 3
+P (X ≥ 3)
+P (X ≥ 3)
+= P (X = 3) + P (X = 4) + P (X = 5)
+
+Next:
+Next:
+Now add them:
+Final Answer:
+There is approximately a 10.35% chance that at least 3 of the 5 trucks will come from outside Dhaka.
+7. A Shortcut: Using the Complement Rule
+There is another way to solve the same question!
+P (X = 3) =  (0.25) (0.75)(3
+5) 3 2
+= 0.08789
+P (X = 4) =
+(0.25) (0.75)(4
+5) 4 1
+= 0.01465
+P (X = 5) =  (0.25) (0.75)(5
+5) 5 0
+= 0.00098
+P (X ≥ 3) = 0.08789 + 0.01465 + 0.00098
+0.10352 ≈ 0.1035
+
+0.1035 = 10.35%
+
+Remember:
+Instead of calculating all three probabilities, we can calculate:
+Why?
+Because there are only two possibilities:
+1. Fewer than 3 trucks come from outside Dhaka.
+2. At least 3 trucks come from outside Dhaka.
+Together, their probabilities equal 1.
+So:
+This is often a faster method!
+8. The Difference Between "At Least", "At Most",
+"More Than" and "Less Than"
+Students often get confused by these words.
+Let's use a simple example.
+Suppose X represents the number of chocolates you eat.
+P (X ≥ 3) = P (X = 3) + P (X = 4) + P (X = 5)
+
+P (X ≥ 3) = 1 − P (X ≤ 2)
+P (X ≥ 3) = 1 − [P (X = 0) + P (X = 1) + P (X = 2)]
+Words Meaning Values included
+Exactly 2 2
+At least 2 2, 3, 4, 5...
+X = 2
+X ≥ 2
+
+The most important trick:
+At least = Includes the number.
+At most = Includes the number.
+More than = Does NOT include the number.
+Less than = Does NOT include the number.
+For example:
+Includes 3.
+But:
+Does NOT include 3.
+This small difference can change your entire answer in an exam!
+9. What Does "More Than 3 Trucks" Mean?
+The question asks:
+What is the probability that more than 3 trucks come from outside Dhaka?
+More than 3 means 4 or 5.
+Therefore:
+Words Meaning Values included
+At most 2 0, 1, 2
+More than 2 3, 4, 5...
+Less than 2 0, 1
+X ≤ 2
+X > 2
+X < 2
+P (X ≥ 3)
+P (X > 3)
+P (X > 3) = P (X = 4) + P (X = 5)
+
+We already calculated:
+Add them:
+Answer: Approximately 1.56%.
+Notice the difference:
+At least 3 = 10.35%.
+More than 3 = 1.56%.
+That's why understanding the question's wording is so important!
+10. Mean Number of Trucks from Outside Dhaka
+The question asks how many trucks from outside Dhaka we can expect on average.
+We use:
+We know:
+n = 5
+p = 0.25
+Therefore:
+P (X = 4) = 0.01465
+P (X = 5) = 0.00098
+P (X > 3) = 0.01465 + 0.00098
+0.0156
+E(X) = np
+E(X) = 5 × 0.25
+
+This means that, on average, 1.25 trucks out of every 5 trucks will come from outside Dhaka.
+Or:
+Out of 500 trucks:
+So, on average, 125 out of 500 trucks will come from outside Dhaka.
+🎯  11. The Whole Chapter in One Easy Summary
+Here is your revision sheet. Save these formulas in your mind!
+1.25
+500 × 0.25 = 125
+Topic Formula / Meaning
+Binomial distribution Repeated experiments with two possible outcomes
+Bernoulli distribution Binomial distribution with one trial
+Number of trials
+Probability of success
+Probability of failure
+Number of successes
+Binomial formula
+Bernoulli mean
+Bernoulli variance
+Binomial mean
+n
+p
+1 − p
+x
+P (X = x) =  p (1 −(x
+n) x p)n−x
+p
+p(1 − p)
+np
+
+📝  12. Let's Test What You've Learned!
+Now it's your turn! Try these five questions. Don't worry if you make mistakes.
+Question 1:
+You toss a coin 10 times. What is the value of n?
+A. 5
+B. 10
+C. 0.5
+D. 1
+Question 2:
+If the probability of success is 0.7, what is the probability of failure?
+A. 0.7
+B. 1.7
+C. 0.3
+D. 1
+Question 3:
+If n = 10 and p = 0.5, what is the mean?
+A. 2
+B. 5
+C. 10
+D. 0.5
+Topic Formula / Meaning
+Binomial variance
+At least 3
+At most 3
+More than 3
+Less than 3
+Total probability 1
+np(1 − p)
+X ≥ 3
+X ≤ 3
+X > 3
+X < 3
+
+Question 4:
+What does "at least 4" mean?
+A.
+B.
+C.
+D.
+Question 5:
+A basketball player has a 50% chance of scoring on each attempt. If they try 2 times, what is the probability
+of scoring exactly 1 time?
+A. 25%
+B. 50%
+C. 75%
+D. 100%
+My advice: First understand the meaning of each symbol and the difference between "at least" and "more
+than." Once you understand those, solving binomial distribution problems becomes much easier.
+Try answering the five questions, and I'll check your answers and explain any mistakes like a teacher. 😊
+X > 4
+X < 4
+X ≤ 4
+X ≥ 4

@@ -1,0 +1,830 @@
+You said:
+Here is material from a university course.
+ 
+"""
+Hazards
+Hazards are situations that prevent starting the next instruction in the 
+next cycle. Structure hazards: a required resource is busy. Data 
+hazards: need to wait for a previous instruction to complete its data 
+read/write. Control hazards: deciding on a control action depends on 
+a previous instruction.
+ 
+Data Hazards
+An instruction depends on completion of data access by a previous 
+instruction. Example:
+  add $s0, $t0, $t1
+  sub $t2, $s0, $t3
+The sub needs $s0 before the add has written it back to the register 
+file.
+ 
+Forwarding (aka Bypassing)
+Use the result when it is computed; don't wait for it to be stored in a 
+register. This requires extra connections in the datapath. Note on the 
+register file: a read of a register during a clock cycle returns the value 
+written at the end of the first half of the cycle, when such a write 
+occurs.
+ 
+Detecting the Need to Forward
+Pass register numbers along the pipeline (e.g., ID/EX.RegisterRs is the 
+register number for Rs in the ID/EX pipeline register). Data hazards 
+occur when:
+1a. EX/MEM.RegisterRd = ID/EX.RegisterRs
+1b. EX/MEM.RegisterRd = ID/EX.RegisterRt   (forward from the 
+EX/MEM pipeline register)
+2a. MEM/WB.RegisterRd = ID/EX.RegisterRs
+2b. MEM/WB.RegisterRd = ID/EX.RegisterRt   (forward from the 
+MEM/WB pipeline register)
+But only if the forwarding instruction will write to a register 
+(EX/MEM.RegWrite, MEM/WB.RegWrite), and only if Rd for that 
+instruction is not $zero (EX/MEM.RegisterRd != 0, 
+MEM/WB.RegisterRd != 0).
+EX hazard: if (EX/MEM.RegWrite and (EX/MEM.RegisterRd != 0) and 
+11/27/26, 5:18 PM Explain Pipeline Hazards
+https://chatgpt.com/c/6b096655-1b80-83ee-9d3f-f117dfba19f3 1/29
+
+--- PAGE BREAK ---
+
+(EX/MEM.RegisterRd = ID/EX.RegisterRs)) then ForwardA = 10 
+(similarly ForwardB for Rt).
+MEM hazard: if (MEM/WB.RegWrite and (MEM/WB.RegisterRd != 0) 
+and (MEM/WB.RegisterRd = ID/EX.RegisterRs)) then ForwardA = 01 
+(similarly ForwardB for Rt).
+ 
+Double Data Hazard
+Consider: add $1,$1,$2 ; add $1,$1,$3 ; add $1,$1,$4. Both hazards 
+occur, and we want to use the most recent result. Revise the MEM 
+hazard condition: only forward from MEM/WB if the EX hazard 
+condition isn't true.
+ 
+Load-Use Data Hazard
+We can't always avoid stalls by forwarding: if the value is not 
+computed when it is needed, we can't forward backward in time. For a 
+load, the data is ready only after the MEM stage, but the next 
+instruction needs it in its EX stage, so we need to stall for one cycle.
+Load-use hazard detection: check when the using instruction is 
+decoded in the ID stage. A load-use hazard exists when 
+ID/EX.MemRead and ((ID/EX.RegisterRt = IF/ID.RegisterRs) or 
+(ID/EX.RegisterRt = IF/ID.RegisterRt)). If detected, stall and insert a 
+bubble.
+How to stall the pipeline: force the control values in the ID/EX register 
+to 0, so EX, MEM and WB do a nop (no-operation). Prevent update of 
+the PC and IF/ID register, so the using instruction is decoded again 
+and the following instruction is fetched again. The 1-cycle stall allows 
+MEM to read the data for lw, which can subsequently be forwarded to 
+the EX stage.
+ 
+Code Scheduling to Avoid Stalls
+Reorder code to avoid use of a load result in the next instruction. For 
+C code A = B + E; C = B + F; moving the third lw earlier, before the 
+first add, removes both stalls.
+"""
+ 
+Explain this material clearly without simplifying it substantially.
+11/27/26, 5:18 PM Explain Pipeline Hazards
+https://chatgpt.com/c/6b096655-1b80-83ee-9d3f-f117dfba19f3 2/29
+
+--- PAGE BREAK ---
+
+ChatGPT said:
+Understanding Pipeline Hazards, Forwarding, and Stalling
+This material explains how a processor handles data hazards in a pipelined processor, particularly
+the MIPS five-stage pipeline.
+The central problem is that multiple instructions execute simultaneously in different pipeline
+stages. An instruction may need a value that a previous instruction has not yet written to the
+register file.
+To understand the material properly, we will build the concepts step by step, including the
+conditions, hardware mechanisms, and examples.
+1. What are hazards?
+A hazard is a situation that prevents an instruction from proceeding to its next pipeline stage in
+the next clock cycle.
+In an ideal pipeline, an instruction advances one stage every clock cycle. However, certain
+situations prevent this from happening.
+There are three main types of hazards:
+1.1 Structural hazards
+A structural hazard occurs when two or more instructions need the same hardware resource at the
+same time, but that resource cannot serve all of them simultaneously.
+Example:
+Suppose the processor has a single memory that is used for both:
+Instruction fetching (IF).
+Data access (MEM).
+Now consider two instructions executing simultaneously:
+Instruction 1 is in the MEM stage and needs to access memory to load data.
+Instruction 2 is in the IF stage and needs to access memory to fetch its instruction.
+Both instructions require the same memory resource during the same clock cycle.
+11/27/26, 5:18 PM Explain Pipeline Hazards
+https://chatgpt.com/c/6b096655-1b80-83ee-9d3f-f117dfba19f3 3/29
+
+--- PAGE BREAK ---
+
+If the memory cannot perform both operations simultaneously, one instruction must wait.
+That is a structural hazard.
+Common solutions:
+Use separate instruction and data memories (or separate instruction and data caches).
+Provide additional hardware resources.
+Stall one of the instructions.
+1.2 Data hazards
+A data hazard occurs when an instruction needs a value that a previous instruction has not yet
+produced or made available.
+Consider:
+The first instruction performs:
+The second instruction performs:
+The sub  instruction depends on the result of the preceding add  instruction because it needs the
+value stored in $s0 .
+However, the add  instruction may not have written its result into the register file when the sub
+instruction tries to read $s0 .
+Therefore, the sub  instruction might read an old, incorrect value.
+This is a data hazard.
+We will examine how forwarding and stalling solve this problem.
+add $s0, $t0, $t1
+sub $t2, $s0, $t3
+s0 = t0 + t1
+t2 = s0 − t3
+11/27/26, 5:18 PM Explain Pipeline Hazards
+https://chatgpt.com/c/6b096655-1b80-83ee-9d3f-f117dfba19f3 4/29
+
+--- PAGE BREAK ---
+
+1.3 Control hazards
+A control hazard occurs when the processor cannot determine which instruction should execute
+next because the decision depends on the result of a previous instruction.
+This commonly happens with branch instructions.
+For example:
+The beq  instruction checks whether $t0  and $t1  are equal.
+Depending on the result:
+If they are equal, execution jumps to LABEL .
+Otherwise, execution continues with the next sequential instruction.
+The processor may not know which instruction to fetch next until the branch decision is available.
+This uncertainty creates a control hazard.
+Common solutions:
+Stall the pipeline until the branch decision is known.
+Predict whether the branch will be taken.
+Use branch prediction and speculative execution.
+2. Understanding the five-stage MIPS pipeline
+Before discussing forwarding and stalling, we need to understand where instructions read and
+produce their data.
+A typical five-stage MIPS pipeline has these stages:
+Five pipeline stages
+beq $t0, $t1, LABEL
+add $s0, $s1, $s2
+IF – Instruction Fetch1
+11/27/26, 5:18 PM Explain Pipeline Hazards
+https://chatgpt.com/c/6b096655-1b80-83ee-9d3f-f117dfba19f3 5/29
+
+--- PAGE BREAK ---
+
+The pipeline uses registers between stages to hold information as instructions move forward.
+These are called pipeline registers:
+These registers carry both data and control information.
+For example:
+ID/EX.RegisterRs  stores the register number of source register Rs for the instruction
+currently in the EX stage.
+EX/MEM.RegisterRd  stores the destination register number of the instruction currently in the
+MEM stage.
+MEM/WB.RegisterRd  stores the destination register number of the instruction currently in the
+WB stage.
+This information is important because the processor uses it to detect data hazards.
+Fetch the instruction from instruction memory using the Program Counter (PC).
+ID – Instruction Decode / Register Fetch
+Decode the instruction and read the required source registers from the register file.
+EX – Execute
+Perform arithmetic or logical operations using the ALU. Calculate memory addresses for
+load/store instructions.
+MEM – Memory Access
+Read from or write to data memory when required.
+WB – Write Back
+Write the final result into the destination register.
+Pipeline register Connects
+IF/ID IF → ID
+ID/EX ID → EX
+EX/MEM EX → MEM
+MEM/WB MEM → WB
+2
+3
+4
+5
+11/27/26, 5:18 PM Explain Pipeline Hazards
+https://chatgpt.com/c/6b096655-1b80-83ee-9d3f-f117dfba19f3 6/29
+
+--- PAGE BREAK ---
+
+3. Data hazards in detail
+Consider again:
+The first instruction calculates:
+The second instruction calculates:
+The problem is that the second instruction needs $s0  before the first instruction has written the
+new value into the register file.
+Let's examine their execution.
+ILLUSTRATIVE PIPELINE TIMELINE
+Notice what happens:
+Cycle 3: add  executes its ALU operation and calculates the result.
+Cycle 3: sub  reads its source registers in the ID stage.
+Cycle 5: add  writes its result into $s0  during WB.
+Therefore, sub  reads $s0  before the new value is written back.
+This creates a RAW (Read After Write) hazard.
+add $s0, $t0, $t1
+sub $t2, $s0, $t3
+s0 = t0 + t1
+t2 = s0 − t3
+Instruction Cycle 1 Cycle 2 Cycle 3 Cycle 4 Cycle 5 Cycle 6
+add IF ID EX MEM WB
+sub IF ID EX MEM WB
+11/27/26, 5:18 PM Explain Pipeline Hazards
+https://chatgpt.com/c/6b096655-1b80-83ee-9d3f-f117dfba19f3 7/29
+
+--- PAGE BREAK ---
+
+RAW means Read After Write: a later instruction reads a register that an earlier instruction is
+supposed to write.
+This is the main type of data hazard addressed by the forwarding and stalling mechanisms in your
+material.
+4. Forwarding (also called bypassing)
+Forwarding is a technique used to solve data hazards without waiting for an instruction to write its
+result into the register file.
+The basic idea is:
+If a result has already been calculated, send it directly to the instruction that needs it instead of
+waiting for the register write-back stage.
+Consider:
+The add  instruction calculates the result in the EX stage.
+The sub  instruction needs that result in its own EX stage.
+Instead of waiting until WB, the processor forwards the calculated result directly from the EX/MEM
+pipeline register to the ALU input of the sub  instruction.
+How forwarding works
+Instruction 1: ADD
+ALU calculates result
+Result = $t0 + $t1
+Forwarding path
+EX/MEM pipeline register
+add $s0, $t0, $t1
+sub $t2, $s0, $t3
+11/27/26, 5:18 PM Explain Pipeline Hazards
+https://chatgpt.com/c/6b096655-1b80-83ee-9d3f-f117dfba19f3 8/29
+
+--- PAGE BREAK ---
+
+Holds the calculated result temporarily
+Instruction 2: SUB
+ALU receives forwarded value
+Uses the new $s0 value immediately
+The result travels directly from one pipeline stage to another without waiting for the register file.
+Why does forwarding require extra hardware?
+Normally, the ALU receives its operands from the ID/EX pipeline register.
+With forwarding, the ALU may receive operands from:
+1. The normal ID/EX pipeline register.
+2. The EX/MEM pipeline register.
+3. The MEM/WB pipeline register.
+Therefore, the processor needs additional connections and multiplexers.
+A forwarding unit controls these multiplexers and selects the correct source.
+Important note about the register file
+Your material states:
+This means that the register file can perform a write in the first half of a clock cycle and a read in
+the second half.
+For example:
+First half of the cycle: WB writes a new value into $s0 .
+Second half of the cycle: ID reads $s0 .
+The ID stage can therefore read the newly written value during that same cycle.
+A read of a register during a clock cycle returns the value written at the end of the first half of
+the cycle, when such a write occurs.
+11/27/26, 5:18 PM Explain Pipeline Hazards
+https://chatgpt.com/c/6b096655-1b80-83ee-9d3f-f117dfba19f3 9/29
+
+--- PAGE BREAK ---
+
+This timing convention helps reduce certain data hazards, but it does not eliminate all hazards.
+5. Detecting the need for forwarding
+Now we need to understand how the processor determines whether forwarding is necessary.
+The forwarding unit compares the register numbers of instructions in different pipeline stages.
+There are two possible forwarding sources:
+1. EX/MEM: the instruction immediately ahead of the current instruction.
+2. MEM/WB: an instruction further ahead in the pipeline.
+The processor checks whether the destination register of an earlier instruction matches a source
+register of the current instruction.
+Understanding the register names
+Consider these pipeline register fields:
+Suppose the instruction currently in EX needs $s0 .
+The forwarding unit checks whether an earlier instruction in MEM or WB is producing $s0 .
+5.1 EX hazard: Forward from EX/MEM
+The EX hazard condition is:
+For ALU input A:
+Field Meaning
+ID/EX.RegisterRs First source register of the instruction in EX
+ID/EX.RegisterRt Second source register of the instruction in EX
+EX/MEM.RegisterRd Destination register of the instruction in MEM
+MEM/WB.RegisterRd Destination register of the instruction in WB
+EX/MEM.RegWrite
+AND (EX/MEM.RegisterRd != 0)
+11/27/26, 5:18 PM Explain Pipeline Hazards
+https://chatgpt.com/c/6b096655-1b80-83ee-9d3f-f117dfba19f3 10/29
+
+--- PAGE BREAK ---
+
+If this condition is true:
+For ALU input B, replace ID/EX.RegisterRs  with ID/EX.RegisterRt :
+If true:
+What does this condition mean?
+It checks three things:
+1. EX/MEM.RegWrite : The instruction in EX/MEM must actually write a result to a register.
+2. EX/MEM.RegisterRd != 0 : Its destination must not be $zero .
+3. Register equality: The destination register must match a source register needed by the
+instruction currently in EX.
+If all three conditions are satisfied, forwarding is required.
+Why is the $zero  condition necessary?
+In MIPS, register $zero  always contains zero. Writes to $zero  do not change its value.
+Therefore, forwarding a supposed result destined for $zero  would be incorrect.
+5.2 MEM hazard: Forward from MEM/WB
+If the result is not available from EX/MEM, the processor may need to forward from MEM/WB.
+For ALU input A:
+AND (EX/MEM.RegisterRd = ID/EX.RegisterRs)
+ForwardA = 10
+EX/MEM.RegWrite
+AND (EX/MEM.RegisterRd != 0)
+AND (EX/MEM.RegisterRd = ID/EX.RegisterRt)
+ForwardB = 10
+11/27/26, 5:18 PM Explain Pipeline Hazards
+https://chatgpt.com/c/6b096655-1b80-83ee-9d3f-f117dfba19f3 11/29
+
+--- PAGE BREAK ---
+
+If true:
+For ALU input B:
+If true:
+Again, the processor checks:
+Whether the instruction will write to a register.
+Whether its destination is not $zero .
+Whether the destination matches the source register needed by the current instruction.
+5.3 Understanding ForwardA and ForwardB
+The forwarding control signals determine which source the ALU receives.
+ForwardA  controls the first ALU input (Rs).
+MEM/WB.RegWrite
+AND (MEM/WB.RegisterRd != 0)
+AND (MEM/WB.RegisterRd = ID/EX.RegisterRs)
+ForwardA = 01
+MEM/WB.RegWrite
+AND (MEM/WB.RegisterRd != 0)
+AND (MEM/WB.RegisterRd = ID/EX.RegisterRt)
+ForwardB = 01
+Control signal Selected source
+00 Normal value from ID/EX
+10 Forward from EX/MEM
+01 Forward from MEM/WB
+11/27/26, 5:18 PM Explain Pipeline Hazards
+https://chatgpt.com/c/6b096655-1b80-83ee-9d3f-f117dfba19f3 12/29
+
+--- PAGE BREAK ---
+
+ForwardB  controls the second ALU input (Rt).
+For example:
+This means:
+The first ALU operand comes from EX/MEM.
+The second ALU operand comes from ID/EX.
+The processor forwards only the operand that needs the updated value.
+6. Double data hazard
+This is an important concept because it explains why the forwarding unit must give priority to the
+most recent result.
+Consider the following instructions:
+Let's examine what each instruction does.
+Let the initial value of register $1  be .
+Instruction 1:
+Calculates:
+ForwardA = 10
+ForwardB = 00
+add $1, $1, $2
+add $1, $1, $3
+add $1, $1, $4
+R
+add $1, $1, $2
+R  =1 R + $2
+11/27/26, 5:18 PM Explain Pipeline Hazards
+https://chatgpt.com/c/6b096655-1b80-83ee-9d3f-f117dfba19f3 13/29
+
+--- PAGE BREAK ---
+
+Instruction 2:
+Calculates:
+Instruction 3:
+Calculates:
+Notice that all three instructions write to register $1 .
+The third instruction must use the result produced by the second instruction, not the result
+produced by the first instruction.
+Why is this a double data hazard?
+When the third instruction reaches the EX stage:
+The second instruction may have its result in EX/MEM.
+The first instruction may have its result in MEM/WB.
+Both instructions have destination register $1 .
+The third instruction also needs $1 .
+Therefore, both forwarding conditions can match:
+and
+add $1, $1, $3
+R  =2 R  +1 $3
+add $1, $1, $4
+R  =3 R  +2 $4
+EX/MEM.RegisterRd = ID/EX.RegisterRs
+11/27/26, 5:18 PM Explain Pipeline Hazards
+https://chatgpt.com/c/6b096655-1b80-83ee-9d3f-f117dfba19f3 14/29
+
+--- PAGE BREAK ---
+
+Both conditions are true.
+But which result should the processor use?
+It must use the result from EX/MEM because that result belongs to the most recent instruction.
+The solution: Give EX/MEM priority
+The forwarding unit must prevent the MEM/WB forwarding condition from being selected when
+the EX hazard condition is already true.
+The revised MEM hazard condition becomes:
+For ALU input B, use ID/EX.RegisterRt  instead of ID/EX.RegisterRs .
+In other words:
+If EX/MEM has the required result, use it.
+Otherwise, if MEM/WB has the required result, use that.
+Otherwise, use the normal value from ID/EX.
+Forwarding priority
+Highest priority EX/MEM
+Use the most recent available result.
+MEM/WB.RegisterRd = ID/EX.RegisterRs
+MEM/WB.RegWrite
+AND (MEM/WB.RegisterRd != 0)
+AND NOT (
+    EX/MEM.RegWrite
+    AND (EX/MEM.RegisterRd != 0)
+    AND (EX/MEM.RegisterRd = ID/EX.RegisterRs)
+)
+AND (MEM/WB.RegisterRd = ID/EX.RegisterRs)
+11/27/26, 5:18 PM Explain Pipeline Hazards
+https://chatgpt.com/c/6b096655-1b80-83ee-9d3f-f117dfba19f3 15/29
+
+--- PAGE BREAK ---
+
+Second priority MEM/WB
+Use only when EX/MEM does not match.
+ID/EX
+Use the original register value if no forwarding is necessary.
+This is essential for maintaining correct program execution when several instructions update the
+same register.
+7. Load-use data hazard
+Forwarding solves many data hazards, but it cannot solve every data hazard.
+The most important exception is the load-use hazard.
+Consider:
+The first instruction loads data from memory:
+The second instruction uses that loaded value:
+The problem is that a load instruction obtains its data from memory during the MEM stage.
+However, the next instruction needs the value at the beginning of its EX stage.
+The data is not ready early enough.
+lw  $s0, 0($t0)
+add $t2, $s0, $t3
+s0 = M emory[t0 + 0]
+t2 = s0 + t3
+11/27/26, 5:18 PM Explain Pipeline Hazards
+https://chatgpt.com/c/6b096655-1b80-83ee-9d3f-f117dfba19f3 16/29
+
+--- PAGE BREAK ---
+
+7.1 Why forwarding alone is insufficient
+Let's examine the pipeline timeline.
+In Cycle 3:
+lw  calculates the memory address in EX.
+add  reads its registers in ID.
+In Cycle 4:
+lw  reads the data from memory in MEM.
+add  needs its operand in EX.
+The loaded value only becomes available after the memory access.
+It cannot be forwarded to the beginning of the same cycle's EX stage in time.
+This is why the processor must stall.
+Important distinction:
+An ALU instruction produces its result at the end of EX.
+A load instruction produces its loaded data at the end of MEM.
+A dependent instruction needs its operand at the beginning of EX.
+Therefore, an immediately following load-dependent instruction needs one stall cycle.
+8. Detecting a load-use hazard
+The processor detects this hazard when the instruction using the loaded value is in the ID stage.
+The condition is:
+Instruction Cycle 1 Cycle 2 Cycle 3 Cycle 4 Cycle 5 Cycle 6
+lw IF ID EX MEM WB
+add IF ID EX MEM WB
+11/27/26, 5:18 PM Explain Pipeline Hazards
+https://chatgpt.com/c/6b096655-1b80-83ee-9d3f-f117dfba19f3 17/29
+
+--- PAGE BREAK ---
+
+Let's understand every part.
+Condition 1: ID/EX.MemRead
+This checks whether the instruction currently in the EX stage is a load instruction.
+For example:
+A load instruction requires memory to be read, so MemRead = 1 .
+Condition 2: Register comparison
+This checks whether the destination register of the load instruction matches the first source
+register of the instruction being decoded.
+The second comparison:
+checks whether it matches the second source register.
+If either comparison is true, the instruction in ID depends on the value being loaded.
+Therefore, a load-use hazard exists.
+ID/EX.MemRead
+AND (
+    ID/EX.RegisterRt = IF/ID.RegisterRs
+    OR
+    ID/EX.RegisterRt = IF/ID.RegisterRt
+)
+lw $s0, 0($t0)
+ID/EX.RegisterRt = IF/ID.RegisterRs
+ID/EX.RegisterRt = IF/ID.RegisterRt
+11/27/26, 5:18 PM Explain Pipeline Hazards
+https://chatgpt.com/c/6b096655-1b80-83ee-9d3f-f117dfba19f3 18/29
+
+--- PAGE BREAK ---
+
+Example
+For the lw  instruction:
+For the add  instruction:
+Compare:
+Since at least one comparison is true and MemRead = 1 , the processor detects a load-use hazard.
+It must stall the pipeline.
+9. How to stall the pipeline
+Detecting the hazard is only the first step. The processor must also know how to stop the
+dependent instruction from advancing too early.
+The goal is to insert a one-cycle delay without losing the instructions already in the pipeline.
+There are three important actions.
+9.1 Force control values in ID/EX to zero
+The processor sets all control signals going into the ID/EX pipeline register to zero.
+lw  $s0, 0($t0)
+add $t2, $s0, $t3
+ID/EX.RegisterRt = $s0
+IF/ID.RegisterRs = $s0
+IF/ID.RegisterRt = $t3
+$s0 = $s0  → TRUE
+$s0 = $t3  → FALSE
+11/27/26, 5:18 PM Explain Pipeline Hazards
+https://chatgpt.com/c/6b096655-1b80-83ee-9d3f-f117dfba19f3 19/29
+
+--- PAGE BREAK ---
+
+This makes the instruction in the EX stage behave like a NOP (No Operation).
+A NOP does not perform any meaningful operation or modify processor state.
+Consequently:
+EX performs no meaningful operation.
+MEM performs no memory operation.
+WB performs no register write.
+This inserted NOP is commonly called a bubble.
+A bubble is essentially an empty pipeline slot.
+9.2 Prevent the PC from updating
+Normally, the Program Counter updates to point to the next instruction.
+During the stall, the processor prevents the PC from changing.
+This means the processor does not fetch a new instruction by advancing to the next address.
+9.3 Prevent the IF/ID register from updating
+The processor also prevents the IF/ID pipeline register from changing.
+This is important because the instruction currently being decoded must remain there.
+The dependent instruction is therefore decoded again during the next clock cycle.
+Putting all three actions together
+Three actions during a load-use stall
+1
+Insert a bubble
+Set ID/EX control signals to zero.
+2
+Freeze the PC
+Prevent the next instruction address from being selected.
+11/27/26, 5:18 PM Explain Pipeline Hazards
+https://chatgpt.com/c/6b096655-1b80-83ee-9d3f-f117dfba19f3 20/29
+
+--- PAGE BREAK ---
+
+3
+Freeze IF/ID
+Keep the dependent instruction in the decode stage.
+9.4 Pipeline timeline after stalling
+Consider:
+The processor detects the load-use hazard and inserts one bubble.
+Notice what happens in Cycle 4:
+lw  is in MEM and reads the required data.
+add  remains in ID because IF/ID is frozen.
+sub  remains in IF because the PC and IF/ID register are frozen.
+A bubble is inserted into EX.
+In Cycle 5:
+The lw  instruction reaches WB.
+The add  instruction advances to EX.
+The sub  instruction advances to ID.
+Now the loaded data is available for forwarding from MEM/WB to the EX stage of add .
+Therefore, the dependent instruction can execute correctly.
+The key idea: A one-cycle stall gives the load instruction enough time to retrieve its data, after
+which forwarding can deliver the value to the dependent instruction.
+lw  $s0, 0($t0)
+add $t2, $s0, $t3
+sub $t4, $t5, $t6
+Instruction C1 C2 C3 C4 C5 C6 C7
+lw IF ID EX MEM WB
+add IF ID ID EX MEM WB
+sub IF IF ID EX MEM
+11/27/26, 5:18 PM Explain Pipeline Hazards
+https://chatgpt.com/c/6b096655-1b80-83ee-9d3f-f117dfba19f3 21/29
+
+--- PAGE BREAK ---
+
+10. Code scheduling to avoid stalls
+So far, we have seen that hardware can detect a load-use hazard and insert a bubble.
+However, a stall wastes a clock cycle.
+An alternative is to rearrange instructions so that the dependent instruction does not immediately
+follow the load.
+This technique is called code scheduling or instruction scheduling.
+The purpose is to place independent instructions between a load and the instruction that uses its
+result.
+Consider the following C code:
+Assume the compiler translates it into the following MIPS-like instructions:
+Here:
+$t0  stores B.
+$t1  stores E.
+$t2  stores A.
+$t3  stores B again.
+$t4  stores F.
+$t5  stores C.
+A = B + E;
+C = B + F;
+lw  $t0, B
+lw  $t1, E
+add $t2, $t0, $t1
+lw  $t3, B
+lw  $t4, F
+add $t5, $t3, $t4
+11/27/26, 5:18 PM Explain Pipeline Hazards
+https://chatgpt.com/c/6b096655-1b80-83ee-9d3f-f117dfba19f3 22/29
+
+--- PAGE BREAK ---
+
+10.1 Where do the stalls occur?
+Consider:
+The add  immediately uses the value loaded by lw .
+Therefore, one stall is needed.
+Similarly:
+This creates another load-use hazard.
+So the code requires two stalls.
+10.2 Rearrange the instructions
+The material suggests moving the third lw  earlier, before the first add .
+Original code:
+Rearranged code:
+lw  $t1, E
+add $t2, $t0, $t1
+lw  $t4, F
+add $t5, $t3, $t4
+lw  $t0, B
+lw  $t1, E
+add $t2, $t0, $t1
+lw  $t3, B
+lw  $t4, F
+add $t5, $t3, $t4
+lw  $t0, B
+lw  $t1, E
+lw  $t3, B
+add $t2, $t0, $t1
+11/27/26, 5:18 PM Explain Pipeline Hazards
+https://chatgpt.com/c/6b096655-1b80-83ee-9d3f-f117dfba19f3 23/29
+
+--- PAGE BREAK ---
+
+Why does this work?
+First load-use hazard:
+Originally:
+Now:
+The lw $t3, B  instruction is independent of the first addition. It provides one cycle between the
+load and the instruction that uses $t1 .
+Second load-use hazard:
+Originally:
+These instructions are still adjacent in the rearranged code, so we must be careful: the material's
+described transformation of moving the third load alone does not eliminate this second hazard
+unless the load of F is also moved earlier or another independent instruction is placed between
+them.
+A complete stall-free schedule is:
+lw  $t4, F
+add $t5, $t3, $t4
+lw  $t1, E
+add $t2, $t0, $t1
+lw  $t1, E
+lw  $t3, B
+add $t2, $t0, $t1
+lw  $t4, F
+add $t5, $t3, $t4
+lw  $t0, B
+lw  $t1, E
+11/27/26, 5:18 PM Explain Pipeline Hazards
+https://chatgpt.com/c/6b096655-1b80-83ee-9d3f-f117dfba19f3 24/29
+
+--- PAGE BREAK ---
+
+Now:
+lw $t1, E  has independent loads between it and its use.
+lw $t4, F  has the first add  between it and its use.
+Both load-use hazards are avoided.
+The arithmetic operations still compute the same results.
+Why is instruction scheduling useful?
+It improves pipeline utilization.
+Instead of inserting bubbles, the processor executes useful instructions during cycles that would
+otherwise be wasted.
+However, instructions can only be rearranged when doing so preserves the original program's
+behavior.
+For example, we cannot move an instruction before another instruction if it depends on that
+instruction's result.
+11. Putting everything together
+The following table summarizes the main concepts.
+lw  $t3, B
+lw  $t4, F
+add $t2, $t0, $t1
+add $t5, $t3, $t4
+Concept Problem Solution
+Structural hazard Two instructions need the same hardware resource Add resources or stall
+Data hazard An instruction needs a value that an earlier instruction has
+not written yet
+Forwarding or stalling
+Control hazard Next instruction depends on a branch decision Branch prediction or stalling
+11/27/26, 5:18 PM Explain Pipeline Hazards
+https://chatgpt.com/c/6b096655-1b80-83ee-9d3f-f117dfba19f3 25/29
+
+--- PAGE BREAK ---
+
+12. The most important conditions to remember
+These are the key conditions from your course material, organized by purpose.
+A. EX hazard (forward from EX/MEM)
+Then:
+For the second operand, use RegisterRt  and set ForwardB = 10 .
+B. MEM hazard (forward from MEM/WB)
+Then:
+For double hazards, add the condition that the EX hazard must not be true.
+Forwarding Result exists but is not yet in the register file Send result directly to the
+ALU
+Double data
+hazard
+Two earlier instructions match the same source register Give EX/MEM higher priority
+Load-use hazard Loaded data is not ready when the next instruction needs it Stall for one cycle, then
+forward
+Code scheduling Instructions are arranged in a way that causes unnecessary
+stalls
+Reorder independent
+instructions
+EX/MEM.RegWrite
+AND (EX/MEM.RegisterRd != 0)
+AND (EX/MEM.RegisterRd = ID/EX.RegisterRs)
+ForwardA = 10
+MEM/WB.RegWrite
+AND (MEM/WB.RegisterRd != 0)
+AND (MEM/WB.RegisterRd = ID/EX.RegisterRs)
+ForwardA = 01
+11/27/26, 5:18 PM Explain Pipeline Hazards
+https://chatgpt.com/c/6b096655-1b80-83ee-9d3f-f117dfba19f3 26/29
+
+--- PAGE BREAK ---
+
+C. Load-use hazard
+If true:
+Insert a bubble by setting ID/EX control signals to zero.
+Disable PC update.
+Disable IF/ID update.
+D. Forwarding priority
+The most recent available value must always be selected.
+13. Test your understanding
+Try these questions to check whether you understand the concepts rather than simply memorizing
+the conditions.
+Knowledge check 0/5 answered
+1. Why is forwarding used?
+To eliminate the need for pipeline registers
+To use a calculated result before it is written back to the register file
+To prevent instruction fetching
+To increase the number of pipeline stages
+ID/EX.MemRead
+AND (
+    ID/EX.RegisterRt = IF/ID.RegisterRs
+    OR
+    ID/EX.RegisterRt = IF/ID.RegisterRt
+)
+EX/M EM > M EM/W B > ID/EX
+11/27/26, 5:18 PM Explain Pipeline Hazards
+https://chatgpt.com/c/6b096655-1b80-83ee-9d3f-f117dfba19f3 27/29
+
+--- PAGE BREAK ---
+
+2. Which forwarding source has higher priority when both EX and MEM hazards match?
+MEM/WB
+ID/EX
+EX/MEM
+Neither
+3. Why does an immediately following instruction after lw require a stall?
+Because lw does not use the ALU
+Because the loaded data becomes available only after the MEM stage
+Because the register file cannot be read
+Because the PC cannot advance
+4. What happens to the PC and IF/ID register during a load-use stall?
+Both are updated normally
+The PC is updated but IF/ID is frozen
+Both are frozen
+Both are cleared
+5. What is the purpose of code scheduling?
+To change the program's result
+To increase the number of instructions
+To place independent instructions between dependent instructions and reduce stalls
+To remove all pipeline registers
+Check answers
+11/27/26, 5:18 PM Explain Pipeline Hazards
+https://chatgpt.com/c/6b096655-1b80-83ee-9d3f-f117dfba19f3 28/29
+
+--- PAGE BREAK ---
+
+Final takeaway: The most important distinction in this entire topic is that forwarding solves a
+hazard when the required value is already available, whereas stalling is necessary when the value
+has not yet been produced. A load-use hazard is the classic example where forwarding alone is not
+sufficient.
+A particularly useful next step is to practise drawing pipeline timing diagrams for different
+instruction sequences, identifying exactly when forwarding is possible and when a bubble is
+required.
+11/27/26, 5:18 PM Explain Pipeline Hazards
+https://chatgpt.com/c/6b096655-1b80-83ee-9d3f-f117dfba19f3 29/29

@@ -1,0 +1,136 @@
+1. Why a DFA Struggles with
+A deterministic finite automaton (DFA) has finite memory bounded by its number of
+states, say  states. To recognize , a machine reading a string like
+00001111 must track an arbitrary count  of leading 0s so that it can match that exact
+count with trailing 1s.
+Because a DFA has only  states in total, it cannot assign a distinct state to every possible
+count  once  grows large enough. Feeding in more 0s than there are states forces the
+machine to reuse states, losing exact counting precision.
+2. From Pigeonhole Principle to a Pumpable Cycle
+Viewing a DFA as a directed graph makes the state-reuse limit precise:
+B = {0 1 ∣n n n ≥ 0}
+p B = {0 1 ∣n n n ≥ 0}
+n
+p
+n n
+States as holes, steps as pigeons: Reading an input string traces a walk through
+the DFA's state graph. If the DFA has  states and reads a string of length at least ,
+the walk visits at least  states (including the start state). By the Pigeonhole
+Principle, at least one state must be visited more than once.
+p p
+p + 1
+Repeated state implies a cycle: Any walk in a directed graph that revisits a vertex
+contains a directed cycle. Splitting the accepted string  at the first repeated state
+gives :
+s
+s = xyz
+: the prefix taking the DFA from the start state to the first arrival at the
+repeated state.
+x
+: the substring consumed along the cycle from that repeated state back to
+itself.
+y
+: the remaining suffix taking the DFA from that state to an accepting state.
+z
+
+3. The Pumping Lemma and Its Three Conditions
+If  is a regular language, there exists a pumping length  (at least ) such that every string
+with  can be written as  satisfying:
+4. Contradiction, Quantifiers, and the Adversary Game
+The Pumping Lemma states:
+Pumping the cycle: Because  traverses a cycle starting and ending at the same
+state, repeating  any number of times ( ) leaves the DFA back at that same
+state after consuming . Since  already leads from that state to an accept state,
+the DFA must accept  for every .
+y
+y i ≥ 0
+xyi z
+xy zi i ≥ 0
+Start q_r Accept
+x (prefix)
+y (cycle, |y| at least 1)
+z (suffix)
+First repeated state occurs within p steps: |xy| at most p
+A p 1
+s ∈ A ∣s∣ ≥ p s = xyz
+for every integer : Pumping  zero times ( , giving ), once
+( , giving ), or multiple times ( ) keeps the string inside .
+1. xy z ∈i A i ≥ 0 y i = 0 xz
+i = 1 xyz i ≥ 2 A
+(equivalently ): The cycle must consume at least one symbol.
+Without this condition,  could be the empty string , making  trivially for
+all  and rendering the lemma vacuous.
+2. ∣y∣ > 0 ∣y∣ ≥ 1
+y ε xy z =i s
+i
+: Tracing from the start state, the first repeated state must occur at or
+before the -th transition (since visiting  states requires  steps). Thus the
+prefix  that reaches the end of the first cycle has length at most .
+3. ∣xy∣ ≤ p
+p p + 1 p
+xy p
+If A is regular, then A has the pumping property.
+
+By modus tollens, if  fails to have the pumping property,  is not regular. Note that the
+converse is false: a non-regular language can occasionally satisfy the pumping conditions
+for all strings, so passing the lemma does not prove regularity.
+The quantifier structure of the pumping property for a regular language is:
+Negating this statement to prove non-regularity flips  and :
+This alternation translates directly into the adversary game:
+Because the demon chooses the split  in step 3, your choice of  and  must defeat
+every valid split simultaneously.
+5. Proof Template and Walkthrough on
+Follow the five-step proof structure:
+A A
+∃p, ∀s ∈ A with ∣s∣ ≥ p, ∃x, y, z such that s = xyz, ∣y∣ > 0, ∣xy∣ ≤ p, and ∀i ≥
+∃ ∀
+∀p, ∃s ∈ A with ∣s∣ ≥ p, ∀x, y, z (valid splits), ∃i ≥ 0 such that xy z ∈i / A.
+Demon picks  (treat  as an unknown symbolic constant).1. p p
+You pick  with .2. s ∈ A ∣s∣ ≥ p
+Demon splits  subject only to  and .3. s = xyz ∣y∣ > 0 ∣xy∣ ≤ p
+You pick  such that .4. i ≥ 0 xy z ∈i / A
+(x, y, z) s i
+L  =1 {0 1 ∣n n n ≥ 0}
+Assume  is regular for contradiction.1. L
+Let  be the pumping length from the Pumping Lemma.2. p
+Choose a specific string  with  expressed in terms of .3. s ∈ L ∣s∣ ≥ p p
+Let  with  and , and deduce what  must look like from
+.
+4. s = xyz ∣y∣ > 0 ∣xy∣ ≤ p y
+∣xy∣ ≤ p
+Choose  and show , contradicting the Pumping Lemma.5. i ≥ 0 xy z ∈i / L
+
+Applying the Template to
+To build on this proof technique:
+L  =1 {0 1 ∣n n n ≥ 0}
+Assume & let : Suppose  is regular with pumping length .
+p L
+1 p
+Choose : Pick . Here  and  (for ; if ,
+still holds).
+s s = 0 1p p s ∈ L
+1 ∣s∣ = 2p ≥ p p ≥ 1 p = 0
+2p = 0 ≥ 0
+Analyze : For any split  with  and , the entire substring
+lies within the initial block of  zeros. Hence  consists solely of 0s:  for
+some integer  with .
+y s = xyz ∣xy∣ ≤ p ∣y∣ > 0
+xy p y y = 0k
+k 1 ≤ k ≤ p
+Pump and contradict: Choose . Then:
+This string has  leading zeros and  trailing ones. Because , we have
+, so . This violates condition 1 of the Pumping Lemma,
+contradicting the assumption that  is regular. Therefore,  is not regular.
+i = 0
+xy z =0 xz = 0 1 .p−k p
+p − k p k ≥ 1
+p − k = p xz ∈/ L
+1
+L
+1 L
+1
+Try a language needing i = 2 instead of i = 0
+
+Practice on another non-regular language
+like {a^n b^n c^n}
+

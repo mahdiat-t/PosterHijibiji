@@ -1,0 +1,198 @@
+A binomial distribution models the count of successes across a fixed number of
+independent, identical two-outcome trials. Every formula and calculation in your course
+notes follows directly from four structural conditions and one algebraic identity.
+1. The Four Conditions of a Binomial Experiment
+A random process qualifies as a binomial experiment only when all four conditions hold
+simultaneously:
+If  counts the total number of successes across those  trials,  is a discrete random
+variable with support , written .
+2. Anatomy of the Probability Mass Function (PMF)
+The probability of observing exactly  successes in  trials is:
+Fixed number of trials ( ): The total number of repetitions is predetermined, not
+random.
+1. n
+Binary outcomes: Each trial produces one of two mutually exclusive, exhaustive
+results—conventionally labeled success and failure. "Success" is purely a label for
+the outcome being counted, not a value judgment (in Example 2, an out-of-city
+truck is a "success").
+2.
+Independence: The outcome of any trial has zero effect on the probabilities of any
+other trial.
+3.
+Constant success probability ( ): Every trial has the exact same probability
+of yielding a success, and therefore probability  of yielding a failure.
+4. p p ∈
+[0, 1] 1 − p
+X n X
+{0, 1, 2, … , n} X ∼ Binomial(n, p)
+x n
+
+Each factor plays a distinct combinatorial or probabilistic role:
+Why total probability equals : Summing the PMF over all possible values of  applies the
+Binomial Theorem directly—which is where the distribution gets its name:
+3. From Bernoulli to Binomial: Mean and Variance
+Setting  reduces the experiment to a single trial, known as a Bernoulli distribution,
+or . Its PMF  for
+is a compact way of writing  and .
+From the definitions of expectation and variance for a single trial:
+P (X = x) = C(n, x) p (1 −x p) , x =n−x 0, 1, 2, … , n
+(probability of one specific sequence): Because trials are
+independent, the joint probability of any single ordered sequence containing
+successes and  failures is the product of  factors of  and  factors of
+. Every sequence with  successes has this identical probability regardless of
+where the successes occur.
+p (1 −x p)n−x
+x
+n − x x p n − x
+1 − p x
+(number of valid sequences): Counts how many
+distinct ways  successes can be positioned among  trials. Because distinct
+sequences are mutually exclusive events, summing their equal probabilities
+multiplies by .
+C(n, x) =  =(x
+n)
+x!(n−x)!
+n!
+x n
+C(n, x)
+1 x
+
+C(n, x) p (1 −
+x=0
+∑
+n
+x p) =n−x (p + (1 − p)) =
+n
+1 =n 1
+n = 1
+Y ∼ Bernoulli(p) Binomial(1, p) P (Y = y) = p (1 −y p)1−y y ∈
+{0, 1} P (Y = 1) = p P (Y = 0) = 1 − p
+Bernoulli mean: .
+E(Y ) = 0(1 − p) + 1(p) = p
+Bernoulli variance: Because  only takes values  and , , so
+. Therefore:
+Y 0 1 Y =2 Y E(Y ) =2
+p
+V (Y ) = E(Y ) −2 [E(Y )] =2 p − p =2 p(1 − p)
+
+Why Binomial mean and variance scale by : A  random variable is the
+sum of  independent, identically distributed  indicator variables:
+where  if trial  succeeds and  otherwise. Applying two fundamental theorems gives
+the Binomial moments immediately without evaluating factorial sums:
+Notice also that  is maximized at  and equals  at  or ,
+reflecting that outcome uncertainty is highest when success and failure are equally likely
+and vanishes when the outcome is deterministic.
+4. Worked Examples Deconstructed
+Example 1: Exact Probability and Interpreting the Mean
+n Binomial(n, p)
+n Bernoulli(p)
+X = Y  +1 Y  +2 ⋯ + Y
+n
+Y  =i 1 i 0
+Linearity of expectation: .
+E(X) =  E(Y  ) =∑i=1
+n
+i np
+Additivity of variance (requires independence):
+.
+V (X) =  V (Y  ) =∑i=1
+n
+i
+np(1 − p)
+p(1 − p) p = 0.5 0 p = 0 p = 1
+Model setup:  patients, "success" = recovers, , . The
+notes explicitly state the modeling assumptions required for
+to be valid: patients' recoveries must be mutually independent
+(e.g., no shared contagion or correlated surgical error) and share the same
+recovery rate.
+n = 7 p = 0.9 1 − p = 0.1
+X ∼
+Binomial(7, 0.9)
+0.9
+Exact count :
+There are  distinct subsets of  survivors out of  patients, and each specific
+configuration has probability .
+P (X = 5)
+P (X = 5) = C(7, 5)(0.9) (0.1) =5 2 21 × 0.59049 × 0.01 = 0.1240029 ≈ 0.
+21 5 7
+0.0059049
+Expected value : A discrete random variable's mean does
+not need to be an achievable value in a single experiment—  patients cannot
+survive in one group of . It is a long-run average across repeated identical cohorts
+(e.g., across  independent groups totaling  patients,  survive on average).
+For completeness, , giving a standard deviation of
+patients.
+E(X) = 7(0.9) = 6.3
+6.3
+7
+10 70 63
+V (X) = 7(0.9)(0.1) = 0.63
+≈0.63
+0.794
+
+Example 2: Redefining Success and Discrete Inequalities
+Aligning  with the question: The problem quotes  for trucks from within
+Dhaka, but asks about trucks from out of Dhaka. Defining  as the count of out-of-
+city trucks immediately gives  and
+, avoiding awkward conversions of the inequality bounds.
+p 75%
+X
+p = 1 − 0.75 = 0.25 X ∼
+Binomial(5, 0.25)
+Individual term breakdown:
+P (X = 0) = 1(0.25) (0.75) ≈0 5 0.2373
+P (X = 1) = 5(0.25) (0.75) ≈1 4 0.3955
+P (X = 2) = 10(0.25) (0.75) ≈2 3 0.2637
+P (X = 3) = 10(0.25) (0.75) ≈3 2 0.0879
+P (X = 4) = 5(0.25) (0.75) ≈4 1 0.0146
+P (X = 5) = 1(0.25) (0.75) ≈5 0 0.0010
+Direct sum vs. complement rule: Because total probability equals , you can
+evaluate  either by summing the upper tail directly or subtracting the
+lower tail from :
+The complement method saves substantial arithmetic whenever the tail of interest
+has many terms (for instance, computing  when
+).
+1
+P (X ≥ 3)
+1
+P (X ≥ 3) = P (X = 3) + P (X = 4) + P (X = 5) ≈ 0.0879 + 0.0146 + 0.
+P (X ≥ 3) = 1 − [P (X = 0) + P (X = 1) + P (X = 2)] ≈ 1 − 0.8965 = 0
+P (X ≥ 1) = 1 − P (X = 0)
+n = 50
+Why boundary wording is critical: In continuous distributions, ,
+so strict and non-strict inequalities yield identical probabilities. In a discrete
+distribution like the Binomial, , so including or excluding the
+boundary value  changes the answer materially—notice that
+whereas .
+P (X = k) = 0
+P (X = k) > 0
+k P (X ≥ 3) =
+0.1035 P (X > 3) = P (X = 4) + P (X = 5) = 0.0156
+
+Use the interactive calculator below to adjust , , and inequality bounds—or jump directly
+to the Bernoulli case, Example 1, and Example 2—to see how the PMF shape, highlighted
+event region, mean, and variance respond.
+English phrasing Inequality Included integers (for )n = 5 Equivalent complement
+At least 3 X ≥ 3 3, 4, 5 1 − P (X ≤ 2)
+More than 3 X > 3 4, 5 1 − P (X ≤ 3)
+At most 2 X ≤ 2 0, 1, 2 1 − P (X ≥ 3)
+Less than 2 X < 2 0, 1 1 − P (X ≥ 2)
+Expected value:  out-of-city trucks per  passing
+trucks, or  out of  on average.
+E(X) = 5(0.25) = 1.25 5
+125 500
+n p
+
+Binomial Distribution Explorer
+X ~ Binomial(n = 5, p = 0.25)
+Example 2: Trucks Example 1: Patients Bernoulli n=1
+Event Probability: P(X ≥  3)
+0.1035(10.35%)
+1 − P(X ≤  2) = 1 − 0.8965
+Mean E(X) = np
+1.25
+Variance V(X)
+0.9375
+Std Dev σ
+0.9682
+Probability Mass Function Hover or use arrow keys to inspect outcomes

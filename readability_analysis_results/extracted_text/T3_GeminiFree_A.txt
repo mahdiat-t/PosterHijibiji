@@ -1,0 +1,193 @@
+Here is material from a university course.
+"""
+Hazards
+Hazards are situations that prevent starting the next
+Here is a detailed breakdown of the course material, preserving its technical structure,
+pipeline register signals, and hazard-handling conditions without oversimplifying the
+mechanics.
+1. Overview of Pipeline Hazards
+A hazard prevents the pipeline from starting the next instruction in the following clock cycle.
+The material distinguishes three categories:
+2. Data Hazards and Forwarding (Bypassing)
+A data hazard occurs when an instruction's data access or operand read depends on an
+earlier instruction that has not yet completed its write-back to the register file.
+In the example:
+Structural hazards: A hardware resource required by more than one instruction in
+the same clock cycle is already busy.
+Data hazards: An instruction must wait for a previous instruction to finish reading
+or writing data before it can safely execute or read its operands.
+Control hazards: Determining the next control action (such as which instruction to
+fetch next after a branch) depends on the outcome or evaluation of a previous
+instruction.
+Plaintext  
+
+Here is material from a university course.
+"""
+Hazards
+Hazards are situations that prevent starting the next
+Here is a detailed breakdown of the course material, preserving its technical structure,
+pipeline register signals, and hazard-handling conditions without oversimplifying the
+mechanics.
+1. Overview of Pipeline Hazards
+A hazard prevents the pipeline from starting the next instruction in the following clock cycle.
+The material distinguishes three categories:
+2. Data Hazards and Forwarding (Bypassing)
+A data hazard occurs when an instruction's data access or operand read depends on an
+earlier instruction that has not yet completed its write-back to the register file.
+In the example:
+Structural hazards: A hardware resource required by more than one instruction in
+the same clock cycle is already busy.
+Data hazards: An instruction must wait for a previous instruction to finish reading
+or writing data before it can safely execute or read its operands.
+Control hazards: Determining the next control action (such as which instruction to
+fetch next after a branch) depends on the outcome or evaluation of a previous
+instruction.
+Plaintext  
+
+11/27/26, 6:08 PM Understanding Pipeline Hazards and Forwarding - Google Gemini
+https://gemini.google.com/app/4f0ae9658cb4cfb9 1/5
+
+--- PAGE BREAK ---
+
+sub reads $s0 in its decode/register-read stage (ID), whereas add computes $s0 in
+the EX stage and only writes it back to the register file in the WB stage. Without
+intervention,sub reads a stale value of $s0.
+Forwarding (bypassing) resolves many data hazards by routing a computed result directly
+from a later pipeline stage to an earlier stage's ALU input instead of waiting for WB and a
+subsequent register read. This requires extra datapath multiplexers and forwarding paths.
+Register file timing rule: A register read performed during a clock cycle returns the value
+written at the end of the first half of that same clock cycle if a write occurs on that cycle.
+Thus, if a producer instruction writes in the first half of WB and a consumer instruction
+reads in the second half of the same cycle, the register file itself can supply the updated
+value—though forwarding logic still tracks pipeline stages systematically.
+3. Detecting the Need to Forward
+To detect hazards dynamically, destination and source register numbers travel down the
+pipeline inside the pipeline registers (for example,ID/EX.RegisterRs holds the source
+register number Rs for the instruction currently in the EX stage).
+Potential data hazards for the instruction in the EX stage arise when its source registers (
+ID/EX.RegisterRs or ID/EX.RegisterRt) match the destination register (RegisterRd
+) of an instruction currently in EX/MEM or MEM/WB:
+Validity Guards
+A register number match alone is not enough to trigger forwarding. Forwarding is valid only
+when:
+add $s0, $t0, $t1
+sub $t2, $s0, $t3
+From EX/MEM (1 cycle behind EX):
+EX/MEM.RegisterRd = ID/EX.RegisterRs
+EX/MEM.RegisterRd = ID/EX.RegisterRt
+From MEM/WB (2 cycles behind EX):
+MEM/WB.RegisterRd = ID/EX.RegisterRs
+MEM/WB.RegisterRd = ID/EX.RegisterRt
+11/27/26, 6:08 PM Understanding Pipeline Hazards and Forwarding - Google Gemini
+https://gemini.google.com/app/4f0ae9658cb4cfb9 2/5
+
+--- PAGE BREAK ---
+
+Forwarding Control Signals (ForwardA and ForwardB)
+Let ForwardA select the top ALU input (corresponding to Rs) and ForwardB select the
+bottom ALU input (corresponding to Rt):
+4. Double Data Hazard
+Consider the sequence:
+The earlier instruction actually writes to a register (EX/MEM.RegWrite is asserted
+for the EX hazard; MEM/WB.RegWrite is asserted for the MEM hazard).
+1.
+The destination register is not$zero (register 0), because $zero is hardwired
+to 0 and should never be forwarded as a modified result (
+EX/MEM.RegisterRd != 0 and MEM/WB.RegisterRd != 0).
+2.
+EX hazard (ForwardA = 10):
+Triggered if EX/MEM.RegWrite is true,EX/MEM.RegisterRd != 0, and 
+EX/MEM.RegisterRd = ID/EX.RegisterRs (analogously for ForwardB with 
+ID/EX.RegisterRt).
+MEM hazard (ForwardA = 01):
+Triggered if MEM/WB.RegWrite is true,MEM/WB.RegisterRd != 0, and 
+MEM/WB.RegisterRd = ID/EX.RegisterRs (analogously for ForwardB with 
+ID/EX.RegisterRt).
+Forwarding
+Path
+Source
+Pipeline
+Stage
+ForwardA /
+ForwardB
+Value
+Key Conditions
+EX hazard EX/MEM 10 EX/MEM.RegWrite active,
+EX/MEM.RegisterRd != 0, matches
+ID/EX.RegisterRs or Rt
+MEM hazard MEM/WB 01 MEM/WB.RegWrite active,
+MEM/WB.RegisterRd != 0, matches
+ID/EX.RegisterRs or Rt (and not
+overridden by EX hazard)
+11/27/26, 6:08 PM Understanding Pipeline Hazards and Forwarding - Google Gemini
+https://gemini.google.com/app/4f0ae9658cb4cfb9 3/5
+
+--- PAGE BREAK ---
+
+When the third add (add $1, $1, $4) reaches EX:
+Both the EX hazard condition and the MEM hazard condition match $1. Because the
+instruction in EX/MEM is newer than the one in MEM/WB, the pipeline must use the most
+recent result (from EX/MEM).
+Therefore, the MEM hazard condition is revised so that forwarding from MEM/WB occurs 
+only if the EX hazard condition is not true for that operand.
+5. Load-Use Data Hazard and Pipeline Stalling
+Forwarding cannot fix every data hazard because information cannot travel backward in
+time. For a load instruction (such as lw), the effective memory address is computed in EX
+, and the loaded data is read from memory only at the end of the MEM stage. However, an
+immediately following instruction that uses the loaded register needs that operand at the
+start of its EX stage—one cycle earlier.
+Load-Use Hazard Detection (in ID)
+The hazard detection unit checks when the potentially dependent instruction is in the ID
+stage while the preceding instruction (in EX, i.e., held in ID/EX) is a load (
+ID/EX.MemRead is asserted):
+add $1, $1, $2
+add $1, $1, $3
+add $1, $1, $4
+The second add is in EX/MEM and writes $1.
+The first add is in MEM/WB and also writes $1.
+ID/EX.MemRead∧ ((ID/EX.RegisterRt=IF/ID.RegisterRs)∨
+(ID/EX.RegisterRt=IF/ID.RegisterRt))
+Plaintext  
+Plaintext  
+11/27/26, 6:08 PM Understanding Pipeline Hazards and Forwarding - Google Gemini
+https://gemini.google.com/app/4f0ae9658cb4cfb9 4/5
+
+--- PAGE BREAK ---
+
+(In standard MIPS load instructions, Rt is the destination register of the load, and Rs and 
+Rt in IF/ID are the source registers of the instruction currently in ID.)
+How a 1-Cycle Stall Works
+When a load-use hazard is detected, the pipeline inserts a 1-cycle stall (bubble):
+6. Code Scheduling to Avoid Stalls
+Compiler code scheduling (instruction reordering) reduces or eliminates load-use stalls
+without changing program semantics by placing independent instructions between a load (
+lw) and the instruction that consumes the loaded value.
+For example, when compiling A = B + E; C = B + F;:
+To explore these hazard mechanisms further:
+Inject a nop into EX/MEM/WB: Set the control signals in the ID/EX pipeline
+register to 0. Deasserting write/memory control signals turns the cycle into a 
+nop (no-operation) as it advances through EX,MEM, and WB, preventing state
+corruption.
+1.
+Freeze PC and IF/ID: Prevent the Program Counter (PC) and the IF/ID
+pipeline register from updating. As a result, the instruction in ID is decoded again
+on the next cycle, and the following instruction is re-fetched rather than advancing
+prematurely.
+2.
+Forward after MEM: After the 1-cycle stall, the load completes its memory read in 
+MEM, and its result is forwarded into the EX stage of the dependent instruction.
+3.
+If lw for E is immediately followed by the add that uses E, a load-use stall
+occurs.
+By moving the lw for F earlier—before the first add—that load executes while
+the earlier instruction progresses, filling the latency slot and removing stalls (both
+stalls in the two-statement sequence when scheduled around the dependent add
+instructions).
+Trace cycle-by-cycle forwarding on a
+sample sequence
+
+Compare data hazards with control hazards
+and branches
+
+11/27/26, 6:08 PM Understanding Pipeline Hazards and Forwarding - Google Gemini
+https://gemini.google.com/app/4f0ae9658cb4cfb9 5/5

@@ -1,0 +1,164 @@
+The Pumping Lemma is a tool used to prove that a pattern of text (a "language") is too
+complex for a basic, memory-limited computer to recognize.
+Why Simple Machines Get Stuck
+A DFA (Deterministic Finite Automaton) is a simple machine made of a fixed number of
+"states" (like spots on a board game) connected by arrows. It reads a string one character at
+a time, moving along the arrows, and accepts the string if it lands on a designated finish
+spot.
+Because a DFA only has a fixed number of states (call that number ), it has finite memory.
+Now consider the language —any number of 0s followed by the
+exact same number of 1s (like 00001111). To verify that a string is balanced, the machine
+has to count every 0 it sees so it can match them with 1s. If you feed it more 0s than it
+has states, it runs out of memory and loses count.
+Why Long Strings Force a Loop
+p
+B = {0 1 ∣n n n ≥ 0}
+
+This memory limit is guaranteed by the Pigeonhole Principle: if you try to fit 5 pigeons into
+4 holes, at least one hole must hold two pigeons.
+The same logic applies when a DFA with  states reads a string of length  or longer:
+Look at how the path in the diagram breaks any long accepted string  into three pieces (
+):
+What "Pumping" Means
+Because the red loop ( ) drops the machine right back where it started, the machine cannot
+tell how many times it went around that loop. If the machine accepts , it is forced to
+accept the string even if you pump (repeat or delete) the  part:
+p p
+Counting the starting state, taking  steps means the machine visits at least
+states.
+p p + 1
+Because there are only  unique states available, the machine must revisit at least
+one state.
+p
+Returning to a state you already visited creates a loop (a cycle).
+Splitting an accepted string into x, y, and z. Source:
+Wikipedia
+s
+s = xyz
+read  (blue): The path from the start state to the first repeated state.
+x
+read  (red): The loop that leaves that state and comes right back to it.
+y
+read  (teal): The remaining path from that state to the double-ringed accept state.
+z
+y
+xyz
+y
+Loop 0 times ( ): Skip the loop completely.
+xz
+Loop 2 times ( ): Go around the loop twice.
+xyyz
+
+The Pumping Lemma in Plain English
+The formal lemma packages that loop behavior into one rule: if a language is regular
+(meaning a DFA can recognize it), then there is some threshold length  (the "pumping
+length") where every valid string of length at least  can be split into  following
+three conditions:
+Proving a Language Is Not Regular: The Demon Game
+The Pumping Lemma is rarely used to prove a language is regular. Instead, you use it
+backwards via modus tollens?: if being regular requires the pumping property, then showing
+a language breaks the pumping property proves it cannot be regular.
+Because the math involves tricky "for all" and "there exists" logic, the easiest way to think
+about a proof is as a 4-turn game against a Demon who insists the language is regular. You
+win if you force the Demon into a contradiction.
+Loop 3 times ( ): Go around three times, or any number of times.
+xyyyz
+p
+p s = xyz
+Pumping keeps it valid (  is in the language for every ): Deleting  (
+) or repeating it ( ) must always produce another valid string in
+the language.
+1. xy zi i ≥ 0 y
+i = 0 i = 2, 3, …
+The loop cannot be empty ( ):  must contain at least one character;
+repeating nothing wouldn't actually pump the string.
+2. ∣y∣ > 0 y
+The loop happens early ( ): By the Pigeonhole Principle, the machine is
+forced to repeat a state within the first  characters, so both  and  fit inside that
+opening stretch.
+3. ∣xy∣ ≤ p
+p x y
+Turn Player Move Key Catch
+1 Demon Picks the pumping length .p You don't know the exact number—treat
+as an unknown variable.p
+2 You Pick a valid string  in the
+language with length at least .
+s
+p
+Build  using  so your choice works no
+matter what number the Demon picked.
+s p
+
+The 5-Step Proof Template
+Every standard proof follows this exact checklist:
+Walkthrough: Proving  Is Not Regular
+Here is how the 5 steps play out against the Demon for equal 0s and 1s:
+Turn Player Move Key Catch
+3 Demon Splits your string into
+(obeying  and
+).
+s = xyz
+∥y∥ > 0
+∥xy∥ ≤ p
+You cannot choose the split. Your next
+move must beat every legal split the
+Demon might try.
+4 You Pick a pump count  so
+that  breaks the language's
+rules.
+i ≥ 0
+xy zi
+If  is no longer in the language, you
+win—the language is not regular.
+xy zi
+Assume the opposite: Assume for the sake of contradiction that language  is
+regular.
+1. L
+Name : Let  be the pumping length promised by the Pumping Lemma.2. p p
+Pick your trap string : Choose a specific string  in  written in terms of  so that
+.
+3. s s L p
+∣s∣ ≥ p
+Corner the Demon's : State that  with  and . Use the
+rule to figure out what characters must contain.
+4. y s = xyz ∣y∣ > 0 ∣xy∣ ≤ p
+∣xy∣ ≤ p y
+Pump and break it: Pick a number  and show that  violates the rules of
+. Since that contradicts the lemma, conclude  is not regular.
+5. i ≥ 0 xy zi
+L L
+L  =1 {0 1 ∣n n n ≥ 0}
+Assume  is regular, and let  be the pumping length the Demon chooses.1. L
+
+1 p
+Choose the string  (  zeros followed by  ones).2. s = 0 1p p p p
+It belongs to  because the 0s and 1s match.
+L
+1
+Its length is , which is at least .
+2p p
+
+Wtt ti l i thi?
+Trap the Demon's split ( ):3. s = xyz
+The Demon must obey .
+∣xy∣ ≤ p
+Because the first  characters of  are all 0s, both  and  are trapped
+entirely inside the 0s section.
+p 0 1p p x y
+Since , the loop  must consist of one or more 0s (say,
+where  is at least 1).
+∣y∣ > 0 y y = 0k
+k
+Pump with  (delete the loop):4. i = 0
+Removing  gives .
+y xz = 0 1p−k p
+You just deleted at least one 0 without touching the 1s, so the string now
+has fewer 0s than 1s. (Repeating  with  would also work by creating
+too many 0s.)
+y i = 2
+Contradiction: Because  is unbalanced, it is not in . That breaks the
+Pumping Lemma, proving the Demon was lying—  is not regular.
+5. 0 1p−k p L
+1
+L
+1

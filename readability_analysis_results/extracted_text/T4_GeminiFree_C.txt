@@ -1,0 +1,147 @@
+Here is material from a university course.
+"""
+Binomial Distribution
+When an experiment has two possible outcomes, success
+Imagine you are playing a game or doing a quick test over and over—like shooting a
+basketball into a hoop or flipping a coin.
+A binomial experiment is just a fancy name for a game that follows four simple rules:
+If you count how many times you succeed out of those  tries, that count is called a 
+binomial random variable, written as .
+One Try vs. Many Tries
+Only two outcomes: Every try ends in success (you make the shot!) or failure (you
+miss).
+1.
+A set number of tries ( ): You decide ahead of time how many times you’ll try, say 
+ shots.
+2. n
+7
+Independent tries: One shot doesn’t mess up or change the next shot.3.
+Same chance every time ( ): Your chance of making a shot stays the exact same
+on every single try.
+4. p
+n
+X∼Binomial(n, p)
+Just 1 try (Bernoulli): If you only take one shot ( ), that’s a special mini-
+version called a Bernoulli trial. Your average number of successes is just your
+chance of making it ( ), and the "spread" or wiggle room around that average is 
+.
+n=1
+p
+p(1− p)
+Lots of tries (Binomial): When you do  tries, your average number of successes
+is:
+n
+Mean= E(X)= n× p
+
+Here is material from a university course.
+"""
+Binomial Distribution
+When an experiment has two possible outcomes, success
+Imagine you are playing a game or doing a quick test over and over—like shooting a
+basketball into a hoop or flipping a coin.
+A binomial experiment is just a fancy name for a game that follows four simple rules:
+If you count how many times you succeed out of those  tries, that count is called a 
+binomial random variable, written as .
+One Try vs. Many Tries
+Only two outcomes: Every try ends in success (you make the shot!) or failure (you
+miss).
+1.
+A set number of tries ( ): You decide ahead of time how many times you’ll try, say 
+ shots.
+2. n
+7
+Independent tries: One shot doesn’t mess up or change the next shot.3.
+Same chance every time ( ): Your chance of making a shot stays the exact same
+on every single try.
+4. p
+n
+X∼Binomial(n, p)
+Just 1 try (Bernoulli): If you only take one shot ( ), that’s a special mini-
+version called a Bernoulli trial. Your average number of successes is just your
+chance of making it ( ), and the "spread" or wiggle room around that average is 
+.
+n=1
+p
+p(1− p)
+Lots of tries (Binomial): When you do  tries, your average number of successes
+is:
+n
+Mean= E(X)= n× p
+
+11/27/26, 6:17 PM Binomial Distribution for Kids - Google Gemini
+https://gemini.google.com/app/a310da7a887c0d58 1/3
+
+--- PAGE BREAK ---
+
+The Formula (Finding the Chance of an Exact Count)
+Want to know the chance of getting exact  successes out of  tries? Math uses:
+Looking at the Two Examples
+Example 1: Doctors & Patients
+Suppose a medicine helps a sick patient recover 90% of the time ( ), and 7 patients
+get it ( ).
+Example 2: Trucks on a Road
+And the variance (a math way of measuring how spread out your results usually
+are) is:
+Variance= V(X)= n× p×(1− p)
+All probabilities add up to 1: If you add up the chances of getting , , , all the
+way up to  successes, you get  (100%), because something in that list has to
+happen!
+012
+n 1
+x n
+P(X= x)= C(n, x) p (1−x p)n−x
+ is the number of different ways those  wins can happen among your 
+tries (for example, winning on tries 1 and 2 vs. tries 3 and 7).
+C(n, x) x n
+ is the chance of getting  successes.
+px x
+ is the chance of getting  misses.
+(1− p)n−x (n− x)
+p=0.9
+n=7
+Chance that exact 5 recover: Plugging , , and  into the
+formula gives  (about a  chance).
+n=7 p=0.9 x=5
+0.1240 12.4%
+Average number who recover:  patients out of  on average. You
+can’t have  of a person in real life, so think of it like this: over 70 patients, about 
+63 would recover on average.
+7×0.9= 6.3 7
+0.3
+11/27/26, 6:17 PM Binomial Distribution for Kids - Google Gemini
+https://gemini.google.com/app/a310da7a887c0d58 2/3
+
+--- PAGE BREAK ---
+
+Out of all trucks passing a checkpoint,75% are local (from inside Dhaka), which means 25%
+( ) are from out of town. Suppose we watch 5 trucks ( ) and count
+how many are from out of town ( ).
+Want to practice or dig deeper into this topic?
+1−0.75=0.25 n=5
+p=0.25
+At least 3 out of town ( ): "At least 3" means 3, 4, or 5. Add their chances
+together: . (Shortcut:
+subtract  from !)
+X≥3
+P(X=3)+ P(X=4)+ P(X=5)= 0.1035
+P(X=0)+ P(X=1)+ P(X=2) 1
+More than 3 out of town ( ): "More than 3" does not include 3—it only
+means 4 or 5, which is .
+X>3
+0.0156
+Watch out for wording tricks!
+"At most 2" ( ) includes 2 (  or ).
+X≤2 0,1, 2
+"Less than 2" ( ) does not include 2 (only  or ).
+X<2 0 1
+Average out-of-town trucks:  out of  trucks—or 125 trucks out
+of 500 on average.
+5×0.25= 1.25 5
+Walk through the C(n, x) combinations
+math step by step
+
+Try a practice binomial problem with
+answers
+
+11/27/26, 6:17 PM Binomial Distribution for Kids - Google Gemini
+https://gemini.google.com/app/a310da7a887c0d58 3/3

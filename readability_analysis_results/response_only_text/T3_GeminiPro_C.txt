@@ -1,0 +1,124 @@
+Imagine a computer is a 5-station factory assembly line that solves math problems. Instead
+of waiting for one math problem to finish all 5 stations before starting the next one, the
+factory starts a new problem every single tick of the clock—like cars moving down a
+conveyor belt:
+1. What Are Hazards?
+A hazard is any traffic jam that stops the assembly line from starting the next instruction on
+the next clock tick. There are three kinds:
+IF (Fetch): Grab the next instruction from the to-do list.1.
+ID (Decode): Read the instruction and look up any numbers it needs from the
+cubbies (called registers, like $s0, $t0, $t1).
+2.
+EX (Execute): Do the actual math (like adding or subtracting).3.
+MEM (Memory): Walk to the big back warehouse to grab or drop off a number, if
+needed.
+4.
+WB (Write Back): Put the final answer back into a cubby.5.
+Hazard Type What Goes Wrong Factory Example
+Structure
+Hazard
+A tool or station is already
+busy
+Two workers need the exact same
+calculator at once
+Data Hazard A worker needs an answer
+that isn't ready yet
+Worker 2 needs the number Worker 1 is
+still calculating
+
+2. Data Hazards and "Forwarding" Shortcuts
+Look at these two instructions running back-to-back:
+The problem: Job 2 reaches the math station (EX) and needs $s0, before Job 1 has
+finished walking all the way to the end of the line (WB) to put the new answer into cubby
+$s0. If Job 2 checks the cubby too early, it grabs the old number!
+The fix — Forwarding (also called Bypassing):
+Why wait for Job 1 to walk all the way to the cubbies? As soon as Job 1 finishes the math at
+the EX station, the factory uses extra shortcut wires to hand the brand-new answer straight
+back to Job 2 at the EX station.
+(Bonus trick with the cubbies: If one worker puts a new number into a cubby during the first
+half of a clock tick, and another worker reads that same cubby during the second half of
+the same tick, the cubbies are clever enough to hand out the brand-new number right
+away.)
+3. How Does the Factory Know When to Use a Shortcut?
+Every job carries sticky notes (called pipeline registers, like ID/EX, EX/MEM, and MEM/WB)
+down the conveyor belt. Those sticky notes list which cubbies the job is reading from (Rs
+and Rt) and which cubby it will write its answer to (Rd).
+Before the EX worker starts doing math, the factory peeks at the two jobs right ahead on
+the belt:
+Hazard Type What Goes Wrong Factory Example
+Control
+Hazard
+You don't know which job
+comes next yet
+Waiting for an earlier "yes/no" check to
+see which direction to turn
+Job 1:add $s0, $t0, $t1 (Add cubbies $t0 and $t1, and put the answer in
+cubby $s0.)
+Job 2:sub $t2, $s0, $t3 (Take the number in $s0, subtract $t3, and put the
+answer in $t2.)
+1 step ahead (EX/MEM — an EX hazard): Does the job that just finished math
+match one of the cubbies we need (Rs or Rt)?
+
+Before handing over a shortcut, the factory always checks two safety rules:
+4. The Double Data Hazard (Always Pick the Newest Answer!)
+What if three jobs in a row all change the exact same cubby, $1?
+When Job 3 needs $1, both Job 1 (2 steps ahead in MEM/WB) and Job 2 (1 step ahead in
+EX/MEM) have an answer for $1. That's a double data hazard.
+Which one should Job 3 take? The newest one—from Job 2! So the factory updates its rule:
+only take the shortcut from 2 steps ahead (MEM/WB) if the job 1 step ahead (EX/MEM) does
+not already have a newer answer for that same cubby.
+5. Load-Use Hazards: When Shortcuts Aren't Enough
+Shortcuts are awesome, but they can't break the rules of time—you can't pass an answer
+backward in time before it even exists!
+Suppose Job 1 is a load (lw), which means it has to walk all the way to the big back
+warehouse (MEM) to fetch a number. The answer isn't ready after the math station (EX); it's
+only ready after the warehouse (MEM). If Job 2 right behind it needs that number in its EX
+station immediately, the number simply isn't there yet.
+So the factory has to hit pause for 1 clock tick—called a stall, or inserting a bubble:
+2 steps ahead (MEM/WB — a MEM hazard): Does the job two steps ahead match
+one of the cubbies we need (Rs or Rt)?
+Is that earlier job actually going to write an answer? (RegWrite must be ON—
+some jobs don't save anything to a cubby.)
+1.
+Is the destination cubby NOT cubby $zero? (RegisterRd is not 0). Cubby
+$zero is a special locked cubby that always holds zero. Even if an instruction tries
+to write to it, nothing changes, so you should never forward a fake answer for
+$zero.
+2.
+Job 1:add $1, $1, $2
+Job 2:add $1, $1, $3
+Job 3:add $1, $1, $4
+Spot it early: While Job 2 is still at the Decode station (ID), the factory checks: "Is
+the job right ahead of me in EX doing a warehouse load (ID/EX.MemRead), AND is
+1.
+
+6. Code Scheduling: Beating Stalls by Reordering
+Waiting around for a bubble wastes time. Sometimes a clever programmer (or compiler) can
+eliminate stalls completely just by shuffling the to-do list—doing a different, unrelated job
+while waiting for the warehouse!
+Take the math problem A = B + E; C = B + F;:
+Want to practice or see it up close?
+it loading into one of the cubbies I need (Rs or Rt)?"
+Drop a bubble in the middle: The factory sets all the control switches going into
+the EX station (ID/EX) to 0. That turns the slot into a nop ("no-operation")—an
+empty bubble that glides through EX, MEM, and WB doing nothing.
+2.
+Freeze the front of the line: The factory stops the to-do list counter (PC) and the
+IF/ID sticky note from moving forward for one tick. Job 2 simply stays in ID and
+decodes again, while the job behind it gets fetched again.
+3.
+Go! That 1-tick pause gives the load job time to get the number from the
+warehouse (MEM). On the very next tick, a shortcut wire forwards that number
+straight to Job 2's EX station.
+4.
+The slow way: Load B, load E, then immediately add B + E (stall! waiting for
+E). Next, load F, then immediately add B + F (stall! waiting for F). That's two
+wasted bubbles.
+The smart way: Move "load F" earlier—right before"add B + E". Now, while the
+warehouse is still grabbing E, the front of the line starts working on F. By the
+time B + E reaches the math station, E is already ready—and by the time
+B + F needs F, F is ready too. Zero stalls!
+Try a quick puzzle to spot hazards and
+bbbl
+See the step-by-step table for A = B + E; C =
+B F

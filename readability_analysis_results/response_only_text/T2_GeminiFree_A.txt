@@ -1,0 +1,193 @@
+Definition and Convergence Mechanism
+The bilateral Laplace transform of a continuous-time signal  is defined as:
+where , with  and . Substituting
+gives:
+This reveals two key relationships:
+Why the Region of Convergence (ROC) Matters
+x(t)
+X(s) =  x(t)e dt∫
+−∞
+∞
+−st
+s = σ + jω ∈ C σ = Re{s} ω = Im{s} s = σ + jω
+X(σ + jω) =  x(t)e e dt∫
+−∞
+∞
+[ −σt] −jωt
+Fourier special case: Setting  ( ) reduces  to the Fourier
+transform.
+σ = 0 s = jω X(s)
+Damping / convergence factor: For general ,  is the Fourier
+transform of the exponentially weighted signal . Choosing  can decay
+growing tails (  attenuates growth as  when , or as
+when ), making the integral converge even when  itself has no Fourier
+transform.
+σ X(σ + jω)
+x(t)e−σt σ
+e−σt t → +∞ σ > 0 t → −∞
+σ < 0 x(t)
+
+The ROC is the set of all  for which the improper integral defining  converges
+(typically in the sense of absolute integrability of ).
+Different signals can produce the exact same algebraic formula for  while having
+different ROCs because convergence depends on the integration limits (  versus
+):
+Without specifying the ROC,  is ambiguous in the time domain. Also, because
+the Fourier transform corresponds to the vertical line  (the -axis),the Fourier
+transform exists (in the standard integrable sense) if and only if the ROC contains the
+-axis.
+For a rational Laplace transform  (with polynomials  and ):
+Properties of the ROC
+s ∈ C X(s)
+x(t)e−σt
+X(s)
+[0, ∞)
+(−∞, 0]
+Right-sided signal: For , integration runs over :
+Convergence requires , so .
+x(t) = e u(t)−at t ≥ 0
+X(s) =  e dt =∫
+0
+∞
+−(s+a)t
+, Re{s} >s + a
+1 −a
+Re{s + a} = σ + a > 0 σ > −a
+Left-sided signal: For , integration runs over :
+Convergence requires , so .
+x(t) = −e u(−t)−at t ≤ 0
+X(s) = −  e dt =∫
+−∞
+0
+−(s+a)t
+, Re{s} <s + a
+1 −a
+σ + a < 0 σ < −a
+X(s) =
+s+a
+1
+Re{s} = 0 jω
+jω
+X(s) =
+D(s)
+N(s) N(s) D(s)
+Zeros are roots of  where  (unless canceled by a pole).
+N(s) X(s) = 0
+Poles are roots of  where .
+D(s) ∣X(s)∣ → ∞
+
+Strip ROC: -1 < σ < 2
+(Includes jω-axis)
+Right ROC: σ > 2
+(Causal / unstable)
+σ
+jω
+0
+σ = -2 σ = -1 σ = 2
+Pole s = -1 Pole s = 2
+Vertical strips parallel to the -axis: Because ,
+convergence depends strictly on , not .
+1. jω  x(t)e  =
+−(σ+jω)t
+∣x(t)∣e−σt
+σ = Re{s} ω
+Excludes poles: At a pole of a rational ,  blows up, so poles never
+belong to the ROC.
+2. X(s) ∣X(s)∣
+Finite-duration signals: If  outside a finite interval  and is
+absolutely integrable on ,  stays bounded on that finite interval for
+every finite , so the ROC is the entire -plane.
+3. x(t) = 0 [t  , t  ]1 2
+[t  , t  ]1 2 e−σt
+σ s
+Right-sided signals: Signals zero for  (for some finite ) have right-tail
+convergence behavior: if  is in the ROC, then all  are also
+in the ROC.
+4. t < T1 T
+1
+Re{s} = σ
+0 Re{s} > σ
+0
+Left-sided signals: Signals zero for  (for some finite ) have left-tail
+convergence behavior: if  is in the ROC, then all  are also
+in the ROC.
+5. t > T
+
+2 T
+
+2
+Re{s} = σ
+0 Re{s} < σ
+0
+Two-sided signals: Signals with infinite extent in both  and  require
+to suppress growth in both directions. If a line  lies in the ROC,
+the ROC is a vertical strip  containing  (provided one exists).
+6. t > 0 t < 0
+e−σt Re{s} = σ
+
+0
+σ  <1 Re{s} < σ
+2 σ
+0
+Rational ROC boundaries: For rational , the ROC is bounded by poles or
+extends to , with no poles inside it.
+7. X(s)
+±∞
+Rational right- vs. left-sided ROCs: For rational :8. X(s)
+Right-sided  ROC is to the right of the rightmost pole ( ).
+⟹ Re{s} > σ
+max
+Left-sided  ROC is to the left of the leftmost pole ( ).
+⟹ Re{s} < σ
+min
+
+Causality and Stability from the ROC
+For a linear time-invariant (LTI) system with impulse response  and transfer function
+:
+Worked Example:
+The poles are at  and , dividing the -plane into three candidate ROCs:
+WantmetowalkthroughinverseLaplacetransformsusingtheseROCs?
+h(t)
+H(s)
+Causality: A system is causal if  for . Because  is right-sided, its
+ROC is a right-half plane. When  is rational, causality is equivalent to the ROC
+lying to the right of the rightmost pole.
+h(t) = 0 t < 0 h(t)
+H(s)
+BIBO Stability: An LTI system is bounded-input bounded-output (BIBO) stable if
+and only if . Evaluating the Laplace integral at  (
+) gives , so stability holds if and only if the
+ROC of  includes the entire -axis.
+∣h(t)∣ dt <∫−∞
+∞
+∞ s = jω σ = 0
+∣h(t)e ∣ dt =∫−∞
+∞ −jωt
+∣h(t)∣ dt∫−∞
+∞
+H(s) jω
+Causal + rational stability: If a system is both causal and has a rational , its
+ROC is . This includes the -axis ( ) if and only if
+—meaning all poles of  lie strictly in the open left half-plane.
+H(s)
+Re{s} > σ
+max jω σ = 0 σ  <max 0
+H(s)
+H(s) =
+(s+1)(s−2)
+s−1
+s = −1 s = 2 s
+Candidate ROC Time-Domain / Causality Type Stability (  in ROC?)σ = 0
+Re{s} > 2 Right-sided (causal if  is
+right-sided)
+h(t) Unstable (excludes -axis; pole at
+in RHP)
+jω
+s = +2
+−1 <
+Re{s} < 2
+Two-sided (noncausal) Stable (contains -axis, since
+)
+jω
+−1 < 0 < 2
+Re{s} < −1 Left-sided (anticausal) Unstable (excludes -axis)jω

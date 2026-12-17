@@ -1,0 +1,994 @@
+Here is material from a university course.
+"""
+Definition of the Laplace Transform
+We define the Laplace transform of a signal x(t) as X(s) =
+integral from -inf to +inf of x(t) e^(-st) dt. The complex
+variable s can be written as s = sigma + j*omega, with sigma
+and omega the real and imaginary parts. When the real part
+of s is zero (s = j*omega), the Laplace transform becomes the
+Fourier transform. For general s, X(sigma + j*omega) =
+integral of [x(t) e^(-sigma t)] e^(-j omega t) dt. Key insight:
+the Laplace transform of x(t) can be interpreted as the
+Fourier transform of x(t)e^(-sigma t). The real exponential
+weighting e^(-sigma t) can force the signal into convergence,
+even if the Fourier transform of x(t) alone does not converge.
+Two Examples
+Right-sided: x(t) = e^(-at) u(t) gives X(s) = 1/(s + a), Re{s} > -a
+(the integral converges only if sigma + a > 0).
+Left-sided: x(t) = -e^(-at) u(-t) gives the exact same algebraic
+expression X(s) = 1/(s + a), but with Re{s} < -a.
+The Region of Convergence (ROC)
+The ROC is the specific set of values in the s-plane for which
+the integral X(s) converges to a finite value. Unlike the Fourier
+transform, the ROC is an important part of the Laplace
+transform: as the two examples show, even though the
+algebraic expression for X(s) was the same, the ROC was
+different. Relation to Fourier: the j*omega-axis (sigma = 0)
+corresponds to the Fourier transform. If the ROC includes
+this vertical axis, the Fourier transform of the signal
+converges. For a rational X(s) = N(s)/D(s), zeros are roots of
+N(s) and poles are roots of D(s).
+Properties of the ROC
+Here is material from a university course.
+"""
+Definition of the Laplace Transform
+We define the Laplace transform of a signal x(t) as X(s) =
+integral from -inf to +inf of x(t) e^(-st) dt. The complex
+variable s can be written as s = sigma + j*omega, with sigma
+and omega the real and imaginary parts. When the real part
+of s is zero (s = j*omega), the Laplace transform becomes the
+Fourier transform. For general s, X(sigma + j*omega) =
+integral of [x(t) e^(-sigma t)] e^(-j omega t) dt. Key insight:
+the Laplace transform of x(t) can be interpreted as the
+Fourier transform of x(t)e^(-sigma t). The real exponential
+weighting e^(-sigma t) can force the signal into convergence,
+even if the Fourier transform of x(t) alone does not converge.
+Two Examples
+Right-sided: x(t) = e^(-at) u(t) gives X(s) = 1/(s + a), Re{s} > -a
+(the integral converges only if sigma + a > 0).
+Left-sided: x(t) = -e^(-at) u(-t) gives the exact same algebraic
+expression X(s) = 1/(s + a), but with Re{s} < -a.
+The Region of Convergence (ROC)
+The ROC is the specific set of values in the s-plane for which
+the integral X(s) converges to a finite value. Unlike the Fourier
+transform, the ROC is an important part of the Laplace
+transform: as the two examples show, even though the
+algebraic expression for X(s) was the same, the ROC was
+different. Relation to Fourier: the j*omega-axis (sigma = 0)
+corresponds to the Fourier transform. If the ROC includes
+this vertical axis, the Fourier transform of the signal
+converges. For a rational X(s) = N(s)/D(s), zeros are roots of
+N(s) and poles are roots of D(s).
+Properties of the ROC
+11/27/26, 6:20 PM Laplace Transform ROC - Google Gemini
+https://gemini.google.com/app/577a5d2fd0ba7185 1/9
+
+--- PAGE BREAK ---
+
+Property 1: The ROC consists of strips parallel to the
+j*omega-axis. Justification: |x(t) e^(-(sigma + j omega)t)| =
+|x(t)| e^(-sigma t), so convergence depends only on sigma =
+Re{s}.
+Property 2: For rational Laplace transforms, the ROC does
+not contain any poles (X(s) is infinite at a pole).
+Property 3: If x(t) is of finite duration and is absolutely
+integrable, then the ROC is the entire s-plane.
+Property 4: If x(t) is right-sided, and the line Re{s} = sigma0 is
+in the ROC, then all s with Re{s} > sigma0 are also in the ROC.
+Property 5: If x(t) is left-sided, and the line Re{s} = sigma0 is
+in the ROC, then all s with Re{s} < sigma0 are also in the ROC.
+Property 6: If x(t) is two-sided, and the line Re{s} = sigma0 is
+in the ROC, then the ROC is a strip in the s-plane that
+includes the line Re{s} = sigma0.
+Property 7: If X(s) is rational, its ROC is bounded by poles or
+extends to infinity, and no poles are contained in the ROC.
+Property 8: If X(s) is rational, then if x(t) is right-sided the ROC
+is the region to the right of the rightmost pole; if x(t) is left-
+sided the ROC is the region to the left of the leftmost pole.
+Causality and Stability from the ROC
+If a system is causal, then h(t) = 0 for t < 0, so the ROC of H(s)
+is a right-half plane. If H(s) is rational, causality is equivalent
+to the ROC being to the right of the rightmost pole.
+An LTI system is stable if and only if the ROC of H(s) includes
+the entire j*omega-axis. Example: H(s) = (s - 1)/((s + 1)(s - 2))
+has three possible ROCs: Re{s} > 2 (causal but unstable), -1 <
+Re{s} < 2 (noncausal but stable), Re{s} < -1 (anticausal and
+unstable).
+A causal system with rational H(s) is stable if and only if all
+poles of H(s) lie in the left half-plane.
+"""
+Explain this material clearly without simplifying it
+substantially.
+The bilateral Laplace transform generalizes the Fourier transform from a one-dimensional
+frequency axis ( ) to the full two-dimensional complex -plane, enabling transform-jω s
+
+Property 1: The ROC consists of strips parallel to the
+j*omega-axis. Justification: |x(t) e^(-(sigma + j omega)t)| =
+|x(t)| e^(-sigma t), so convergence depends only on sigma =
+Re{s}.
+Property 2: For rational Laplace transforms, the ROC does
+not contain any poles (X(s) is infinite at a pole).
+Property 3: If x(t) is of finite duration and is absolutely
+integrable, then the ROC is the entire s-plane.
+Property 4: If x(t) is right-sided, and the line Re{s} = sigma0 is
+in the ROC, then all s with Re{s} > sigma0 are also in the ROC.
+Property 5: If x(t) is left-sided, and the line Re{s} = sigma0 is
+in the ROC, then all s with Re{s} < sigma0 are also in the ROC.
+Property 6: If x(t) is two-sided, and the line Re{s} = sigma0 is
+in the ROC, then the ROC is a strip in the s-plane that
+includes the line Re{s} = sigma0.
+Property 7: If X(s) is rational, its ROC is bounded by poles or
+extends to infinity, and no poles are contained in the ROC.
+Property 8: If X(s) is rational, then if x(t) is right-sided the ROC
+is the region to the right of the rightmost pole; if x(t) is left-
+sided the ROC is the region to the left of the leftmost pole.
+Causality and Stability from the ROC
+If a system is causal, then h(t) = 0 for t < 0, so the ROC of H(s)
+is a right-half plane. If H(s) is rational, causality is equivalent
+to the ROC being to the right of the rightmost pole.
+An LTI system is stable if and only if the ROC of H(s) includes
+the entire j*omega-axis. Example: H(s) = (s - 1)/((s + 1)(s - 2))
+has three possible ROCs: Re{s} > 2 (causal but unstable), -1 <
+Re{s} < 2 (noncausal but stable), Re{s} < -1 (anticausal and
+unstable).
+A causal system with rational H(s) is stable if and only if all
+poles of H(s) lie in the left half-plane.
+"""
+Explain this material clearly without simplifying it
+substantially.
+The bilateral Laplace transform generalizes the Fourier transform from a one-dimensional
+frequency axis ( ) to the full two-dimensional complex -plane, enabling transform-jω s
+
+11/27/26, 6:20 PM Laplace Transform ROC - Google Gemini
+https://gemini.google.com/app/577a5d2fd0ba7185 2/9
+
+--- PAGE BREAK ---
+
+domain analysis of signals and linear time-invariant (LTI) systems whose Fourier integrals fail
+to converge.
+1. Definition and Connection to the Fourier Transform
+For a continuous-time signal , the bilateral Laplace transform is defined as
+where  is a complex frequency variable with real part  and
+imaginary part .
+Expanding the exponential factor  reveals the exact relationship to the
+Fourier transform:
+2. Why the Algebraic Expression Alone Is Incomplete
+Two fundamentally different time-domain signals can produce the exact same algebraic
+formula for  while converging on disjoint regions of the -plane.
+Right-Sided Exponential: 
+x(t)
+X(s) =  x(t) e dt∫
+−∞
++∞
+−st
+s = σ + jω σ = Re{s}
+ω = Im{s}
+e =−st e e−σt −jωt
+X(σ + jω) =  x(t) e e dt =∫
+−∞
++∞
+[ −σt] −jωt F x(t) e{ −σt}
+When  ( ): The real exponential equals , and  reduces
+identically to the continuous-time Fourier transform of .
+σ = 0 s = jω 1 X(jω)
+x(t)
+When : The Laplace transform evaluates the Fourier transform of an
+exponentially weighted version of the signal, . Because many signals of
+engineering interest grow with time or fail to decay fast enough to be absolutely
+integrable, their Fourier transform does not converge. Choosing an appropriate 
+introduces exponential damping (  decays as  when , and
+decays as  when ), forcing the integral to converge on a subset of
+the -plane.
+σ = 0
+x(t)e−σt
+σ
+e−σt t → +∞ σ > 0
+t → −∞ σ < 0
+s
+X(s) s
+x  (t) =1 e u(t)−at
+domain analysis of signals and linear time-invariant (LTI) systems whose Fourier integrals fail
+to converge.
+1. Definition and Connection to the Fourier Transform
+For a continuous-time signal , the bilateral Laplace transform is defined as
+where  is a complex frequency variable with real part  and
+imaginary part .
+Expanding the exponential factor  reveals the exact relationship to the
+Fourier transform:
+2. Why the Algebraic Expression Alone Is Incomplete
+Two fundamentally different time-domain signals can produce the exact same algebraic
+formula for  while converging on disjoint regions of the -plane.
+Right-Sided Exponential: 
+x(t)
+X(s) =  x(t) e dt∫
+−∞
++∞
+−st
+s = σ + jω σ = Re{s}
+ω = Im{s}
+e =−st e e−σt −jωt
+X(σ + jω) =  x(t) e e dt =∫
+−∞
++∞
+[ −σt] −jωt F x(t) e{ −σt}
+When  ( ): The real exponential equals , and  reduces
+identically to the continuous-time Fourier transform of .
+σ = 0 s = jω 1 X(jω)
+x(t)
+When : The Laplace transform evaluates the Fourier transform of an
+exponentially weighted version of the signal, . Because many signals of
+engineering interest grow with time or fail to decay fast enough to be absolutely
+integrable, their Fourier transform does not converge. Choosing an appropriate 
+introduces exponential damping (  decays as  when , and
+decays as  when ), forcing the integral to converge on a subset of
+the -plane.
+σ = 0
+x(t)e−σt
+σ
+e−σt t → +∞ σ > 0
+t → −∞ σ < 0
+s
+X(s) s
+x  (t) =1 e u(t)−at
+11/27/26, 6:20 PM Laplace Transform ROC - Google Gemini
+https://gemini.google.com/app/577a5d2fd0ba7185 3/9
+
+--- PAGE BREAK ---
+
+Because the unit step  vanishes for , the integral begins at :
+Since , the upper limit as  vanishes if and only if 
+. When that condition holds, the transform converges to
+Left-Sided Exponential: 
+Because  vanishes for , the integral runs over negative time:
+As , the exponent  goes to  if and only if . Under that
+condition, the lower limit vanishes and the upper limit at  yields the identical algebraic
+expression:
+Consequently, a bilateral Laplace transform is uniquely specified only by the pair consisting
+of the algebraic expression  and its Region of Convergence (ROC).
+3. The Region of Convergence, Poles, and Zeros
+The ROC is the set of all complex numbers  for which the Laplace integral
+converges to a finite value (specifically, where ).
+u(t) t < 0 t = 0
+X  (s) =1
+ e e dt =∫
+0
+∞
+−at −st
+ e dt =∫
+0
+∞
+−(s+a)t −  e  [ s + a
+1 −(s+a)t]
+0
+∞
+ e  =
+−(s+a)t
+ e−(σ+a)t t → +∞ σ + a >
+0
+X  (s) =1
+ , Re{s} >s + a
+1 −a
+x
+ 
+(t) =2 −e u(−t)−at
+u(−t) t > 0
+X  (s) =2 −  e dt =∫
+−∞
+0
+−(s+a)t
+ e  [ s + a
+1 −(s+a)t]
+−∞
+0
+t → −∞ −(σ + a)t −∞ σ + a < 0
+t = 0
+X  (s) =2
+ , Re{s} <s + a
+1 −a
+X(s)
+s = σ + jω
+ ∣x(t)∣e dt <∫−∞
++∞ −σt ∞
+Because the unit step  vanishes for , the integral begins at :
+Since , the upper limit as  vanishes if and only if 
+. When that condition holds, the transform converges to
+Left-Sided Exponential: 
+Because  vanishes for , the integral runs over negative time:
+As , the exponent  goes to  if and only if . Under that
+condition, the lower limit vanishes and the upper limit at  yields the identical algebraic
+expression:
+Consequently, a bilateral Laplace transform is uniquely specified only by the pair consisting
+of the algebraic expression  and its Region of Convergence (ROC).
+3. The Region of Convergence, Poles, and Zeros
+The ROC is the set of all complex numbers  for which the Laplace integral
+converges to a finite value (specifically, where ).
+u(t) t < 0 t = 0
+X  (s) =1
+ e e dt =∫
+0
+∞
+−at −st
+ e dt =∫
+0
+∞
+−(s+a)t −  e  [ s + a
+1 −(s+a)t]
+0
+∞
+ e  =
+−(s+a)t
+ e−(σ+a)t t → +∞ σ + a >
+0
+X  (s) =1
+ , Re{s} >s + a
+1 −a
+x
+ 
+(t) =2 −e u(−t)−at
+u(−t) t > 0
+X  (s) =2 −  e dt =∫
+−∞
+0
+−(s+a)t
+ e  [ s + a
+1 −(s+a)t]
+−∞
+0
+t → −∞ −(σ + a)t −∞ σ + a < 0
+t = 0
+X  (s) =2
+ , Re{s} <s + a
+1 −a
+X(s)
+s = σ + jω
+ ∣x(t)∣e dt <∫−∞
++∞ −σt ∞
+11/27/26, 6:20 PM Laplace Transform ROC - Google Gemini
+https://gemini.google.com/app/577a5d2fd0ba7185 4/9
+
+--- PAGE BREAK ---
+
+The Eight Properties of the ROC
+Link to Fourier convergence: The vertical line  is the -axis. The
+Fourier transform of  converges if and only if the ROC of  includes this
+axis.
+Re{s} = 0 jω
+x(t) X(s)
+Poles and zeros: For LTI systems governed by linear constant-coefficient
+differential equations,  is a rational function  (with common
+factors canceled). The roots of  are zeros (where ), and the
+roots of  are poles (where ).
+X(s) X(s) =  
+D(s)
+N(s)
+N(s) = 0 X(s) = 0
+D(s) = 0 ∣X(s)∣ → ∞
+The ROC consists of vertical strips parallel to the -axis.
+Because  for all real  and , the magnitude of the integrand satisfies
+Convergence depends solely on  and is independent of . If one point
+with real part  lies in the ROC, the entire vertical line  lies in the
+ROC.
+1. jω
+ e  =
+−jωt
+ 1 ω t
+ 
+x(t) e
+ 
+=
+−(σ+jω)t
+ ∣x(t)∣ e−σt
+σ = Re{s} ω
+σ  
+0 Re{s} = σ  
+0
+For rational transforms, the ROC contains no poles.
+At any pole ,  while , so  is infinite and the
+integral cannot converge to a finite value. Combined with Property 1, the entire
+vertical line  is excluded from the ROC.
+2.
+s = p D(p) = 0 N(p) = 0 X(p)
+Re{s} = Re{p}
+If  has finite duration and is absolutely integrable, the ROC is the entire -
+plane.
+Suppose  outside a finite interval  and . For
+any finite real , the continuous positive function  attains a finite maximum 
+ on . Therefore,
+for every finite .
+3. x(t) s
+x(t) = 0 [T  , T  ]1 2
+ ∣x(t)∣ dt <∫T1
+T2
+∞
+σ e−σt
+M = max(e , e )−σT  
+1 −σT  
+2 [T  , T  ]1 2
+ ∣x(t)∣ e dt ≤∫
+T  
+1
+T  
+2
+−σt M  ∣x(t)∣ dt <∫
+T  
+1
+T  
+2
+∞
+s ∈ C
+If  is right-sided and  is in the ROC, then all  with 
+ are in the ROC.
+A right-sided signal satisfies  for all  (for some finite ). For any 
+, factor . Because , the extra factor 
+4. x(t) Re{s} = σ
+ 
+0 s Re{s} >
+σ  
+0
+x(t) = 0 t < T  
+1 T1
+σ > σ  
+0 e =−σt e e−(σ−σ  )t0 −σ  t0 σ − σ  >0 0
+The Eight Properties of the ROC
+Link to Fourier convergence: The vertical line  is the -axis. The
+Fourier transform of  converges if and only if the ROC of  includes this
+axis.
+Re{s} = 0 jω
+x(t) X(s)
+Poles and zeros: For LTI systems governed by linear constant-coefficient
+differential equations,  is a rational function  (with common
+factors canceled). The roots of  are zeros (where ), and the
+roots of  are poles (where ).
+X(s) X(s) =  
+D(s)
+N(s)
+N(s) = 0 X(s) = 0
+D(s) = 0 ∣X(s)∣ → ∞
+The ROC consists of vertical strips parallel to the -axis.
+Because  for all real  and , the magnitude of the integrand satisfies
+Convergence depends solely on  and is independent of . If one point
+with real part  lies in the ROC, the entire vertical line  lies in the
+ROC.
+1. jω
+ e  =
+−jωt
+ 1 ω t
+ 
+x(t) e
+ 
+=
+−(σ+jω)t
+ ∣x(t)∣ e−σt
+σ = Re{s} ω
+σ  
+0 Re{s} = σ  
+0
+For rational transforms, the ROC contains no poles.
+At any pole ,  while , so  is infinite and the
+integral cannot converge to a finite value. Combined with Property 1, the entire
+vertical line  is excluded from the ROC.
+2.
+s = p D(p) = 0 N(p) = 0 X(p)
+Re{s} = Re{p}
+If  has finite duration and is absolutely integrable, the ROC is the entire -
+plane.
+Suppose  outside a finite interval  and . For
+any finite real , the continuous positive function  attains a finite maximum 
+ on . Therefore,
+for every finite .
+3. x(t) s
+x(t) = 0 [T  , T  ]1 2
+ ∣x(t)∣ dt <∫T1
+T2
+∞
+σ e−σt
+M = max(e , e )−σT  
+1 −σT  
+2 [T  , T  ]1 2
+ ∣x(t)∣ e dt ≤∫
+T  
+1
+T  
+2
+−σt M  ∣x(t)∣ dt <∫
+T  
+1
+T  
+2
+∞
+s ∈ C
+If  is right-sided and  is in the ROC, then all  with 
+ are in the ROC.
+A right-sided signal satisfies  for all  (for some finite ). For any 
+, factor . Because , the extra factor 
+4. x(t) Re{s} = σ
+ 
+0 s Re{s} >
+σ  
+0
+x(t) = 0 t < T  
+1 T1
+σ > σ  
+0 e =−σt e e−(σ−σ  )t0 −σ  t0 σ − σ  >0 0
+11/27/26, 6:20 PM Laplace Transform ROC - Google Gemini
+https://gemini.google.com/app/577a5d2fd0ba7185 5/9
+
+--- PAGE BREAK ---
+
+4. Causality and Stability of LTI Systems from the ROC
+For an LTI system with impulse response  and system function , the
+geometry of the ROC directly encodes two fundamental physical properties.
+Causality
+ is bounded above by  for all  and decays exponentially
+faster as . Thus, convergence at  guarantees convergence everywhere
+to its right.
+e−(σ−σ  )t0 e−(σ−σ  )T  
+0 1 t ≥ T  
+1
+t → +∞ σ  
+0
+If  is left-sided and  is in the ROC, then all  with 
+are in the ROC.
+Symmetrically, a left-sided signal satisfies  for all . For any 
+, we have , so  is bounded above by  for all 
+and decays faster as . Convergence at  therefore guarantees
+convergence everywhere to its left.
+5. x(t) Re{s} = σ
+ 
+0 s Re{s} < σ
+ 
+0
+x(t) = 0 t > T  
+2 σ < σ  
+0
+σ − σ  <0 0 e−(σ−σ  )t0 e−(σ−σ  )T  
+0 2 t ≤ T  
+2
+t → −∞ σ  
+0
+If  is two-sided and  is in the ROC, the ROC is a vertical strip
+containing .
+Splitting  at any finite instant  into a right-sided component  (for 
+) and a left-sided component  (for ) expresses  as the sum of
+two transforms. The total integral converges on the intersection of a right-half
+plane  (from ) and a left-half plane  (from ).
+Provided , this intersection is the open vertical strip 
+(if , the ROC is empty and no Laplace transform exists).
+6. x(t) Re{s} = σ
+ 
+0
+Re{s} = σ  
+0
+x(t) T  
+0 x  (t)R t ≥
+T
+ 
+0 x
+ 
+(t)L t < T
+ 
+0 X(s)
+Re{s} > σ  
+R x  
+R Re{s} < σ  
+L x  
+L
+σ  <R σ  
+L σ  <R Re{s} < σ  
+L
+σ
+ 
+≥R σ
+ 
+L
+For rational , the ROC is bounded by poles or extends to infinity, and
+contains no poles.
+A rational transform decomposes via partial fractions into a linear combination of
+exponential modes, each converging on a half-plane bounded by its pole's real part.
+Taking their intersection yields a single connected vertical region whose left and
+right boundaries either lie on vertical lines passing through poles or extend to 
+or .
+7. X(s)
+−∞
++∞
+For rational , a right-sided signal has its ROC to the right of the rightmost
+pole, and a left-sided signal has its ROC to the left of the leftmost pole.
+This follows directly from combining Properties 2, 4, 5, and 7: a right-half plane
+cannot cross any pole, so its boundary must sit at ; likewise, a left-
+half plane must stop at .
+8. X(s)
+max
+ 
+Re{p
+ 
+}k k
+min  Re{p  }k k
+h(t) H(s) = L{h(t)}
+4. Causality and Stability of LTI Systems from the ROC
+For an LTI system with impulse response  and system function , the
+geometry of the ROC directly encodes two fundamental physical properties.
+Causality
+ is bounded above by  for all  and decays exponentially
+faster as . Thus, convergence at  guarantees convergence everywhere
+to its right.
+e−(σ−σ  )t0 e−(σ−σ  )T  
+0 1 t ≥ T  
+1
+t → +∞ σ  
+0
+If  is left-sided and  is in the ROC, then all  with 
+are in the ROC.
+Symmetrically, a left-sided signal satisfies  for all . For any 
+, we have , so  is bounded above by  for all 
+and decays faster as . Convergence at  therefore guarantees
+convergence everywhere to its left.
+5. x(t) Re{s} = σ
+ 
+0 s Re{s} < σ
+ 
+0
+x(t) = 0 t > T  
+2 σ < σ  
+0
+σ − σ  <0 0 e−(σ−σ  )t0 e−(σ−σ  )T  
+0 2 t ≤ T  
+2
+t → −∞ σ  
+0
+If  is two-sided and  is in the ROC, the ROC is a vertical strip
+containing .
+Splitting  at any finite instant  into a right-sided component  (for 
+) and a left-sided component  (for ) expresses  as the sum of
+two transforms. The total integral converges on the intersection of a right-half
+plane  (from ) and a left-half plane  (from ).
+Provided , this intersection is the open vertical strip 
+(if , the ROC is empty and no Laplace transform exists).
+6. x(t) Re{s} = σ
+ 
+0
+Re{s} = σ  
+0
+x(t) T  
+0 x  (t)R t ≥
+T
+ 
+0 x
+ 
+(t)L t < T
+ 
+0 X(s)
+Re{s} > σ  
+R x  
+R Re{s} < σ  
+L x  
+L
+σ  <R σ  
+L σ  <R Re{s} < σ  
+L
+σ
+ 
+≥R σ
+ 
+L
+For rational , the ROC is bounded by poles or extends to infinity, and
+contains no poles.
+A rational transform decomposes via partial fractions into a linear combination of
+exponential modes, each converging on a half-plane bounded by its pole's real part.
+Taking their intersection yields a single connected vertical region whose left and
+right boundaries either lie on vertical lines passing through poles or extend to 
+or .
+7. X(s)
+−∞
++∞
+For rational , a right-sided signal has its ROC to the right of the rightmost
+pole, and a left-sided signal has its ROC to the left of the leftmost pole.
+This follows directly from combining Properties 2, 4, 5, and 7: a right-half plane
+cannot cross any pole, so its boundary must sit at ; likewise, a left-
+half plane must stop at .
+8. X(s)
+max
+ 
+Re{p
+ 
+}k k
+min  Re{p  }k k
+h(t) H(s) = L{h(t)}
+11/27/26, 6:20 PM Laplace Transform ROC - Google Gemini
+https://gemini.google.com/app/577a5d2fd0ba7185 6/9
+
+--- PAGE BREAK ---
+
+An LTI system is causal if  for all . Because any causal impulse response is
+right-sided (with ), Property 4 implies that the ROC of a causal system is always a
+right-half plane.
+BIBO Stability
+An LTI system is bounded-input, bounded-output (BIBO) stable if and only if its impulse
+response is absolutely integrable:
+Comparing this directly with the Laplace convergence condition 
+at  shows that absolute integrability is identical to convergence on the -axis.
+Therefore:
+Worked Example: Three Systems Sharing One Transfer Function
+Consider the rational system function
+It has one zero at  and two poles at  and . Because the ROC cannot
+contain poles, the vertical lines  and  partition the -plane into 
+three possible ROCs, each yielding a distinct impulse response :
+h(t) = 0 t < 0
+T
+ 
+=1 0
+Important nuance: A right-half-plane ROC alone only guarantees right-sidedness,
+not causality—for example, a noncausal signal starting at  still has a right-
+half-plane ROC (introducing a non-rational time-advance factor ). However, when
+ is rational, no such time-advance factor exists, and causality is strictly
+equivalent to the ROC being the right-half plane to the right of the rightmost pole: 
+.
+t = −1
+es
+H(s)
+Re{s} > max  Re{p  }k k
+ ∣h(t)∣ dt <∫
+−∞
++∞
+∞
+ ∣h(t)∣e dt <∫−∞
++∞ −σt ∞
+σ = 0 jω
+An LTI system is BIBO stable if and only if the ROC of  includes the
+entire -axis ( ).
+H(s)
+jω Re{s} = 0
+H(s) =  =(s + 1)(s − 2)
+s − 1
+ +s + 1
+2/3
+ 
+s − 2
+1/3
+s = 1 s = −1 s = 2
+Re{s} = −1 Re{s} = 2 s
+h(t)
+An LTI system is causal if  for all . Because any causal impulse response is
+right-sided (with ), Property 4 implies that the ROC of a causal system is always a
+right-half plane.
+BIBO Stability
+An LTI system is bounded-input, bounded-output (BIBO) stable if and only if its impulse
+response is absolutely integrable:
+Comparing this directly with the Laplace convergence condition 
+at  shows that absolute integrability is identical to convergence on the -axis.
+Therefore:
+Worked Example: Three Systems Sharing One Transfer Function
+Consider the rational system function
+It has one zero at  and two poles at  and . Because the ROC cannot
+contain poles, the vertical lines  and  partition the -plane into 
+three possible ROCs, each yielding a distinct impulse response :
+h(t) = 0 t < 0
+T
+ 
+=1 0
+Important nuance: A right-half-plane ROC alone only guarantees right-sidedness,
+not causality—for example, a noncausal signal starting at  still has a right-
+half-plane ROC (introducing a non-rational time-advance factor ). However, when
+ is rational, no such time-advance factor exists, and causality is strictly
+equivalent to the ROC being the right-half plane to the right of the rightmost pole: 
+.
+t = −1
+es
+H(s)
+Re{s} > max  Re{p  }k k
+ ∣h(t)∣ dt <∫
+−∞
++∞
+∞
+ ∣h(t)∣e dt <∫−∞
++∞ −σt ∞
+σ = 0 jω
+An LTI system is BIBO stable if and only if the ROC of  includes the
+entire -axis ( ).
+H(s)
+jω Re{s} = 0
+H(s) =  =(s + 1)(s − 2)
+s − 1
+ +s + 1
+2/3
+ 
+s − 2
+1/3
+s = 1 s = −1 s = 2
+Re{s} = −1 Re{s} = 2 s
+h(t)
+11/27/26, 6:20 PM Laplace Transform ROC - Google Gemini
+https://gemini.google.com/app/577a5d2fd0ba7185 7/9
+
+--- PAGE BREAK ---
+
+Combined Criterion for Causal Rational Systems
+If a system is causal and  is rational, its ROC is fixed to be .
+For this region to include the -axis ( ), the rightmost pole must satisfy 
+. Hence:
+Poles lying directly on the -axis ( ) violate this strict condition: because the
+ROC cannot contain poles, the -axis is excluded and the system is not BIBO stable (e.g.,
+an ideal integrator  or undamped oscillator produces unbounded output for a resonant
+bounded input).
+Use the interactive -plane explorer below to inspect the three ROCs of 
+, drag poles across the -axis to see how causality and stability flip, and observe the
+corresponding impulse response  update simultaneously.
+ROC Resulting Impulse
+Response h(t)
+Causality Stability (Contains -axis?)jω
+Re{s} > 2
+ 
+e +
+ 
+e u(t)( 3
+2 −t
+3
+1 2t) Causal (right of
+rightmost pole)
+Unstable — excludes 
+;  diverges as 
+σ = 0
+e u(t)2t t →
++∞
+−1 <
+Re{s} < 2
+ e u(t) −3
+2 −t
+ e u(−t)3
+1 2t Noncausal
+(two-sided strip)
+Stable — includes ;
+both terms decay
+exponentially as 
+σ = 0
+∣t∣ → ∞
+Re{s} <
+−1
+−  e −  e u(−t)( 3
+2 −t
+3
+1 2t) Anticausal (left
+of leftmost
+pole)
+Unstable — excludes 
+;  diverges as
+σ = 0
+−e u(−t)−t
+t → −∞
+H(s) Re{s} > max  Re{p  }k k
+jω σ = 0
+max  Re{p  } <k k 0
+A causal LTI system with rational  is BIBO stable if and only if all of
+its poles lie strictly in the open left half-plane ( ).
+H(s)
+Re{p } <k 0
+jω Re{p  } =k 0
+jω
+1/s
+s H(s) =  
+(s+1)(s−2)
+s−1
+jω
+h(t)
+Combined Criterion for Causal Rational Systems
+If a system is causal and  is rational, its ROC is fixed to be .
+For this region to include the -axis ( ), the rightmost pole must satisfy 
+. Hence:
+Poles lying directly on the -axis ( ) violate this strict condition: because the
+ROC cannot contain poles, the -axis is excluded and the system is not BIBO stable (e.g.,
+an ideal integrator  or undamped oscillator produces unbounded output for a resonant
+bounded input).
+Use the interactive -plane explorer below to inspect the three ROCs of 
+, drag poles across the -axis to see how causality and stability flip, and observe the
+corresponding impulse response  update simultaneously.
+ROC Resulting Impulse
+Response h(t)
+Causality Stability (Contains -axis?)jω
+Re{s} > 2
+ 
+e +
+ 
+e u(t)( 3
+2 −t
+3
+1 2t) Causal (right of
+rightmost pole)
+Unstable — excludes 
+;  diverges as 
+σ = 0
+e u(t)2t t →
++∞
+−1 <
+Re{s} < 2
+ e u(t) −3
+2 −t
+ e u(−t)3
+1 2t Noncausal
+(two-sided strip)
+Stable — includes ;
+both terms decay
+exponentially as 
+σ = 0
+∣t∣ → ∞
+Re{s} <
+−1
+−  e −  e u(−t)( 3
+2 −t
+3
+1 2t) Anticausal (left
+of leftmost
+pole)
+Unstable — excludes 
+;  diverges as
+σ = 0
+−e u(−t)−t
+t → −∞
+H(s) Re{s} > max  Re{p  }k k
+jω σ = 0
+max  Re{p  } <k k 0
+A causal LTI system with rational  is BIBO stable if and only if all of
+its poles lie strictly in the open left half-plane ( ).
+H(s)
+Re{p } <k 0
+jω Re{p  } =k 0
+jω
+1/s
+s H(s) =  
+(s+1)(s−2)
+s−1
+jω
+h(t)
+11/27/26, 6:20 PM Laplace Transform ROC - Google Gemini
+https://gemini.google.com/app/577a5d2fd0ba7185 8/9
+
+--- PAGE BREAK ---
+
+Notice when dragging the right pole of  leftward across  while
+keeping the causal ROC active: the system flips from Unstable to Stable at the exact
+moment the rightmost pole enters the open left half-plane, because that is the exact
+moment the -axis enters the shaded ROC.
+To deepen your mastery of this material:
+s-Plane Poles, ROC & Impulse Response
+Drag poles (X) or the zero (O) along the real axis, or click a vertical band to switch the Region of
+Convergence.
+Preset Course Example H(s) Single Pole 1/(s+a) Causal Stable LHP
+ROC Right of Rightmost Pole Strip Between Poles Left of Leftmost Pole
+Complex s-Plane -1 < σ  < 2 Impulse Response h(t) Two-sided
+Causality
+Noncausal
+BIBO Stability
+Stable
+Fourier Transform
+Converges
+Transfer H(s) = (s − 1) / ((s + 1)(s − 2))
+Impulse h(t) = (2/3)e−tu(t) − (1/3)e2tu(−t)
+󿽖 
+H(s) =  
+(s+1)(s−2)
+s−1 σ = 0
+jω
+Notice when dragging the right pole of  leftward across  while
+keeping the causal ROC active: the system flips from Unstable to Stable at the exact
+moment the rightmost pole enters the open left half-plane, because that is the exact
+moment the -axis enters the shaded ROC.
+To deepen your mastery of this material:
+s-Plane Poles, ROC & Impulse Response
+Drag poles (X) or the zero (O) along the real axis, or click a vertical band to switch the Region of
+Convergence.
+Preset Course Example H(s) Single Pole 1/(s+a) Causal Stable LHP
+ROC Right of Rightmost Pole Strip Between Poles Left of Leftmost Pole
+Complex s-Plane -1 < σ  < 2 Impulse Response h(t) Two-sided
+Causality
+Noncausal
+BIBO Stability
+Stable
+Fourier Transform
+Converges
+Transfer H(s) = (s − 1) / ((s + 1)(s − 2))
+Impulse h(t) = (2/3)e−tu(t) − (1/3)e2tu(−t)
+󿽖 
+H(s) =  
+(s+1)(s−2)
+s−1 σ = 0
+jω
+11/27/26, 6:20 PM Laplace Transform ROC - Google Gemini
+https://gemini.google.com/app/577a5d2fd0ba7185 9/9

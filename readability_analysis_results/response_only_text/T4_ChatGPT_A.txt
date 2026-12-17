@@ -1,0 +1,591 @@
+.
+
+Examining 7 patients means n = 7.
+Checking 5 trucks means n = 5.
+Tossing a coin 10 times means n = 10.
+Here, n represents the total number of trials.
+3. Independence of trials
+The outcome of one trial must not affect the outcome of another trial.
+For example, if we examine 7 patients, the recovery of one patient should not influence the recovery of
+another patient.
+This condition is called independence.
+4. Constant probability of success (p)
+The probability of success must remain the same for every trial.
+For example, if the probability that a patient recovers is 0.9, then the probability of recovery must be 0.9 for
+each patient.
+Therefore:
+Probability of success = p
+Probability of failure = 1 − p
+Since there are only two possible outcomes, their probabilities must add up to 1.
+When all four conditions are satisfied, the experiment follows a binomial distribution.
+2. Binomial Random Variable
+A random variable is a variable whose value depends on the outcome of a random experiment.
+In a binomial experiment, we generally use X to represent the total number of successes.
+For example, suppose we examine 5 patients and count how many recover.
+The possible values of X are:
+P (Success) + P (Failure) = 1
+p + (1 − p) = 1
+
+This means:
+X = 0: No patient recovers.
+X = 1: Exactly 1 patient recovers.
+X = 2: Exactly 2 patients recover.
+X = 3: Exactly 3 patients recover.
+X = 4: Exactly 4 patients recover.
+X = 5: All 5 patients recover.
+If X follows a binomial distribution, we write:
+Here:
+X = Number of successes.
+n = Total number of trials.
+p = Probability of success in each trial.
+1 − p = Probability of failure in each trial.
+For example:
+means that X follows a binomial distribution with 5 trials and a probability of success of 0.9 in each trial.
+3. Probability Mass Function (PMF) of Binomial Distribution
+The probability of obtaining exactly x successes in n independent trials is calculated using the following
+formula:
+This is called the probability mass function (PMF) of the binomial distribution.
+Let's understand each component.
+X = 0, 1, 2, 3, 4, 5
+
+X ∼ Binomial(n, p)
+X ∼ Binomial(5, 0.9)
+P (X = x) =  p (1 − p)(x
+n) x n−x
+
+Meaning of the formula
+1.
+This represents the probability of obtaining exactly x successes.
+For example:
+means the probability of obtaining exactly 3 successes.
+2.
+This represents the number of different ways to arrange x successes among n trials.
+It is called the combination formula.
+Here, the factorial symbol (!) means multiplying a positive integer by all the positive integers below it.
+For example:
+Therefore:
+This means there are 10 different ways to obtain exactly 3 successes in 5 trials.
+3.
+This represents the probability of obtaining x successes.
+Since the probability of success in each trial is p, the probability of x successes is:
+P (X = x)
+P (X = 3)
+(x
+n)
+=(x
+n)
+x!(n − x)!
+n!
+5! = 5 × 4 × 3 × 2 × 1 = 120
+=(3
+5)
+3!(5 − 3)!
+5!
+=
+
+6 × 2
+120
+= 10
+px
+
+4.
+This represents the probability of obtaining the remaining failures.
+If there are n total trials and x successes, then the number of failures must be:
+Since the probability of failure is 1 − p, the probability of these failures is:
+Why do we multiply these terms?
+Because the trials are independent, we multiply the probabilities of the individual outcomes.
+However, the same number of successes can occur in different arrangements.
+The combination term  counts all these possible arrangements.
+Therefore:
+The possible values of x are:
+4. Bernoulli Distribution
+The Bernoulli distribution is a special case of the binomial distribution.
+When an experiment has only one trial, we have:
+px
+(1 − p)n−x
+n − x
+(1 − p)n−x
+(x
+n)
+P (X = x) =  ×
+Number of arrangements
+(x
+n)  ×
+Probability of successes
+px
+
+Probability of failures
+(1 − p)n−x
+x = 0, 1, 2, … , n
+
+A single trial with two possible outcomes (success and failure) follows a Bernoulli distribution.
+We can write:
+Or equivalently:
+The general binomial probability formula is:
+Putting n = 1:
+Since there is only one trial, there are only two possible values of X:
+When X = 1 (Success):
+When X = 0 (Failure):
+Therefore, the Bernoulli distribution has two possible outcomes:
+n = 1
+X ∼ Bernoulli(p)
+X ∼ Binomial(1, p)
+P (X = x) =
+
+p (1 −(x
+n) x p)n−x
+P (X = x) =  p (1 −(x
+1) x p)1−x
+P (X = 1) = p (1 −1 p)0
+P (X = 1) = p
+P (X = 0) = p (1 −0 p)1
+P (X = 0) = 1 − p
+
+Mean and variance of Bernoulli distribution
+The mean (expected value) is:
+The variance is:
+These results are important because the binomial distribution is based on repeated independent Bernoulli
+trials.
+5. Mean and Variance of Binomial Distribution
+Two important characteristics of a probability distribution are its mean and variance.
+A. Mean (Expected Value)
+The mean of a binomial random variable is:
+Where:
+n = Number of trials.
+p = Probability of success in each trial.
+The mean represents the expected or average number of successes over repeated repetitions of the same
+experiment.
+Outcome Value of X Probability
+Success 1 p
+Failure 0 1 − p
+E(X) = p
+V (X) = p(1 − p)
+E(X) = np
+
+For example, suppose:
+Number of patients = 10.
+Probability of recovery = 0.8.
+Then:
+This means that, on average, 8 out of every 10 patients are expected to recover.
+Important: The mean does not guarantee that exactly 8 patients will recover in every group of 10. It
+represents the long-run average.
+B. Variance
+The variance of a binomial random variable is:
+Variance measures how much the number of successes tends to vary around its mean.
+Using the previous example:
+n = 10
+p = 0.8
+1 − p = 0.2
+Therefore:
+A higher variance indicates greater variability in the number of successes.
+The standard deviation can also be calculated as:
+E(X) = np
+= 10 × 0.8
+E(X) = 8
+V (X) = np(1 − p)
+V (X) = 10 × 0.8 × 0.2
+
+V (X) = 1.6
+
+For this example:
+Summary of important formulas
+6. Total Probability of a Binomial Distribution
+The sum of the probabilities of all possible outcomes of a probability distribution must equal 1.
+For a binomial random variable:
+This means that the probability of obtaining zero successes, one success, two successes, and so on, up to n
+successes, must add up to 1.
+Why?
+Because these outcomes cover every possible result of the experiment. Something must happen, and all
+possible outcomes have been included.
+Mathematically:
+σ =  np(1 − p)
+σ =  ≈1.6 1.265
+Characteristic Bernoulli Distribution Binomial Distribution
+Distribution Bernoulli(p) Binomial(n, p)
+Number of trials 1 n
+Mean
+Variance
+Standard deviation
+p np
+p(1 − p) np(1 − p)
+p(1 − p)  np(1 − p)
+P (X = 0) + P (X = 1) + ⋯ + P (X = n) = 1
+
+This is an important property of the binomial distribution.
+7. Understanding Example 1
+Question:
+The probability that a patient recovers from a disease is 0.9. What is the probability that exactly 5 of the
+next 7 patients will survive?
+How many patients will survive on average?
+Let's solve this step by step.
+Step 1: Identify the given information
+We are given:
+Total number of patients = 7.
+Probability of recovery = 0.9.
+Number of patients who must recover = 5.
+Therefore:
+We assume that the patients' recovery outcomes are independent and that each patient has the same
+probability of recovery.
+Step 2: Define success and failure
+Here, we define:
+Success = Patient recovers.
+P (X = x) = 1
+x=0
+∑
+n
+n = 7
+p = 0.9
+x = 5
+
+Failure = Patient does not recover.
+The probability of success is:
+The probability of failure is:
+Step 3: Identify the distribution
+Since the experiment satisfies the conditions of a binomial experiment, we use the binomial distribution.
+Step 4: Apply the binomial probability formula
+We need to calculate the probability that exactly 5 patients recover.
+Therefore:
+Simplifying:
+Now calculate the combination:
+p = 0.9
+1 − p = 1 − 0.9 = 0.1
+
+X ∼ Binomial(7, 0.9)
+P (X = 5) =
+(0.9) (1 −(5
+7) 5 0.9)7−5
+=  (0.9) (0.1)(5
+7) 5 2
+=(5
+7)
+5!(7 − 5)!
+7!
+=
+5! × 2!
+7!
+
+Substituting:
+Therefore:
+Interpretation:
+The probability that exactly 5 out of the next 7 patients will recover is approximately 0.1240, or 12.40%.
+Step 5: Calculate the average number of patients who will survive
+The question also asks how many patients will survive on average.
+For this, we use the mean of the binomial distribution:
+Substituting:
+Interpretation:
+On average, 6.3 patients out of every 7 patients will recover.
+=
+2 × 1
+7 × 6
+= 21
+P (X = 5) = 21(0.9) (0.1)5 2
+= 21(0.59049)(0.01)
+= 0.1240029
+
+P (X = 5) ≈ 0.1240
+E(X) = np
+E(X) = 7 × 0.9
+E(X) = 6.3
+
+To express this over a larger group, consider 70 patients:
+Therefore, approximately 63 out of every 70 patients are expected to recover on average.
+Important distinction: The probability calculation tells us the likelihood of exactly 5 recoveries in a group of
+7. The mean tells us the average number of recoveries over many such groups. These are two different
+concepts.
+8. Understanding Example 2
+Question:
+A traffic control officer reports that 75% of the trucks passing through a check post are from within Dhaka
+city.
+What is the probability that at least 3 of the next 5 trucks are from outside the city?
+We need to calculate the probability of having at least 3 trucks from outside Dhaka among the next 5
+trucks.
+Step 1: Identify the given information
+We are given:
+Total number of trucks = 5.
+Probability that a truck is from within Dhaka = 0.75.
+We need the probability of at least 3 trucks from outside Dhaka.
+Therefore:
+The probability that a truck is from within Dhaka is:
+Step 2: Define success and failure
+Here, we are interested in trucks coming from outside Dhaka.
+70 × 0.9 = 63
+n = 5
+P (Within Dhaka) = 0.75
+
+Therefore, we define:
+Success = Truck is from outside Dhaka.
+Failure = Truck is from within Dhaka.
+The probability of success is:
+The probability of failure is:
+Why do we subtract 0.75 from 1?
+Because the question asks about trucks from outside Dhaka, not trucks from within Dhaka.
+Since every truck must be either from within Dhaka or outside Dhaka:
+Step 3: Identify the distribution
+Let X represent the number of trucks from outside Dhaka.
+Then:
+Step 4: Understand the phrase "at least 3"
+This is particularly important in probability questions.
+The phrase at least 3 means 3 or more.
+Therefore, the possible values of X are:
+p = 1 − 0.75
+p = 0.25
+1 − p = 0.75
+P (Outside Dhaka) = 1 − P (Within Dhaka)
+= 1 − 0.75 = 0.25
+X ∼ Binomial(5, 0.25)
+
+So:
+We calculate each probability separately.
+First: Calculate
+Using the binomial formula:
+Second: Calculate
+Third: Calculate
+X = 3, 4, 5
+P (X ≥ 3) = P (X = 3) + P (X = 4) + P (X = 5)
+P (X = 3)
+P (X = 3) =
+(0.25) (0.75)(3
+5) 3 2
+= 10(0.015625)(0.5625)
+= 0.087890625
+P (X = 4)
+P (X = 4) =  (0.25) (0.75)(4
+5) 4 1
+= 5(0.00390625)(0.75)
+= 0.0146484375
+P (X = 5)
+P (X = 5) =
+(0.25) (0.75)(5
+5) 5 0
+= 1(0.0009765625)(1)
+= 0.0009765625
+
+Step 5: Add the probabilities
+Now:
+Substituting:
+Therefore:
+Interpretation:
+The probability that at least 3 of the next 5 trucks are from outside Dhaka is approximately 0.1035, or
+10.35%.
+9. Alternative Method: Using the Complement Rule
+There is another way to solve the previous problem.
+We already know:
+Instead of calculating all three probabilities and adding them, we can use the complement rule.
+The complement rule states:
+In other words, the probability of an event occurring equals 1 minus the probability of that event not
+occurring.
+For this problem:
+P (X ≥ 3) = P (X = 3) + P (X = 4) + P (X = 5)
+= 0.087890625 + 0.0146484375 + 0.0009765625
+= 0.103515625
+P (X ≥ 3) ≈ 0.1035
+P (X ≥ 3) = P (X = 3) + P (X = 4) + P (X = 5)
+P (A) = 1 − P (A )c
+
+The required event is at least 3 trucks from outside Dhaka.
+The opposite event is fewer than 3 trucks from outside Dhaka.
+Fewer than 3 means:
+Therefore:
+Expanding:
+Now calculate each probability.
+Calculate :
+Calculate :
+Calculate :
+X = 0, 1, 2
+P (X ≥ 3) = 1 − P (X ≤ 2)
+P (X ≥ 3) = 1 − P (X = 0) − P (X = 1) − P (X = 2)
+P (X = 0)
+P (X = 0) =  (0.25) (0.75)(0
+5) 0 5
+= 0.2373046875
+P (X = 1)
+P (X = 1) =
+(0.25) (0.75)(1
+5) 1 4
+= 5(0.25)(0.31640625)
+= 0.3955078125
+P (X = 2)
+P (X = 2) =  (0.25) (0.75)(2
+5) 2 3
+
+Now substitute:
+Therefore:
+Both methods produce the same answer.
+When should you use the complement rule?
+Use it when calculating the probability of the opposite event requires fewer calculations.
+For example, if a question asks for at least 8 successes out of 10 trials, you could calculate:
+However, whether this is easier depends on the number of probabilities involved.
+10. Difference Between "At Least", "At Most",
+"More Than", and "Less Than"
+These expressions are extremely important in binomial distribution problems.
+Students often confuse them, which leads to incorrect answers even when they know how to apply the
+formula.
+Let's understand them carefully.
+= 10(0.0625)(0.421875)
+= 0.263671875
+P (X ≥ 3) = 1 − 0.2373046875 − 0.3955078125 − 0.263671875
+= 1 − 0.896484375
+= 0.103515625
+P (X ≥ 3) = 0.1035
+P (X ≥ 8) = 1 − P (X ≤ 7)
+
+Suppose X represents the number of trucks coming from outside Dhaka.
+A. At least 3
+At least 3 means 3 or more.
+Therefore:
+The value 3 is included.
+B. At most 3
+At most 3 means 3 or fewer.
+Therefore:
+The value 3 is included.
+C. More than 3
+More than 3 means strictly greater than 3.
+Therefore:
+The value 3 is not included.
+D. Less than 3
+Less than 3 means strictly smaller than 3.
+X ≥ 3
+P (X ≥ 3) = P (X = 3) + P (X = 4) + P (X = 5)
+X ≤ 3
+P (X ≤ 3) = P (X = 0) + P (X = 1) + P (X = 2) + P (X = 3)
+X > 3
+P (X > 3) = P (X = 4) + P (X = 5)
+
+Therefore:
+The value 3 is not included.
+Comparison table
+Important comparison: At most 2 vs. Less than 2
+Your course material specifically highlights this difference.
+At most 2:
+This includes 0, 1, and 2.
+Less than 2:
+X < 3
+
+P (X < 3) = P (X = 0) + P (X = 1) + P (X = 2)
+Wording Mathematical expression Values included
+At least 3 3, 4, 5
+At most 3 0, 1, 2, 3
+More than 3 4, 5
+Less than 3 0, 1, 2
+Exactly 3 3
+X ≥ 3
+X ≤ 3
+X > 3
+X < 3
+X = 3
+X ≤ 2
+P (X ≤ 2) = P (X = 0) + P (X = 1) + P (X = 2)
+X < 2
+
+This includes only 0 and 1.
+The difference is that "at most 2" includes 2, whereas "less than 2" does not.
+11. Calculating the Mean Number of Trucks from Outside Dhaka
+The final question asks for the average number of trucks from outside Dhaka.
+We already identified:
+The mean of a binomial distribution is:
+Substituting:
+Interpretation:
+On average, 1.25 trucks out of every 5 trucks are expected to come from outside Dhaka.
+The material also expresses this result using 500 trucks.
+If we consider 500 trucks:
+Therefore, approximately 125 out of every 500 trucks are expected to come from outside Dhaka.
+Again, 1.25 is an expected average, not a statement that we will actually observe 1.25 trucks in a group of 5.
+P (X < 2) = P (X = 0) + P (X = 1)
+n = 5
+p = 0.25
+E(X) = np
+E(X) = 5 × 0.25
+E(X) = 1.25
+500 × 0.25 = 125
+
+12. Important Concepts to Remember
+Here is a consolidated summary of the entire topic.
+A. Conditions of a binomial experiment
+A binomial experiment must satisfy four conditions:
+1. There are only two possible outcomes: success and failure.
+2. The number of trials (n) is fixed.
+3. All trials are independent.
+4. The probability of success (p) remains constant.
+B. Important formulas
+Binomial probability:
+Combination:
+Mean:
+Variance:
+Standard deviation:
+P (X = x) =  p (1 − p)(x
+n) x n−x
+=  (x
+n) x!(n − x)!
+n!
+E(X) = np
+V (X) = np(1 − p)
+σ =  np(1 − p)
+
+Total probability:
+C. Important probability expressions
+D. Bernoulli vs. Binomial
+Remember:
+Bernoulli distribution = Only one trial.
+Binomial distribution = A fixed number of independent trials.
+A Bernoulli distribution is simply a binomial distribution with n = 1.
+13. How to Approach Binomial Distribution Problems in
+Examinations
+When solving a binomial distribution problem, follow this sequence:
+Step 1: Identify n
+P (X = x) = 1
+x=0
+∑
+n
+Expression Meaning
+Exactly x successes
+At least x successes
+At most x successes
+More than x successes
+Less than x successes
+At least x successes
+More than x successes
+P (X = x)
+P (X ≥ x)
+P (X ≤ x)
+P (X > x)
+P (X < x)
+1 − P (X < x)
+1 − P (X ≤ x)
+
+Find the total number of trials.
+Step 2: Identify success
+Carefully determine what the question considers a success.
+Step 3: Identify p
+Find the probability of success.
+If the question gives the probability of failure instead, calculate:
+Step 4: Define the random variable
+Write:
+Step 5: Write the distribution
+Step 6: Identify what the question asks
+Determine whether it asks for:
+Exactly x successes.
+At least x successes.
+At most x successes.
+More than x successes.
+Less than x successes.
+Mean or variance.
+Step 7: Apply the appropriate formula
+For exact probabilities, use the binomial PMF.
+For multiple possible outcomes, add the relevant probabilities or use the complement rule.
+For the average number of successes, use:
+p = 1 − P (Failure)
+X = Number of successes
+X ∼ Binomial(n, p)
+E(X) = np
+
+For variance, use:
+Final takeaway
+The central idea of the binomial distribution is that we are counting how many times a particular outcome
+(success) occurs in a fixed number of independent trials, when the probability of success remains
+constant.
+Once you understand how to identify n, p, and x, most binomial distribution problems become applications
+of the same probability formula.
+The most important thing to practise next is distinguishing between exactly, at least, at most, more than,
+and less than, because choosing the correct probability expression is often the most challenging part of
+examination questions.
+V (X) = np(1 − p)

@@ -1,0 +1,107 @@
+The Pumping Lemma is a test for spotting non-regular languages—languages too complex
+for a basic memoryless machine (DFA?) to handle.
+1. Why Balanced Strings Break a DFA
+A DFA has a fixed number of states (say,  states), so it has limited memory. To accept
+strings like 00001111 (from ), the machine must count how many 0s it
+saw and match that exact count with 1s. If  can grow larger than the number of states,
+the machine runs out of distinct memory states.
+2. Pigeonhole Principle + Loops = "Pumping"
+p
+{0 1 ∣n n n ≥ 0}
+n
+Pigeonhole Principle: Put  items into  boxes, and at least one box holds at
+least two items. Feeding a string of length  into a -state DFA visits at least
+states, so at least one state repeats.
+m + 1 m
+≥ p p
+p + 1
+Cycle (y): Repeating a state means the path loops back to itself. Splitting an
+accepted string into :
+s = xyz
+x gets to the repeated state the first time.
+y is the loop from that state back to itself.
+z leads from the repeated state to an accept state.
+Pumping: Because y is just a loop, repeating y any number of times (
+, written ) should still stay on a valid path to accept—if the language
+is regular.
+0, 1, 2, 3, … yi
+
+3. The Three Pumping Lemma Rules
+If a language  is regular, there is some pumping length  such that any string  in  with
+length at least  splits into  where:
+4. Proving a Language Is Not Regular (Adversary Game & 5 Steps)
+Because the Pumping Lemma only goes one way (regular -> pumping property), you
+prove a language  is not regular by contradiction: pretend  is regular, pick a smart string,
+and force a pumped string outside .
+In the adversary game, an opponent picks , you pick a long string  ( ), the
+opponent picks any valid split  ( , ), and you pick a pump count
+that breaks membership in .
+String Split s = x y z and Loop y
+Start State
+q Accept
+x
+y (loop, |y| > 0)
+z
+First repeated state happens within p steps (|xy| <= p); pumping y gives x y^i z
+A p s A
+p xyz
+for all : Skipping y ( ) or repeating it ( ) stays in
+.
+1. xy z ∈i A i ≥ 0 i = 0 i = 2, 3, …
+A
+: The loop has at least one symbol, so pumping actually changes the string.2. ∣y∣ > 0
+: The first repeated state happens within the first  characters.3. ∣xy∣ ≤ p p
+L L
+L
+p s ∈ L ∣s∣ ≥ p
+xyz ∣y∣ > 0 ∣xy∣ ≤ p i ≥ 0
+L
+Step What You Do Example: L  =1 {0 1 ∣n n n ≥ 0}
+1. Assume
+regular
+Suppose  is regular to set up a
+contradiction.
+L
+1 Assume  is regular.L
+1
+
+How would you like to continue?
+Step What You Do Example: L  =1 {0 1 ∣n n n ≥ 0}
+2. Name p Let  be the pumping length from
+the lemma.
+p Let  be the pumping length.p
+3. Pick s Choose a string in  of length
+that forces a clear constraint.
+L
+1
+≥ p
+Pick  (length , in
+).
+s = 0 1p p 2p ≥ p
+L
+1
+4. Bound y Use  and  to see
+what  must contain.
+∣xy∣ ≤ p ∣y∣ > 0
+y
+The first  characters are all 0s, so
+with .
+p
+y = 0k 1 ≤ k ≤ p
+5. Pump &
+contradict
+Pick  so ;
+contradiction proves  is not
+regular.
+i xy z ∈i / L
+1
+L
+1
+Choose :  has
+fewer 0s than 1s ( ), so
+.
+i = 0 xz = 0 1p−k p
+k > 0
+xz ∈/ L
+1
+Walk through another non-regular language Explain why the Pumping Lemma cannot

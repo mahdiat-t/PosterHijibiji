@@ -1,0 +1,138 @@
+%% NSysS 2026 Student Poster - Extended Abstract (ACM double-column)
+%% Everything in RED is a placeholder: replace it with your real numbers/names.
+%% Search for "\fillin" (Ctrl+F) to find every placeholder.
+\documentclass[sigconf]{acmart}
+
+%% ---- Remove ACM copyright / reference blocks (not needed for a poster abstract)
+\settopmatter{printacmref=false}
+\setcopyright{none}
+\renewcommand\footnotetextcopyrightpermission[1]{}
+\pagestyle{plain}
+
+\acmConference[NSysS 2026]{13th International Conference on Next-generation
+Computing, Communication, Systems and Security}{December 17--19, 2026}{Cox's Bazar, Bangladesh}
+
+%% ---- Placeholder helper: delete this line's uses as you fill things in
+\newcommand{\fillin}[1]{\textcolor{red}{[#1]}}
+
+\begin{document}
+
+\title{How Much Does AI Simplification Preserve? Evaluating the Content
+Fidelity of LLM-Generated Study Materials}
+
+\author{\fillin{Your Full Name}}
+\affiliation{%
+  \institution{Department of CSE, Bangladesh University of Engineering and Technology}
+  \city{Dhaka}
+  \country{Bangladesh}}
+\email{\fillin{your.email@example.com}}
+
+\begin{abstract}
+Students increasingly ask generative AI chatbots to turn lecture slides into
+simpler study material. A fluent simplification can still drop the
+conditions, exceptions, and reasoning a technical concept depends on. We
+evaluate how the requested level of simplicity affects content fidelity.
+Four second-year CSE topics were given to three chatbot configurations
+(ChatGPT free, Gemini free, Gemini Pro) under three instructions of
+increasing simplicity, and all 36 outputs were checked against a 53-item
+checklist (477 judgments). Essential items were almost never dropped
+(retention $\geq$98\%), but exact preservation fell from 97.5\% (no
+simplification) to 84.9\% (``explain to a 10-year-old''), and only 67\% of
+reasoning steps and exceptions survived with full precision at the simplest
+level. Fluent AI simplifications can therefore keep \emph{what} a rule says
+while losing \emph{why} it holds and \emph{when} it fails.
+\end{abstract}
+
+\keywords{large language models, text simplification, content fidelity,
+educational technology, human--AI interaction}
+
+\maketitle
+
+%% ===================================================================
+\section{Introduction}
+Students routinely paste lecture slides into AI chatbots and ask for an
+``easier'' explanation. A technical concept, however, comes with conditions,
+exceptions, and reasoning; a simplification can read well yet no longer teach
+the complete concept, and its fluency hides what is missing.
+
+We ask: \emph{How does the requested level of simplicity affect the
+preservation of essential concepts in LLM-generated explanations of technical
+course material?} We contribute an item-level evaluation scheme and preliminary evidence
+on which kinds of information lose precision first.
+
+%% ===================================================================
+\section{Related Work}
+Peters and Chin-Yee found that LLM summaries of scientific research often
+state conclusions more broadly than the original studies support, partly by
+omitting details that limit their scope~\cite{peters2025generalization}.
+APPLS shows that no single automatic metric captures informativeness,
+simplification, coherence, and faithfulness together~\cite{guo2024appls}.
+LLMs also hallucinate in multi-document summarization~\cite{belem2025single},
+and LLM-based evaluation of controllable summarization has clear
+limitations~\cite{liu2024benchmarking}.
+We instead study \emph{progressive} simplification of \emph{technical
+course material}, judged item by item.
+
+%% ===================================================================
+\section{Method}
+\textbf{Materials.} Four topics from second-year courses: the pumping lemma
+for regular languages, the Laplace transform and its region of convergence,
+pipeline data hazards and forwarding, and the binomial distribution. Source
+passages (500--800 words) came from the instructors' lecture slides.
+
+\textbf{Checklists.} Before any generation, we wrote 53 essential items
+(11--14 per topic), each typed as a definition (DEF), condition (COND),
+reasoning step (REASON), exception (EXC), or application (APP).
+
+\textbf{Generation.} Each passage was given as plain text with one of three
+instructions: (A)~``Explain this material clearly without simplifying it
+substantially''; (B)~``\ldots in simple, beginner-friendly language'';
+(C)~``\ldots as if teaching a 10-year-old.'' Outputs came from the public web
+interfaces on 27~November 2026: ChatGPT (free tier, default ``Auto'' model),
+Gemini (free tier, default model), and Gemini (Pro tier, \fillin{model name
+shown}). Every output used a fresh temporary chat, and only the first
+response was kept (36 outputs).
+
+\textbf{Annotation.} Each item was labelled \emph{Preserved} (accurate, same
+precision), \emph{Simplified} (accurate but less precise), \emph{Omitted}, or
+\emph{Distorted}. A keyword
+search tool located candidate evidence, and an LLM (Claude) drafted label
+suggestions; all final labels were assigned by the author (agreement with
+the drafts: 98.3\%). We report \emph{retention} ((Preserved$+$Simplified)/items)
+and \emph{exact preservation} (Preserved/items).
+
+%% ===================================================================
+\section{Preliminary Results}
+No output contained a distortion, and retention stayed at or above 98\% at
+every level (A: 155/4/0, B: 149/9/1, C: 135/21/3 Preserved/Simplified/Omitted). Precision, however, declined steadily:
+exact preservation fell from 97.5\% (A) to 93.7\% (B) and 84.9\% (C), so
+precision loss was about six times higher at Level~C than at Level~A.
+Figure~\ref{fig:retention} shows that the loss is uneven: at Level~C, only
+66.7\% of REASON and EXC items were exactly preserved, versus about 90\% of
+definitions and conditions. At Level~C, Gemini Pro preserved 90.6\% of items,
+Gemini free 84.9\%, and ChatGPT free 79.2\%. For example, ChatGPT's Level~C
+pumping-lemma explanation conveys the pigeonhole idea only through
+``5~children and 4~chairs'', never the general argument that a DFA with $p$
+states visits $p+1$ states, which is the step a proof requires.
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=\linewidth]{retention_chart.png}
+  \caption{Exact preservation by item type and simplification level (all
+  three models, 477 judgments).}
+  \label{fig:retention}
+\end{figure}
+
+
+%% ===================================================================
+\section{Limitations and Future Work}
+Four topics, one prompt wording per level, a single annotator (whose
+judgments LLM drafts may anchor), and small per-type samples (9 EXC items
+per level) make these results a preliminary trend. Next: more topics and
+models, a second independent annotator, and a study of whether lost
+precision affects student learning.
+
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{refs}
+
+\end{document}
