@@ -12,8 +12,8 @@ from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).parent
-RAW = ROOT / "analysis_results" / "extracted_text"
-OUT = ROOT / "analysis_results"
+RAW = ROOT / "readability_analysis_results" / "extracted_text"
+OUT = ROOT / "readability_analysis_results"
 RESPONSES = OUT / "response_only_text"
 RESPONSES.mkdir(parents=True, exist_ok=True)
 

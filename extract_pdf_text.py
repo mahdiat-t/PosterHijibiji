@@ -2,7 +2,7 @@ from pathlib import Path
 from pypdf import PdfReader
 
 root = Path(__file__).parent
-out = root / "analysis_results" / "extracted_text"
+out = root / "readability_analysis_results" / "extracted_text"
 out.mkdir(parents=True, exist_ok=True)
 
 for folder in ("ChatGPT Free", "Gemini Free", "Gemini Pro (Neon High)"):
